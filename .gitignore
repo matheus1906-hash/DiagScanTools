@@ -4,3 +4,5 @@ dist/
 *.user
 .vs/
 *.part
+src/DiagScanTools/acervo.json
+__pycache__/

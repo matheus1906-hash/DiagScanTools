@@ -6,8 +6,10 @@ using System.Security.Authentication;
 namespace DiagScanTools;
 
 /// <summary>
-/// Baixa documentos do Google Drive sob demanda e guarda no cache local (%LOCALAPPDATA%\DiagScanTools\docs).
-/// Regras: só HTTPS para hosts fixos do Google, tamanho máximo, assinatura do arquivo conferida,
+/// Baixa documentos sob demanda e guarda no cache local (%LOCALAPPDATA%\DiagScanTools\docs).
+/// Fonte principal: o acervo próprio (release "acervo" do repositório), lido por trecho (HTTP Range) e conferido
+/// pelo SHA-256 do índice embutido no .exe. O Google Drive só é usado como reserva para o que ainda não foi copiado.
+/// Regras: só HTTPS para hosts fixos, tamanho máximo, assinatura do arquivo conferida,
 /// gravação atômica (.part → final) e nunca executa nada.
 /// </summary>
 internal sealed class DocumentStore : IDisposable
@@ -16,6 +18,7 @@ internal sealed class DocumentStore : IDisposable
 
     private static readonly HashSet<string> AllowedHosts = new(StringComparer.OrdinalIgnoreCase)
     {
+        "github.com", "objects.githubusercontent.com", "release-assets.githubusercontent.com",
         "drive.usercontent.google.com", "drive.google.com", "docs.google.com",
     };
 
@@ -65,10 +68,21 @@ internal sealed class DocumentStore : IDisposable
         var part = final + "." + Guid.NewGuid().ToString("N")[..8] + ".part";
         try
         {
-            var url = new Uri($"https://drive.usercontent.google.com/download?id={id}&export=download&confirm=t");
-            using var resp = await SendFollowingAsync(url, ct).ConfigureAwait(false);
+            var fromAcervo = Acervo.TryGet(id, out var entry);
+            var url = fromAcervo
+                ? new Uri(Acervo.BaseUrl + entry.Pack)
+                : new Uri($"https://drive.usercontent.google.com/download?id={id}&export=download&confirm=t");
+            var range = fromAcervo ? new RangeHeaderValue(entry.Offset, entry.Offset + entry.Length - 1) : null;
+            using var resp = await SendFollowingAsync(url, range, ct).ConfigureAwait(false);
 
-            if (resp.StatusCode == HttpStatusCode.NotFound)
+            if (fromAcervo)
+            {
+                if (resp.StatusCode != HttpStatusCode.PartialContent)
+                    throw new UserFacingException(resp.StatusCode == HttpStatusCode.NotFound
+                        ? "Documento não encontrado no acervo. Atualize o app."
+                        : "O acervo não respondeu como esperado. Tente de novo em instantes.");
+            }
+            else if (resp.StatusCode == HttpStatusCode.NotFound)
                 throw new UserFacingException("Arquivo não encontrado no Drive (pode ter sido removido ou renomeado). Atualize o acervo.");
             if ((int)resp.StatusCode == 429 || resp.StatusCode == HttpStatusCode.Forbidden)
                 throw new UserFacingException("Este arquivo atingiu o limite de downloads da fonte por enquanto. Tente de novo mais tarde — depois de baixado uma vez, ele fica no computador para sempre.");
@@ -78,9 +92,10 @@ internal sealed class DocumentStore : IDisposable
             if (mediaType.StartsWith("text/html", StringComparison.OrdinalIgnoreCase))
                 throw new UserFacingException("Este arquivo está temporariamente indisponível na fonte (limite de downloads). Tente de novo mais tarde — depois de baixado uma vez, ele fica no computador para sempre.");
 
-            long? total = resp.Content.Headers.ContentLength;
+            long? total = fromAcervo ? entry.Length : resp.Content.Headers.ContentLength;
             if (total > MaxBytes) throw new UserFacingException("Arquivo grande demais para o visualizador (limite de 600 MB).");
 
+            using var sha = System.Security.Cryptography.IncrementalHash.CreateHash(System.Security.Cryptography.HashAlgorithmName.SHA256);
             await using (var src = await resp.Content.ReadAsStreamAsync(ct).ConfigureAwait(false))
             await using (var dst = new FileStream(part, FileMode.CreateNew, FileAccess.Write, FileShare.None, 1 << 16, FileOptions.Asynchronous))
             {
@@ -91,12 +106,16 @@ internal sealed class DocumentStore : IDisposable
                 {
                     done += n;
                     if (done > MaxBytes) throw new UserFacingException("Arquivo excedeu o limite de 600 MB.");
+                    sha.AppendData(buf, 0, n);
                     await dst.WriteAsync(buf.AsMemory(0, n), ct).ConfigureAwait(false);
                     var now = Environment.TickCount64;
                     if (now - lastTick > 120) { lastTick = now; progress?.Invoke(done, total ?? -1); }
                 }
                 progress?.Invoke(done, total ?? done);
             }
+
+            if (fromAcervo && !string.Equals(Convert.ToHexStringLower(sha.GetHashAndReset()), entry.Sha256, StringComparison.Ordinal))
+                throw new UserFacingException("O documento recebido não confere com o índice do acervo e foi descartado por segurança.");
 
             // Confere a assinatura do conteúdo: um "PDF" que não começa com %PDF é descartado.
             var head = new byte[2048];
@@ -115,14 +134,15 @@ internal sealed class DocumentStore : IDisposable
         }
     }
 
-    private async Task<HttpResponseMessage> SendFollowingAsync(Uri url, CancellationToken ct)
+    private async Task<HttpResponseMessage> SendFollowingAsync(Uri url, RangeHeaderValue? range, CancellationToken ct)
     {
         for (int hop = 0; hop < 6; hop++)
         {
-            if (url.Scheme != Uri.UriSchemeHttps || !IsGoogleHost(url.Host))
+            if (url.Scheme != Uri.UriSchemeHttps || !IsAllowedHost(url.Host))
                 throw new UserFacingException("Redirecionamento para um endereço não permitido foi bloqueado.");
             var req = new HttpRequestMessage(HttpMethod.Get, url);
             req.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("*/*"));
+            if (range is not null) req.Headers.Range = range;
             var resp = await _http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct).ConfigureAwait(false);
             if ((int)resp.StatusCode is >= 300 and < 400 && resp.Headers.Location is { } loc)
             {
@@ -135,7 +155,7 @@ internal sealed class DocumentStore : IDisposable
         throw new UserFacingException("Muitos redirecionamentos.");
     }
 
-    private static bool IsGoogleHost(string host) =>
+    private static bool IsAllowedHost(string host) =>
         AllowedHosts.Contains(host) || host.EndsWith(".googleusercontent.com", StringComparison.OrdinalIgnoreCase);
 
     public static (int Count, long Bytes) Stats()

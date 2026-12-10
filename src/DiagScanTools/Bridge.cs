@@ -32,7 +32,7 @@ internal sealed class Bridge(MainForm form, WebView2 web)
         }
         catch (UserFacingException ex) { Reply(reqId, false, null, ex.Message); }
         catch (OperationCanceledException) { Reply(reqId, false, null, "Operação cancelada."); }
-        catch (HttpRequestException) { Reply(reqId, false, null, "Sem conexão com a internet ou o Drive não respondeu."); }
+        catch (HttpRequestException) { Reply(reqId, false, null, "Sem conexão com a internet ou o acervo não respondeu."); }
         catch (Exception) { Reply(reqId, false, null, "Não foi possível concluir a ação."); }
     }
 

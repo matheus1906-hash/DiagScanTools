@@ -6,6 +6,9 @@ on:
     tags: ['v*']
   pull_request:
   workflow_dispatch:
+  workflow_run:
+    workflows: [Acervo]
+    types: [completed]
 
 permissions:
   contents: write
@@ -18,6 +21,13 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
+      - name: Embutir o índice do acervo (release "acervo")
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download acervo -p manifest.json -O src/DiagScanTools/acervo.json --clobber
+          if ($LASTEXITCODE -ne 0) { Write-Host "Acervo ainda não publicado: o app usa o Drive como reserva."; $global:LASTEXITCODE = 0 }
       - name: Publicar .exe (arquivo único)
         run: dotnet publish src/DiagScanTools/DiagScanTools.csproj -c Release -o dist
       - name: Limpar e calcular hash

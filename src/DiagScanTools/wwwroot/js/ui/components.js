@@ -67,7 +67,7 @@ export function docItem(d, terms = []) {
   return `<article class="item" data-doc="${esc(d.id)}" data-c="${T.color}" tabindex="0" role="button" aria-label="Abrir ${esc(d.title)}">
     <div class="fbadge" data-c="${T.color}">${icon(T.icon)}${esc((d.ext || 'arq').slice(0, 4))}${store.cached.has(d.id) ? `<span class="off" title="Disponível offline">${icon('check')}</span>` : ''}</div>
     <div class="t"><b title="${esc(d.name)}">${highlight(d.title, terms)}</b>
-      <div class="meta">${d.brand ? `<span class="chip tint" data-c="${brandColor(d.brand)}">${esc(d.brand)}</span>` : ''}<span class="chip tint" data-c="${S.color}">${esc(S.name)}</span><span class="chip">${esc(T.name)}</span>${d.copies.length ? `<span class="chip" title="Cópias iguais no Drive">+${d.copies.length} cópia${d.copies.length > 1 ? 's' : ''}</span>` : ''}<span class="path">${icon('folder')} ${esc(d.folder)}</span></div>
+      <div class="meta">${d.brand ? `<span class="chip tint" data-c="${brandColor(d.brand)}">${esc(d.brand)}</span>` : ''}<span class="chip tint" data-c="${S.color}">${esc(S.name)}</span><span class="chip">${esc(T.name)}</span>${d.copies.length ? `<span class="chip" title="Cópias iguais no acervo">+${d.copies.length} cópia${d.copies.length > 1 ? 's' : ''}</span>` : ''}<span class="path">${icon('folder')} ${esc(d.folder)}</span></div>
     </div>
     <div class="acts">
       <button class="btn ghost sm icon${fav ? ' on' : ''}" data-act="fav" aria-label="${favLabel}" title="${favLabel}">${icon('star')}</button>

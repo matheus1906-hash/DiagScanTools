@@ -43,4 +43,9 @@
     <EmbeddedResource Include="wwwroot\**\*" LogicalName="ui/%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 
+  <!-- Índice do acervo (pacote, posição, tamanho e SHA-256 de cada documento), gerado pelo workflow "Acervo". -->
+  <ItemGroup Condition="Exists('acervo.json')">
+    <EmbeddedResource Include="acervo.json" LogicalName="acervo.json" />
+  </ItemGroup>
+
 </Project>

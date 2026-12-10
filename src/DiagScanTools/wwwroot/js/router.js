@@ -7,14 +7,15 @@ import * as acervo from './pages/acervo.js';
 import * as marcas from './pages/marcas.js';
 import * as marca from './pages/marca.js';
 import * as esquemas from './pages/esquemas.js';
+import * as esquema from './pages/esquema.js';
 import * as codigos from './pages/codigos.js';
 import * as base from './pages/base.js';
 import * as ferramentas from './pages/ferramentas.js';
 import * as salvos from './pages/salvos.js';
 import * as ajustes from './pages/ajustes.js';
 
-const PAGES = { inicio, acervo, marcas, marca, esquemas, codigos, base, ferramentas, salvos, ajustes };
-const NAV_OF = { marca: 'marcas' };
+const PAGES = { inicio, acervo, marcas, marca, esquemas, esquema, codigos, base, ferramentas, salvos, ajustes };
+const NAV_OF = { marca: 'marcas', esquema: 'esquemas' };
 const view = $('#view');
 let current = '';
 

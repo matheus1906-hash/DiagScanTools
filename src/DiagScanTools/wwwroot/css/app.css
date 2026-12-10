@@ -390,3 +390,81 @@ label.f { display: grid; gap: 6px; font-size: .84rem; font-weight: 600; color: v
 .gl > div { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); display: grid; gap: 2px }
 .gl b { font-family: var(--f-d); color: var(--pri-ink) }
 .gl span { font-size: .88rem; color: var(--ink-2) }
+
+/* ============ Download offline em lote ============ */
+.job { position: fixed; z-index: 50; right: 22px; bottom: 22px; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line-2); box-shadow: var(--shadow-lg); font-size: .88rem; animation: pop .2s var(--ease) both }
+.job.out { animation: fade .2s ease reverse both }
+.job b { font-weight: 650 }
+
+/* ============ Logos das marcas ============ */
+.mono-badge.logo { width: 68px; background: #fff; padding: 5px 7px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08) }
+.mono-badge.logo img { width: 100%; height: 100%; object-fit: contain; display: block }
+.mono-badge.lg.logo { width: 104px; padding: 10px 12px }
+.cmd-list .mono-badge.logo { width: 58px; padding: 4px 6px }
+
+/* ============ Busca: resposta, fichas e esquemas ============ */
+.understood { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 14px }
+.understood > .i { width: 16px; height: 16px; color: var(--ink-3) }
+.understood .chip .i { width: 14px; height: 14px }
+.answer { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)) }
+.answer > [hidden] { display: none }
+.model .facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 12px 0; font-size: .88rem }
+.model dt { display: flex; gap: 6px; align-items: flex-start; color: var(--ink-3); font-weight: 650; white-space: nowrap }
+.model dt .i { width: 15px; height: 15px; flex: none; margin-top: 2px }
+.model dd { margin: 0; color: var(--ink-2) }
+.sch-card { display: flex; gap: 14px; align-items: center; color: inherit; text-decoration: none; transition: border-color var(--t), transform var(--t) var(--ease) }
+.sch-card:hover { border-color: var(--c); transform: translateY(-1px) }
+.sch-card > div:not(.mi) { flex: 1; min-width: 0 }
+.sch-card h3 { margin: 2px 0 4px }
+.sch-card p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+.sch-card > .i { color: var(--ink-3); flex: none }
+.sch-draw { background: var(--surface-2); border-radius: 12px; padding: 10px; overflow-x: auto }
+.sch-draw svg { display: block; width: 100%; min-width: 640px; height: auto }
+.sch-draw .sb rect { fill: var(--surface); stroke: var(--line-2); stroke-width: 1.5 }
+.sch-draw .sb.ecu rect { stroke: #3BA7FF; stroke-width: 2 }
+.sch-draw .sb.hl rect { stroke: #FFB52E; stroke-width: 2 }
+.sch-draw .bt { font: 650 12.5px var(--f-b); fill: var(--ink); text-anchor: middle }
+.sch-draw .bs { font: 10.5px var(--f-b); fill: var(--ink-3); text-anchor: middle }
+.sch-draw .wl { font: 600 10.5px var(--f-b); fill: var(--ink-2) }
+.sch-draw .l { text-anchor: start }
+.sch-draw .c { text-anchor: middle }
+.sch-draw .hlt { fill: #FFB52E }
+.sch-draw .pn { font: 700 11px var(--f-b); fill: var(--ink); text-anchor: middle }
+.sch-draw .panel { fill: none; stroke: var(--line); stroke-dasharray: 4 4 }
+.sch-draw .conn { fill: var(--surface); stroke: var(--line-2); stroke-width: 2 }
+.sch-draw .pin circle { fill: var(--surface); stroke: var(--ink-3); stroke-width: 1.5 }
+.sch-draw .res rect { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1.5 }
+.sch-draw .dot { fill: var(--ink-2) }
+.sch-draw .w { fill: none; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round }
+.w.pos, .pin.pos circle { stroke: #E5484D } .w.gnd, .pin.gnd circle { stroke: #8B8D98 } .w.sig, .pin.sig circle { stroke: #3B82F6 }
+.w.ref { stroke: #F97316 } .w.pwm { stroke: #A855F7; stroke-dasharray: 7 4 } .w.canh, .pin.canh circle { stroke: #F5A524 } .w.canl, .pin.canl circle { stroke: #30A46C }
+.w.fluid { stroke: #22D3EE; stroke-width: 5; opacity: .85 } .w.hp { stroke: #EF4444; stroke-width: 5; opacity: .85 } .w.ret { stroke: #22D3EE; stroke-width: 3; stroke-dasharray: 5 5 }
+.w.air { stroke: #94A3B8; stroke-width: 4 } .w.exh { stroke: #78716C; stroke-width: 14; opacity: .35 }
+.pin.pos circle, .pin.gnd circle, .pin.sig circle, .pin.canh circle, .pin.canl circle { stroke-width: 3 }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; font-size: .82rem; color: var(--ink-2) }
+.legend span { display: inline-flex; align-items: center; gap: 7px }
+.legend .sw { width: 22px; height: 0; border-top: 3px solid; display: inline-block }
+.sw.pos { border-color: #E5484D } .sw.gnd { border-color: #8B8D98 } .sw.sig { border-color: #3B82F6 } .sw.ref { border-color: #F97316 } .sw.pwm { border-color: #A855F7; border-top-style: dashed }
+.sw.canh { border-color: #F5A524 } .sw.canl { border-color: #30A46C } .sw.fluid { border-color: #22D3EE; border-top-width: 5px } .sw.hp { border-color: #EF4444; border-top-width: 5px }
+.sw.ret { border-color: #22D3EE; border-top-style: dashed } .sw.air { border-color: #94A3B8; border-top-width: 4px } .sw.exh { border-color: #78716C; border-top-width: 6px; opacity: .5 }
+.ans-row { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); align-items: start; margin-bottom: 14px }
+.ans-link, .ans-model > summary { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); color: inherit; text-decoration: none; cursor: pointer; list-style: none; transition: border-color var(--t) }
+.ans-model > summary::-webkit-details-marker { display: none }
+.ans-link:hover, .ans-model > summary:hover { border-color: var(--pri) }
+.ans-link > span, .ans-model > summary > span { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25 }
+.ans-link b, .ans-model b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.ans-link .mi, .ans-row .mono-badge { width: 40px; height: 40px; flex: none }
+.ans-row .mono-badge.logo { width: 58px }
+.ans-model[open] { grid-column: 1 / -1 }
+.ans-model[open] > summary > .i { transform: rotate(90deg) }
+.ans-model > .card { margin-top: 8px }
+
+/* ============ Office dentro do app ============ */
+.office { max-width: 920px; margin: 0 auto; padding: 28px 32px 60px; overflow-y: auto; height: 100%; line-height: 1.6; font-size: .98rem }
+.office h2 { margin: 22px 0 8px; font-size: 1.25rem }
+.office p { margin: 6px 0; white-space: pre-wrap }
+.office ul { margin: 6px 0 6px 22px }
+.office img { display: block; max-width: 100%; height: auto; margin: 14px auto; border-radius: 8px; background: #fff }
+.office .tbl-wrap { margin: 12px 0 }
+.office .slide-n { margin: 30px 0 10px; padding-top: 14px; border-top: 2px solid var(--line); font: 700 .72rem var(--f-b); letter-spacing: .12em; text-transform: uppercase; color: var(--pri) }
+.office .slide-n:first-child { margin-top: 0; border: 0; padding-top: 0 }

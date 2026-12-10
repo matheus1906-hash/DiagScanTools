@@ -10,10 +10,10 @@ Esquemas elétricos, manuais, códigos de falha e calculadoras: tudo interativo 
 
 | Área | O que tem |
 |---|---|
-| **Acervo** | Os **1.517 arquivos** da pasta "MECÂNICA PESADA" do Google Drive, classificados automaticamente por **área** (caminhões e máquinas), **53 marcas**, **11 sistemas** e **8 tipos de documento**. Busca instantânea (menos de 10 ms) com sinônimos (arla→scr, freio→ebs/abs, esquema→diagrama…) e termos destacados. Cópias repetidas são agrupadas. |
-| **Visualizador** | Abre o PDF dentro do app. Na primeira vez baixa do Drive (com barra de progresso). Depois abre na hora, **mesmo sem internet**. Favoritos, histórico, "salvar cópia" e "abrir no Drive". |
-| **Marcas** | Página por montadora (Scania, Volvo, DAF, Mercedes-Benz, VW/MAN, Iveco, Ford, Sinotruk…), por linha amarela/verde (CAT, John Deere, Case, New Holland, Komatsu, JCB…) e por fabricante de sistemas (Bosch, Delphi, ZF, Eaton, Cummins, MWM…). |
-| **Esquemas** | 200+ diagramas e pinagens, filtro por marca, **tabela interativa de terminais DIN 72552** (15, 30, 31, 50, 58, 85/86/87…) e **relé de 5 pinos animado**: clique nos pinos e energize a bobina. |
+| **Acervo e busca** | Os **1.517 arquivos** do acervo, classificados automaticamente por **área** (caminhões e máquinas), **53 marcas**, **11 sistemas** e **8 tipos de documento**. A busca entende **linguagem natural**: em "esquema elétrico do arla do scania r540" ela reconhece a marca, o modelo, o sistema e o tipo de documento e ignora palavras como "do". Também tolera erros de digitação ("esquena"), casa palavras pelo radical (elétrico/elétrica) e ordena por relevância. Mostra o que entendeu, a ficha do modelo e o esquema de referência ligado. |
+| **Visualizador** | Tudo abre **dentro do app**: PDF, imagens e **Word, PowerPoint, Excel e ODT**, convertidos em texto, tabelas e imagens, sem macros e sem programa externo. Na primeira vez o arquivo é baixado, com barra de progresso; depois abre na hora, **sem internet**. Há download em lote para uso offline (acervo inteiro ou por marca), favoritos, histórico e "salvar cópia". |
+| **Marcas** | Página por marca com a **logo oficial**, as **linhas e modelos** (motores, injeção, eletrônica, software de diagnóstico e pós-tratamento), o portal oficial, os motores, os esquemas de referência e os documentos. **60 linhas** de caminhões, ônibus, máquinas agrícolas e de construção, empilhadeiras e sistemas (Bosch, Delphi, Denso, ZF, Eaton, WABCO/Knorr). |
+| **Esquemas** | **Biblioteca de esquemas desenhados no app**, com legenda de cores, tabela "fio por fio / como medir" e roteiro de diagnóstico: ARLA/SCR, common rail, rede CAN J1939, conectores de diagnóstico (OBD de 16 pinos e Deutsch de 9 pinos), sensores (NTC, 3 fios, Hall e indutivo), partida e carga 24 V, alimentação e massa de módulos, e reboque (ISO 7638 e ISO 1185). Há também mais de 200 diagramas do acervo, a **tabela de terminais DIN 72552** e o **relé de 5 pinos animado**. |
 | **Códigos de falha** | Tabelas do acervo + **decodificador SAE J1939 (SPN/FMI)** que reconhece os SPNs da base técnica, com dicas de medição e **teste da rede CAN** (60 Ω / 120 Ω / curto / aberto). |
 | **Base técnica** | Referência offline com **fonte oficial citada em cada bloco**: 12 softwares e portais de fábrica (Scania SDP3/SWS, Volvo PTT, DAF DAVIE4, Daimler Truck Diagnostics/XENTRY, MAN-cats III, Iveco E.A.SY., Cummins INSITE/QuickServe, Cat ET/SIS 2.0, John Deere, CNH EST, Komatsu KOMTRAX), **82 SPNs J1939** explicados com dica de medição, 19 famílias de motores com tipo de injeção, fases PROCONVE P5–P8, ARLA 32, diesel S10/S500, roteiros de diagnóstico e glossário. A página de cada marca mostra o portal oficial e os motores dela. |
 | **Ferramentas** | Lei de Ohm e potência, queda de tensão no chicote (com seção mínima recomendada), conversores de torque, pressão e temperatura, estado de carga da bateria 12/24 V. |
@@ -84,6 +84,12 @@ A cada push o GitHub Actions compila o .exe. Ao criar uma tag `v*` (ex.: `v0.1.0
 ## Conteúdo
 
 Este repositório **não contém os documentos**, só o índice (nomes e IDs) da pasta pública do Google Drive. Os arquivos são baixados direto do Drive sob demanda. Manuais e esquemas pertencem aos respectivos fabricantes e autores.
+
+**Logos das marcas:** os arquivos em `src/DiagScanTools/wwwroot/img/brands/` vêm do [Wikimedia Commons](https://commons.wikimedia.org) (o link de cada um está em `js/data/logos.js`). Todas as marcas e logotipos são propriedade dos respectivos donos e aparecem aqui só para identificar a marca de cada documento — o Diag Scan Tools não tem vínculo nem endosso de nenhum fabricante. Para atualizar: `python -I tools/install_logos.py <pasta baixada>`.
+
+## Uso offline
+
+A interface, a base técnica, as calculadoras, as logos e o índice do acervo vão **dentro do .exe** e funcionam sem internet. Os documentos ficam no computador depois de abertos uma vez; para ter tudo de uma vez, use **Ajustes → Usar sem internet → Baixar para offline** (ou o mesmo botão na página de cada marca). O download pode ser cancelado e retomado.
 
 ## Próximos passos (ideias para a v0.2)
 

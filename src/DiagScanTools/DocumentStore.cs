@@ -71,12 +71,12 @@ internal sealed class DocumentStore : IDisposable
             if (resp.StatusCode == HttpStatusCode.NotFound)
                 throw new UserFacingException("Arquivo não encontrado no Drive (pode ter sido removido ou renomeado). Atualize o acervo.");
             if ((int)resp.StatusCode == 429 || resp.StatusCode == HttpStatusCode.Forbidden)
-                throw new UserFacingException("O Google Drive limitou os downloads deste arquivo por enquanto. Tente mais tarde ou abra direto no Drive.");
+                throw new UserFacingException("Este arquivo atingiu o limite de downloads da fonte por enquanto. Tente de novo mais tarde — depois de baixado uma vez, ele fica no computador para sempre.");
             resp.EnsureSuccessStatusCode();
 
             var mediaType = resp.Content.Headers.ContentType?.MediaType ?? "";
             if (mediaType.StartsWith("text/html", StringComparison.OrdinalIgnoreCase))
-                throw new UserFacingException("O Drive pediu confirmação manual para este arquivo (cota ou verificação). Use \"Abrir no Drive\".");
+                throw new UserFacingException("Este arquivo está temporariamente indisponível na fonte (limite de downloads). Tente de novo mais tarde — depois de baixado uma vez, ele fica no computador para sempre.");
 
             long? total = resp.Content.Headers.ContentLength;
             if (total > MaxBytes) throw new UserFacingException("Arquivo grande demais para o visualizador (limite de 600 MB).");

@@ -5,9 +5,11 @@ import { norm } from '../data/catalog.js';
 import { PORTALS, SPNS, SPN_GROUPS, ENGINES, PHASES, FLUIDS, PROCEDURES, GLOSSARY } from '../data/kb.js';
 import { pageHead, tabBar, empty } from '../ui/components.js';
 import { portalCard, engineTable, spnRow, sources } from '../ui/kbviews.js';
+import { MODELS } from '../data/models.js';
+import { modelCard } from '../ui/answer.js';
 
 const TABS = [
-  ['portais', 'external', 'Portais oficiais'], ['spn', 'alert', 'SPN J1939'], ['motores', 'engine', 'Motores'],
+  ['portais', 'external', 'Portais oficiais'], ['modelos', 'truck', 'Modelos'], ['spn', 'alert', 'SPN J1939'], ['motores', 'engine', 'Motores'],
   ['emissoes', 'drop', 'Emissões e fluidos'], ['procedimentos', 'wrench', 'Procedimentos'], ['glossario', 'book', 'Glossário'],
 ];
 
@@ -18,6 +20,10 @@ const VIEWS = {
   portais: (q) => `${filterBox(q, 'Filtrar por marca ou software: Scania, DAVIE, INSITE…')}
     <div class="note mt">${icon('info')}<span>Ferramentas originais e portais de informação de reparo (RMI) de cada fabricante. Compre licenças só pelos canais oficiais — as montadoras alertam que cópias vendidas em marketplaces podem ser fraudulentas e não funcionar.</span></div>
     <div class="tools-grid mt" data-filter>${PORTALS.map((p) => `<div data-hay="${esc(norm(p.join(' ')))}">${portalCard(p)}</div>`).join('')}</div>`,
+
+  modelos: (q) => `${filterBox(q, 'Modelo, motor ou sistema: R540, Atego, D13, PowerTech, CP3…')}
+    <div class="note mt">${icon('info')}<span>${MODELS.length} linhas de caminhões, ônibus, máquinas e sistemas com motor, injeção, eletrônica e software de diagnóstico de cada uma.</span></div>
+    <div class="answer mt" data-filter>${MODELS.map((m, i) => `<div data-hay="${esc(m.hay + ' ' + norm(m.notes))}" data-m="${i}">${modelCard(m)}</div>`).join('')}</div>`,
 
   spn: (q) => `${filterBox(q, 'Número ou nome: 3364, pressão de óleo, NOx, injetor…')}
     <div class="chips scroll mt" id="spnGroup"><button class="chip chip-btn" data-v="" aria-pressed="true">Todos <span class="n">${SPNS.length}</span></button>${Object.entries(SPN_GROUPS).map(([k, [l]]) => `<button class="chip chip-btn" data-v="${k}" aria-pressed="false">${esc(l)} <span class="n">${SPNS.filter((s) => s[2] === k).length}</span></button>`).join('')}</div>
@@ -48,7 +54,7 @@ const VIEWS = {
 export function render(params) {
   const tab = VIEWS[params.get('tab')] ? params.get('tab') : 'portais';
   return `<div class="wrap">
-    ${pageHead('book', '#3BA7FF', 'Base técnica', `Referência rápida para a linha diesel, com fonte oficial em cada bloco: ${PORTALS.length} portais e softwares de fábrica, ${SPNS.length} SPNs J1939, ${ENGINES.length} famílias de motores, emissões, fluidos, procedimentos e glossário.`)}
+    ${pageHead('book', '#3BA7FF', 'Base técnica', `Referência rápida para a linha diesel, com fonte oficial em cada bloco: ${PORTALS.length} portais e softwares de fábrica, ${MODELS.length} linhas de modelos, ${SPNS.length} SPNs J1939, ${ENGINES.length} famílias de motores, emissões, fluidos, procedimentos e glossário.`)}
     ${tabBar(TABS, tab)}
     <div id="kbBody">${VIEWS[tab](params.get('q') || '')}</div>
   </div>`;
@@ -70,7 +76,8 @@ export function wire(root, params) {
       return;
     }
     for (const el of $$('[data-filter] > [data-hay]', root)) {
-      el.hidden = !terms.every((t) => el.dataset.hay.includes(t)) || (!!group && el.dataset.g !== group);
+      const model = el.dataset.m && terms.length && MODELS[el.dataset.m].re.test(terms.join(' '));
+      el.hidden = !(model || terms.every((t) => el.dataset.hay.includes(t))) || (!!group && el.dataset.g !== group);
     }
   };
 

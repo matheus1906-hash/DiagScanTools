@@ -44,7 +44,7 @@ export const BRANDS = [
   ['Toyota', '#EB0A1E', /\btoyota\b|\bbandeirante\b|\bhilux\b/],
   ['Randon', '#004A99', /\brandon\b/],
   // linha amarela / verde
-  ['Caterpillar', '#E8A317', /\bcaterpill?ar\b|\bcatterpillar\b|\bcat\b|\b(320|330|336|416|420|924|938|950|966|140|120)[a-z]?\b(?=.*\bcat)/],
+  ['Caterpillar', '#E8A317', /\bcaterpill?ar\b|\bcatterpillar\b|(?<!bob )\bcat\b|\b(320|330|336|416|420|924|938|950|966|140|120)[a-z]?\b(?=.*\bcat)/],
   ['John Deere', '#367C2B', /\bjohn deere\b|\bjhon deere\b|\bdeere\b|\bjd\b/],
   ['Case', '#C8102E', /\bcase\b|\bpuma\b|\bmagnum\b|\bpatriot\b|\bfarmall\b/],
   ['New Holland', '#0052A5', /\bnew holland\b|\bnh\b/],
@@ -151,17 +151,6 @@ const TYPE_RULES = [
   ['servico', /\bmanual|\bservice|\bservico|\boficina|\breparo|\brepair|\bdesmontagem|\bmontagem|\bdiagnos|\bteste/],
 ];
 
-const SYN = {
-  arla: ['scr', 'adblue', 'denox', 'ureia'], scr: ['arla'], adblue: ['arla'],
-  esquema: ['diagrama', 'pinagem', 'wiring', 'eletrico'], diagrama: ['esquema'], pinagem: ['pinos', 'conector'],
-  freio: ['pneumatica', 'ebs', 'abs', 'brake'], freios: ['pneumatica', 'ebs', 'abs'],
-  cambio: ['caixa', 'transmissao', 'gearbox'], caixa: ['cambio'],
-  codigo: ['falha', 'dtc', 'fault'], falha: ['codigo', 'dtc', 'fault'], dtc: ['codigo', 'falha'],
-  bico: ['injetor'], injetor: ['bico'], mercedes: ['mb', 'mbb'], mb: ['mercedes'],
-  vw: ['volkswagen', 'constellation'], man: ['tgx'], cat: ['caterpillar'], caterpillar: ['cat'],
-  hidraulica: ['hidraulico', 'hydraulic'], motor: ['engine'], peca: ['pecas', 'parts'],
-};
-
 export const AREAS = { caminhoes: 'Caminhões, ônibus e carretas', maquinas: 'Máquinas e tratores' };
 
 let DATA = null;
@@ -254,38 +243,6 @@ export function facets(list) {
   }
   const sort = (m) => [...m.entries()].sort((a, b) => b[1] - a[1]);
   return { brands: sort(brands), systems: sort(systems), types: sort(types), areas: sort(areas) };
-}
-
-// Busca: todos os termos precisam aparecer (ou um sinônimo). Pontua título acima de pasta/metadados.
-export function search(query, filters = {}, list = DATA.docs) {
-  const q = norm(query || '');
-  const terms = q ? q.split(' ').filter(Boolean) : [];
-  const out = [];
-  for (const d of list) {
-    if (filters.area && d.area !== filters.area) continue;
-    if (filters.sys && d.sys !== filters.sys) continue;
-    if (filters.type && d.type !== filters.type) continue;
-    if (filters.brand && !d.brands.includes(filters.brand)) continue;
-    if (filters.ids && !filters.ids.has(d.id)) continue;
-    let score = 0, ok = true;
-    for (const t of terms) {
-      const alts = [t, ...(SYN[t] || [])];
-      let best = 0;
-      for (const a of alts) {
-        const wa = a === t ? 1 : 0.7;
-        const iT = d.nTitle.indexOf(a);
-        if (iT >= 0) { best = Math.max(best, (iT === 0 || d.nTitle[iT - 1] === ' ' ? 10 : 6) * wa); continue; }
-        if (d.hay.indexOf(a) >= 0) best = Math.max(best, 3 * wa);
-      }
-      if (!best) { ok = false; break; }
-      score += best;
-    }
-    if (!ok) continue;
-    if (d.type === 'esquema') score += 0.5;
-    out.push([score, d]);
-  }
-  if (terms.length) out.sort((a, b) => b[0] - a[0]); // sort estável: empates mantêm a ordem alfabética
-  return out.map((x) => x[1]);
 }
 
 export const slug = (s) => norm(s).replace(/ /g, '-');

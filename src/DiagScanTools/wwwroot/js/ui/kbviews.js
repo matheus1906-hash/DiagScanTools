@@ -2,7 +2,7 @@
 import { esc, icon } from '../core/dom.js';
 import { SOURCES, SPN_GROUPS } from '../data/kb.js';
 import { brandColor } from '../data/catalog.js';
-import { monogram } from './components.js';
+import { brandBadge } from './components.js';
 
 /** Links de fonte: abrem no navegador padrão via ponte nativa (domínios conferidos no lado C#). */
 export const sources = (keys) =>
@@ -11,7 +11,7 @@ export const sources = (keys) =>
 export const portalCard = ([brand, tool, what, access, src]) => {
   const c = brandColor(brand.split(' /')[0]);
   return `<article class="card portal" data-c="${c}">
-    <div class="tool-h"><div class="mono-badge" data-c="${c}">${esc(monogram(brand))}</div><div><small class="muted">${esc(brand)}</small><h3>${esc(tool)}</h3></div></div>
+    <div class="tool-h">${brandBadge(brand.split(' /')[0])}<div><small class="muted">${esc(brand)}</small><h3>${esc(tool)}</h3></div></div>
     <p>${esc(what)}</p>
     <p class="muted small"><b>Acesso:</b> ${esc(access)}</p>
     ${sources(src)}

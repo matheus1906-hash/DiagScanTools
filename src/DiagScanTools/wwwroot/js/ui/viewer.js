@@ -1,4 +1,4 @@
-// Visualizador de documentos em tela cheia (PDF e imagens dentro do app; Office no programa padrão).
+// Visualizador de documentos em tela cheia: PDF, imagens e Office (Word, PowerPoint, Excel, ODT) — tudo dentro do app.
 import { esc, icon, $, fmtBytes } from '../core/dom.js';
 import { store } from '../core/store.js';
 import { native, call, on } from '../core/bridge.js';
@@ -8,18 +8,19 @@ import { syncFav } from './components.js';
 
 const KIND = { pdf: 'pdf', jpg: 'image', jpeg: 'image', png: 'image', doc: 'office', docx: 'office', ppt: 'office', pptx: 'office', xls: 'office', xlsx: 'office', odt: 'office' };
 
+/** Tipos que o app sabe baixar e mostrar. */
+export const canOpen = (d) => !!KIND[d.ext];
+
 let current = null;
-export const currentDoc = () => current;
 
 const el = { root: $('#viewer'), body: $('#vwBody'), title: $('#vwTitle'), meta: $('#vwMeta'), fav: $('#viewer [data-v="fav"]') };
 
 const panel = (ic, title, text, buttons = '') =>
   `<div class="vw-load">${icon(ic)}<h2>${esc(title)}</h2><p class="muted">${esc(text)}</p>${buttons ? `<div class="row center">${buttons}</div>` : ''}</div>`;
-const btnDrive = `<button class="btn" data-v="drive">${icon('external')} Abrir no Drive</button>`;
 
 function progressPanel(cached) {
   return `<div class="vw-load"><div class="ring${cached ? ' ind' : ''}" id="ring"><b id="ringTxt">${cached ? '' : '0%'}</b></div>
-    <div><h2>${cached ? 'Abrindo…' : 'Baixando do Drive…'}</h2><p class="muted small" id="ringSub">${cached ? 'Arquivo salvo no computador' : 'Na primeira vez o documento é baixado; depois abre na hora, mesmo offline.'}</p></div></div>`;
+    <div><h2>${cached ? 'Abrindo…' : 'Baixando o documento…'}</h2><p class="muted small" id="ringSub">${cached ? 'Arquivo salvo no computador' : 'Na primeira vez o documento é baixado; depois abre na hora, mesmo offline.'}</p></div></div>`;
 }
 
 function onProgress(m) {
@@ -33,6 +34,23 @@ function onProgress(m) {
 }
 on('dl', onProgress);
 
+/** Documento Office convertido pelo lado nativo em blocos de texto, tabela e imagem (sem HTML vindo do arquivo). */
+function officeHtml(blocks) {
+  if (!blocks.length) return panel('doc', 'Documento sem texto', 'O arquivo não tem texto ou imagens que o app consiga mostrar.');
+  const cell = (s) => esc(s).replace(/\n/g, '<br>');
+  let html = '', list = false;
+  for (const b of blocks) {
+    if (list && b.t !== 'li') { html += '</ul>'; list = false; }
+    if (b.t === 'h') html += `<h2>${esc(b.text)}</h2>`;
+    else if (b.t === 'p') html += `<p>${cell(b.text)}</p>`;
+    else if (b.t === 'li') { if (!list) { html += '<ul>'; list = true; } html += `<li>${cell(b.text)}</li>`; }
+    else if (b.t === 'slide') html += `<div class="slide-n">Slide ${b.n}</div>`;
+    else if (b.t === 'img' && /^data:image\/(png|jpeg|gif);base64,/.test(b.src)) html += `<img src="${b.src}" alt="">`;
+    else if (b.t === 'table') html += `<div class="tbl-wrap"><table class="tbl">${b.rows.map((r, i) => `<tr>${r.map((c) => i ? `<td>${cell(c)}</td>` : `<th>${cell(c)}</th>`).join('')}</tr>`).join('')}</table></div>`;
+  }
+  return `<article class="office">${html}${list ? '</ul>' : ''}</article>`;
+}
+
 export async function openDoc(d) {
   if (!d) return;
   current = d;
@@ -44,7 +62,7 @@ export async function openDoc(d) {
   el.root.hidden = false;
 
   if (!KIND[d.ext]) {
-    el.body.innerHTML = panel('shield', 'Tipo de arquivo não suportado no app', 'Por segurança, este arquivo só pode ser aberto direto no Google Drive.', btnDrive);
+    el.body.innerHTML = panel('shield', 'Tipo de arquivo não suportado', 'Por segurança, o app só abre PDF, imagens e documentos Office; este arquivo não tem um formato reconhecido.');
     return;
   }
   el.body.innerHTML = progressPanel(store.cached.has(d.id));
@@ -57,13 +75,17 @@ export async function openDoc(d) {
       const node = r.kind === 'pdf' ? document.createElement('iframe') : new Image();
       if (r.kind === 'pdf') { node.title = d.title; node.referrerPolicy = 'no-referrer'; node.src = r.url + '#view=FitH'; } else { node.alt = d.title; node.src = r.url; }
       el.body.replaceChildren(node);
+    } else if (['doc', 'ppt', 'xls'].includes(d.ext)) {
+      el.body.innerHTML = panel('doc', `Formato antigo do Office (.${d.ext})`, 'Este formato binário antigo não pode ser lido com segurança dentro do app. Salve uma cópia para abrir no seu editor.',
+        `<button class="btn pri" data-v="save">${icon('download')} Salvar cópia</button>`);
     } else {
-      el.body.innerHTML = panel('doc', `Documento ${d.ext.toUpperCase()} pronto`, 'Arquivos do Office abrem no programa instalado no seu computador (Word, PowerPoint, LibreOffice…).',
-        `<button class="btn pri" data-v="external">${icon('external')} Abrir no programa padrão</button><button class="btn" data-v="save">${icon('download')} Salvar cópia</button>`);
+      const blocks = await call('doc.office', { id: d.id, name: d.name });
+      if (current !== d) return;
+      el.body.innerHTML = officeHtml(blocks);
     }
   } catch (e) {
     if (current !== d) return;
-    el.body.innerHTML = panel('alert', 'Não foi possível abrir', e.message, `<button class="btn pri" data-v="retry">${icon('refresh')} Tentar de novo</button>${btnDrive}`);
+    el.body.innerHTML = panel('alert', 'Não foi possível abrir', e.message, `<button class="btn pri" data-v="retry">${icon('refresh')} Tentar de novo</button>`);
   }
 }
 
@@ -88,14 +110,11 @@ export function toggleFav(id) {
   if (current?.id === id) el.fav.classList.toggle('on', fav);
 }
 
-export const openInDrive = (id) => call('doc.openDrive', { id }).catch(toastError);
 
 const ACTIONS = {
   close: closeViewer,
   fav: (d) => toggleFav(d.id),
-  drive: (d) => openInDrive(d.id),
   retry: (d) => openDoc(d),
-  external: (d) => call('doc.openExternal', { id: d.id, name: d.name }).catch(toastError),
   save: (d) => call('doc.saveAs', { id: d.id, name: d.name }).then((ok) => ok && toast('Cópia salva.', 'ok')).catch(toastError),
   full: () => call('win.fullscreen').catch(() => { }),
 };

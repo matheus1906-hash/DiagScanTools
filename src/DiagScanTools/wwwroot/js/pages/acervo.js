@@ -1,6 +1,8 @@
-import { esc, icon, $, perFrame, press, plural } from '../core/dom.js';
+import { esc, icon, $, perFrame, press, plural, paint } from '../core/dom.js';
 import { replace } from '../core/nav.js';
-import { catalog, search, facets, norm, SYSTEMS, TYPES } from '../data/catalog.js';
+import { catalog, facets, SYSTEMS, TYPES } from '../data/catalog.js';
+import { search, understand, highlightTerms } from '../data/query.js';
+import { answerBlock } from '../ui/answer.js';
 import { pageHead, mountList } from '../ui/components.js';
 import { openDoc } from '../ui/viewer.js';
 
@@ -10,9 +12,9 @@ const AREA_BTNS = [['', '', 'Tudo'], ['caminhoes', 'truck', 'Caminhões'], ['maq
 export function render(params) {
   const q = params.get('q') || '', area = params.get('area') || '';
   return `<div class="wrap">
-    ${pageHead('library', '#FFB52E', 'Acervo técnico', 'Todo o conteúdo do seu Drive, organizado automaticamente por marca, sistema e tipo de documento. Clique para abrir; os arquivos abertos ficam salvos para uso offline.')}
+    ${pageHead('library', '#FFB52E', 'Acervo técnico', 'Todo o acervo organizado por marca, sistema e tipo de documento. Escreva como falaria (“esquema elétrico do arla do scania r540”). Tudo abre dentro do app e fica salvo para uso offline.')}
     <div class="toolbar">
-      <div class="searchbox">${icon('search')}<input class="in" id="q" placeholder="Buscar por nome, marca, modelo, sistema… (Ex.: 'arla scania esquema')" autocomplete="off" value="${esc(q)}" aria-label="Buscar"><button class="btn ghost sm icon clear" id="qClear" aria-label="Limpar busca"${q ? '' : ' hidden'}>${icon('x')}</button></div>
+      <div class="searchbox">${icon('search')}<input class="in" id="q" placeholder="Escreva como falaria: esquema elétrico do arla do scania r540, código de falha volvo fh, bomba cp3…" autocomplete="off" value="${esc(q)}" aria-label="Buscar"><button class="btn ghost sm icon clear" id="qClear" aria-label="Limpar busca"${q ? '' : ' hidden'}>${icon('x')}</button></div>
       <div class="filters">
         <div class="seg" id="fArea" role="group" aria-label="Área">${AREA_BTNS.map(([v, ic, l]) => `<button data-v="${v}" aria-pressed="${area === v}">${ic ? icon(ic) + ' ' : ''}${l}</button>`).join('')}</div>
         <select class="in" id="fBrand" aria-label="Marca"></select>
@@ -22,9 +24,12 @@ export function render(params) {
       </div>
       <div class="resinfo" id="resinfo" aria-live="polite"></div>
     </div>
+    <div id="answer"></div>
     <div id="results"></div>
   </div>`;
 }
+
+const emptyHint = (Q) => `<div class="empty">${icon('search')}<h3>Nada no acervo com esses termos</h3><p class="muted">${Q.ignored.length ? `Não reconheci: <b>${esc(Q.ignored.join(', '))}</b>. ` : ''}Tente menos palavras, só a marca e o sistema (ex.: “scania arla”), ou veja os esquemas de referência acima.</p></div>`;
 
 const options = (all, entries, sel, label) =>
   `<option value="">${all}</option>` + entries.map(([k, n]) => `<option value="${esc(k)}"${k === sel ? ' selected' : ''}>${esc(label(k))} (${n})</option>`).join('');
@@ -43,10 +48,12 @@ export function wire(root, params) {
 
   const run = () => {
     const t0 = performance.now();
-    const res = search(q.value, f);
+    const res = search(q.value, f), Q = understand(q.value);
     const ms = performance.now() - t0;
+    const ans = q.value.trim() ? answerBlock(Q) : '';
+    if ($('#answer', root).dataset.v !== ans) { $('#answer', root).innerHTML = ans; $('#answer', root).dataset.v = ans; paint($('#answer', root)); }
     $('#resinfo', root).innerHTML = `<b>${plural(res.length, 'documento')}</b> <span>· ${ms < 1 ? '<1' : ms.toFixed(0)} ms</span>`;
-    mountList(results, res, { terms: norm(q.value).split(' ').filter(Boolean) });
+    mountList(results, res, { terms: highlightTerms(Q), emptyHtml: emptyHint(Q) });
     $('#qClear', root).hidden = !q.value;
     replace('acervo', { q: q.value, ...f });
   };

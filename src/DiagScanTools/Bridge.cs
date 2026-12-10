@@ -50,7 +50,7 @@ internal sealed class Bridge(MainForm form, WebView2 web)
         var id = Str(args, "id", 100);
         if (!AppPaths.IsValidId(id)) throw new UserFacingException("Documento inválido.");
         var ext = FileKinds.ExtFromName(Str(args, "name"))
-                  ?? throw new UserFacingException("Este tipo de arquivo não pode ser aberto pelo app. Use \"Abrir no Drive\".");
+                  ?? throw new UserFacingException("Este tipo de arquivo não pode ser aberto pelo app.");
         return (id, ext);
     }
 
@@ -92,13 +92,13 @@ internal sealed class Bridge(MainForm form, WebView2 web)
                 };
             }
 
-            case "doc.openExternal":
+            case "doc.office":
             {
                 var (id, ext) = Doc(args);
-                if (FileKinds.KindOf(ext) is not ("office" or "image")) throw new UserFacingException("Abra este documento pelo visualizador do app.");
+                if (ext is not (".docx" or ".pptx" or ".xlsx" or ".odt"))
+                    throw new UserFacingException("Formato antigo do Office (.doc/.ppt/.xls): use \"Salvar cópia\" para abrir no seu programa.");
                 var path = await _docs.GetAsync(id, ext, null, CancellationToken.None);
-                if (!SafeShell.OpenCachedDocument(path)) throw new UserFacingException("Não foi possível abrir o arquivo.");
-                return null;
+                return await Task.Run(() => OfficeReader.Read(path, ext));
             }
 
             case "doc.saveAs":
@@ -120,15 +120,6 @@ internal sealed class Bridge(MainForm form, WebView2 web)
                 if (!string.Equals(Path.GetExtension(saved), ext, StringComparison.OrdinalIgnoreCase)) saved += ext;
                 await Task.Run(() => File.Copy(path, saved, overwrite: true));
                 return true;
-            }
-
-            case "doc.openDrive":
-            {
-                var id = Str(args, "id", 100);
-                if (!AppPaths.IsValidId(id)) throw new UserFacingException("Documento inválido.");
-                var folder = args.TryGetProperty("folder", out var f) && f.ValueKind == JsonValueKind.True;
-                SafeShell.OpenUrl(folder ? $"https://drive.google.com/drive/folders/{id}" : $"https://drive.google.com/file/d/{id}/view");
-                return null;
             }
 
             case "cache.clear":

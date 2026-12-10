@@ -2,9 +2,11 @@
 import { esc, icon, $, frag, perFrame } from '../core/dom.js';
 import { store } from '../core/store.js';
 import { NAV, go } from '../core/nav.js';
-import { catalog, search, norm, brandColor, TYPES, slug } from '../data/catalog.js';
+import { catalog, norm, TYPES, SYSTEMS, slug } from '../data/catalog.js';
+import { search, understand, highlightTerms } from '../data/query.js';
 import { searchKb } from '../data/kb.js';
-import { highlight, monogram, mi } from './components.js';
+import { schematicsFor } from '../data/schematics.js';
+import { highlight, brandBadge, mi } from './components.js';
 import { openDoc } from './viewer.js';
 import { leave } from './feedback.js';
 import { toggleTheme } from './theme.js';
@@ -59,14 +61,17 @@ export function openPalette() {
         items.push(it);
       }
     };
+    const Q = understand(q), hl = nq ? highlightTerms(Q) : [];
     const docs = nq ? search(q).slice(0, 7) : store.recent.map((id) => C.byId.get(id)).filter(Boolean).slice(0, 5);
     group(nq ? 'Documentos' : 'Recentes', docs.map((d) => ({
-      ic: mi(TYPES[d.type].icon, TYPES[d.type].color), h: highlight(d.title, terms),
+      ic: mi(TYPES[d.type].icon, TYPES[d.type].color), h: highlight(d.title, hl),
       sub: [d.brand, TYPES[d.type].name, d.folder].filter(Boolean).join(' · '), run: () => openDoc(d),
     })));
     if (nq) {
-      group('Marcas', C.brands.filter((b) => norm(b).includes(nq)).slice(0, 4).map((b) => ({
-        ic: `<div class="mono-badge" data-c="${brandColor(b)}">${esc(monogram(b))}</div>`, h: esc(b), sub: 'Marca', run: () => go('marca/' + slug(b)),
+      group('Modelos', Q.models.slice(0, 2).map((m) => ({ ic: brandBadge(m.brand), h: esc(m.line), sub: `${m.brand} · ${m.engines}`, run: () => go('marca/' + slug(m.brand)) })));
+      group('Esquemas de referência', schematicsFor(terms, Q.sys).slice(0, 3).map((s) => ({ ic: mi(s.icon, SYSTEMS[s.sys].color), h: esc(s.title), sub: 'Esquema desenhado no app', run: () => go('esquema/' + s.id) })));
+      group('Marcas', C.brands.filter((b) => norm(b).includes(nq) || Q.brands.includes(b)).slice(0, 4).map((b) => ({
+        ic: brandBadge(b), h: esc(b), sub: 'Marca', run: () => go('marca/' + slug(b)),
       })));
       group('Base técnica', searchKb(q).slice(0, 5).map((k) => ({ ic: mi(k.icon, '#3BA7FF'), h: esc(k.title), sub: k.sub, run: () => go('base', { tab: k.tab, q: k.q }) })));
       group('Ferramentas', TOOLS.filter(([l]) => norm(l).includes(nq)).map(([l, ic, fn]) => ({ ic: mi(ic, '#34D399'), h: esc(l), run: fn })));

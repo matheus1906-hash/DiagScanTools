@@ -2,9 +2,19 @@
 import { esc, icon, $, frag } from '../core/dom.js';
 import { store } from '../core/store.js';
 import { brandColor, SYSTEMS, TYPES, slug } from '../data/catalog.js';
+import { logoOf } from '../data/logos.js';
 
 export const monogram = (n) =>
   n.replace(/[^A-Za-z0-9 /]/g, '').split(/[ /]+/).filter(Boolean).map((w) => w[0]).join('').slice(0, 3).toUpperCase() || n.slice(0, 2).toUpperCase();
+
+/** Logo oficial da marca (embutida no app, funciona offline) ou, se não houver, as iniciais na cor da marca. */
+export function brandBadge(name, size = '') {
+  const file = logoOf(name);
+  const cls = 'mono-badge' + (size ? ' ' + size : '');
+  return file
+    ? `<div class="${cls} logo"><img src="img/brands/${file}" alt="${esc(name)}" decoding="async"></div>`
+    : `<div class="${cls}" data-c="${brandColor(name)}">${esc(monogram(name))}</div>`;
+}
 
 export const mi = (ic, color) => `<div class="mi" data-c="${color}">${icon(ic)}</div>`;
 
@@ -22,7 +32,7 @@ export const stat = (ic, color, n, label) =>
 
 export const brandCard = (b, n) => {
   const c = brandColor(b);
-  return `<a class="brand-card" href="#/marca/${slug(b)}" data-c="${c}"><div class="mono-badge" data-c="${c}">${esc(monogram(b))}</div><div><b>${esc(b)}</b><span>${n} documento${n > 1 ? 's' : ''}</span></div>${icon('chev')}</a>`;
+  return `<a class="brand-card" href="#/marca/${slug(b)}" data-c="${c}">${brandBadge(b)}<div><b>${esc(b)}</b><span>${n} documento${n > 1 ? 's' : ''}</span></div>${icon('chev')}</a>`;
 };
 
 export const chipRow = (id, allLabel, total, entries, label = (k) => k) =>
@@ -61,7 +71,7 @@ export function docItem(d, terms = []) {
     </div>
     <div class="acts">
       <button class="btn ghost sm icon${fav ? ' on' : ''}" data-act="fav" aria-label="${favLabel}" title="${favLabel}">${icon('star')}</button>
-      <button class="btn ghost sm icon" data-act="drive" aria-label="Abrir no Google Drive" title="Abrir no Google Drive">${icon('external')}</button>
+
     </div>
   </article>`;
 }

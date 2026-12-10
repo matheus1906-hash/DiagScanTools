@@ -63,7 +63,7 @@ internal static class SafeShell
     private static readonly HashSet<string> AllowedHosts = new(StringComparer.OrdinalIgnoreCase)
     {
         // App
-        "drive.google.com", "github.com", "developer.microsoft.com",
+        "github.com", "developer.microsoft.com",
         // Fontes oficiais citadas na base técnica (js/data/kb.js). Hosts exatos, sem curingas.
         "www.scania.com", "tis.scania.com", "bodybuilder.scania.com",
         "www.volvotrucks.us", "www.macktrucks.com", "rmi.daf.com",
@@ -84,14 +84,4 @@ internal static class SafeShell
         return true;
     }
 
-    /// <summary>Abre um documento de escritório/imagem do cache no programa padrão. PDFs e executáveis nunca.</summary>
-    public static bool OpenCachedDocument(string fullPath)
-    {
-        var ext = Path.GetExtension(fullPath);
-        if (FileKinds.KindOf(ext) is not ("office" or "image")) return false;
-        var docs = Path.GetFullPath(AppPaths.Docs) + Path.DirectorySeparatorChar;
-        if (!Path.GetFullPath(fullPath).StartsWith(docs, StringComparison.OrdinalIgnoreCase) || !File.Exists(fullPath)) return false;
-        Process.Start(new ProcessStartInfo(fullPath) { UseShellExecute = true });
-        return true;
-    }
 }

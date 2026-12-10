@@ -5,7 +5,7 @@ import { native, call } from './core/bridge.js';
 import { catalog, loadCatalog } from './data/catalog.js';
 import { applyTheme, applyMotion, toggleTheme } from './ui/theme.js';
 import { installRipple, toast, toastError } from './ui/feedback.js';
-import { openDoc, closeViewer, toggleFav, openInDrive } from './ui/viewer.js';
+import { openDoc, closeViewer, toggleFav } from './ui/viewer.js';
 import { openPalette } from './ui/palette.js';
 import { render, currentPage } from './router.js';
 
@@ -24,7 +24,6 @@ function onClick(e) {
   const act = t.closest('[data-act]');
   const d = docFrom(item);
   if (act?.dataset.act === 'fav') toggleFav(d.id);
-  else if (act?.dataset.act === 'drive') openInDrive(d.id);
   else openDoc(d);
 }
 
@@ -47,6 +46,7 @@ function wireGlobals() {
   addEventListener('hashchange', render);
   // Páginas que mostram favoritos/baixados se atualizam quando o visualizador fecha.
   addEventListener('dst:viewer-closed', () => ['inicio', 'salvos'].includes(currentPage()) && render());
+  addEventListener('dst:offline-changed', () => ['marca', 'ajustes', 'salvos', 'inicio'].includes(currentPage()) && render());
 }
 
 async function boot() {

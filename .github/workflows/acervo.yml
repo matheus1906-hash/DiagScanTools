@@ -9,7 +9,7 @@ on:
         description: 'Máximo de arquivos novos nesta execução (0 = todos)'
         default: '0'
   schedule:
-    - cron: '17 6 * * 1'   # toda segunda: tenta de novo os que a cota do Drive bloqueou
+    - cron: '17 6 * * *'   # todo dia: tenta de novo os que a cota do Drive bloqueou (rápido quando não falta nada)
 
 permissions:
   contents: write

@@ -46,7 +46,7 @@ Veja [SECURITY.md](SECURITY.md). Em resumo:
 Tudo roda no GitHub Actions; não precisa de computador local:
 
 - **Build Windows**: compila o .exe a cada push (baixe em *Actions → Build Windows → Artifacts*). Numa tag `v*` publica o Release.
-- **Acervo**: copia os documentos do Drive para a release `acervo` (rode em *Actions → Acervo → Run workflow*). É incremental e roda sozinho toda segunda para pegar os arquivos que a cota do Drive bloqueou. Ao terminar, dispara um novo build com o índice atualizado.
+- **Acervo**: copia os documentos do Drive para a release `acervo` (rode em *Actions → Acervo → Run workflow*). É incremental e roda sozinho todo dia para pegar os arquivos que a cota do Drive bloqueou. Ao terminar, dispara um novo build com o índice atualizado.
 
 Para compilar à mão (opcional): Windows 10/11 e [.NET 10 SDK](https://dotnet.microsoft.com/download).
 

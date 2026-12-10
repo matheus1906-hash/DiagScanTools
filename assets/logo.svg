@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
+  <defs>
+    <linearGradient id="dstG" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFD15C"/><stop offset=".55" stop-color="#FFA21F"/><stop offset="1" stop-color="#E8650F"/></linearGradient>
+    <radialGradient id="dstC" cx="32" cy="28" r="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#232A35"/><stop offset="1" stop-color="#0F1217"/></radialGradient>
+  </defs>
+  <g class="lg-gear"><path d="M27.16 7.47 L27.99 1.77 L36.01 1.77 L36.84 7.47 L42.50 9.31 L46.53 5.18 L53.02 9.90 L50.33 15.00 L53.83 19.82 L59.52 18.84 L62.00 26.47 L56.82 29.02 L56.82 34.98 L62.00 37.53 L59.52 45.16 L53.83 44.18 L50.33 49.00 L53.02 54.10 L46.53 58.82 L42.50 54.69 L36.84 56.53 L36.01 62.23 L27.99 62.23 L27.16 56.53 L21.50 54.69 L17.47 58.82 L10.98 54.10 L13.67 49.00 L10.17 44.18 L4.48 45.16 L2.00 37.53 L7.18 34.98 L7.18 29.02 L2.00 26.47 L4.48 18.84 L10.17 19.82 L13.67 15.00 L10.98 9.90 L17.47 5.18 L21.50 9.31Z" fill="url(#dstG)"/><circle cx="32" cy="32" r="21.2" fill="#B5530C" opacity=".35"/></g>
+  <circle cx="32" cy="32" r="19.4" fill="url(#dstC)"/>
+  <circle cx="32" cy="32" r="19.4" fill="none" stroke="#FFB52E" stroke-opacity=".35" stroke-width="1"/>
+  <path d="M15.5 33.5h7l3-8.5 5 16 4.2-12.5 2.6 5h11.2" fill="none" stroke="#FFC24A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48.5" cy="33.5" r="2.2" fill="#FFE3A3"/>
+</svg>

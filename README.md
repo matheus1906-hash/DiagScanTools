@@ -36,7 +36,7 @@ Veja [SECURITY.md](SECURITY.md). Em resumo:
 - A interface vai **embutida no .exe** e é servida da memória: não há arquivos de página no disco para adulterar.
 - **CSP rígida**: sem scripts externos, `eval`, plugins, formulários, câmera, microfone ou localização.
 - A página só fala com o sistema por uma **lista fechada de comandos**, e todo argumento é validado (IDs do Drive por regex, extensões por lista branca).
-- Documentos vêm do **acervo próprio** (release `acervo` deste repositório) e cada um é conferido pelo **SHA-256 do índice embutido no .exe**. Downloads só via HTTPS (TLS 1.2+) para hosts fixos, com redirecionamentos validados, limite de 600 MB e **conferência da assinatura** do arquivo (um "PDF" que não começa com `%PDF` é descartado). A gravação é atômica.
+- Documentos vêm do **acervo próprio** (repositório [DiagScanTools-acervo](https://github.com/matheus1906-hash/DiagScanTools-acervo)) e cada um é conferido pelo **SHA-256 do índice** (embutido no .exe e completado pelo índice publicado). Downloads só via HTTPS (TLS 1.2+) para hosts fixos, com redirecionamentos validados, limite de 600 MB e **conferência da assinatura** do arquivo (um "PDF" que não começa com `%PDF` é descartado). A gravação é atômica.
 - O app **nunca executa** arquivos baixados. Executáveis e scripts do Drive são excluídos do índice.
 - DevTools, menu de contexto, autofill, atalhos do navegador, downloads da página e novas janelas ficam desativados. Links externos só abrem para uma lista fechada de domínios oficiais (conferida por `tools/check_hosts.py`).
 - Sem privilégios de administrador (`asInvoker`), proteção contra DLL hijacking e instância única.
@@ -46,7 +46,7 @@ Veja [SECURITY.md](SECURITY.md). Em resumo:
 Tudo roda no GitHub Actions; não precisa de computador local:
 
 - **Build Windows**: compila o .exe a cada push (baixe em *Actions → Build Windows → Artifacts*). Quando a `<Version>` do csproj muda, publica sozinho um novo lançamento (notas em `docs/releases/vX.Y.Z.md`).
-- **Acervo**: copia os documentos do Drive para a release `acervo` (rode em *Actions → Acervo → Run workflow*). É incremental e roda sozinho todo dia para pegar os arquivos que a cota do Drive bloqueou. Ao terminar, dispara um novo build com o índice atualizado.
+- **Acervo** (no repositório [DiagScanTools-acervo](https://github.com/matheus1906-hash/DiagScanTools-acervo)): copia os documentos do Drive para a release `acervo` de lá. É incremental e roda sozinho todo dia para pegar os arquivos que a cota do Drive bloqueou. O app lê o índice publicado, então os arquivos novos aparecem sem precisar de outro .exe.
 
 Para compilar à mão (opcional): Windows 10/11 e [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
@@ -63,7 +63,7 @@ src/DiagScanTools/
   MainForm.cs         janela, WebView2 endurecido, CSP e servidor de recursos embutidos
   Bridge.cs           ponte interface ⇄ sistema (lista fechada de comandos)
   DocumentStore.cs    download seguro + cache offline
-  Acervo.cs           índice do acervo próprio (embutido no build)
+  Acervo.cs           índice do acervo próprio (embutido no build + índice publicado)
   DriveCatalog.cs     leitura do índice da pasta pública do Drive
   wwwroot/            interface (HTML/CSS/JS sem dependências externas)
     js/app.js         entrada: eventos globais e inicialização
@@ -74,7 +74,6 @@ src/DiagScanTools/
     js/pages/         uma página por arquivo (render + wire)
     data/catalog.json snapshot do índice do Drive (só nomes e IDs)
 tools/crawl_drive.py  regenera o snapshot do índice
-tools/build_acervo.py copia os documentos para a release "acervo" (roda no Actions)
 tools/check_hosts.py  confere se os links da base técnica estão na lista de domínios permitidos
 ```
 
@@ -90,7 +89,7 @@ A cada push o GitHub Actions compila o .exe. Ao mudar a versão no csproj, ele p
 
 ## Conteúdo
 
-Os documentos ficam no **acervo próprio** da plataforma: pacotes anexados à release `acervo` deste repositório, com um índice (posição, tamanho e SHA-256 de cada arquivo) embutido no .exe. O app baixa só o trecho de cada documento e confere o hash. Enquanto um arquivo ainda não foi copiado, o app o busca no Drive de origem como reserva. Manuais e esquemas pertencem aos respectivos fabricantes e autores.
+Os documentos ficam no **acervo próprio** da plataforma: pacotes anexados à release `acervo` do repositório [DiagScanTools-acervo](https://github.com/matheus1906-hash/DiagScanTools-acervo), com um índice (posição, tamanho e SHA-256 de cada arquivo). O app baixa só o trecho de cada documento e confere o hash. Enquanto um arquivo ainda não foi copiado, o app o busca no Drive de origem como reserva. Manuais e esquemas pertencem aos respectivos fabricantes e autores.
 
 **Logos das marcas:** os arquivos em `src/DiagScanTools/wwwroot/img/brands/` vêm do [Wikimedia Commons](https://commons.wikimedia.org) (o link de cada um está em `js/data/logos.js`). Todas as marcas e logotipos são propriedade dos respectivos donos e aparecem aqui só para identificar a marca de cada documento — o Diag Scan Tools não tem vínculo nem endosso de nenhum fabricante. Para atualizar: `python -I tools/install_logos.py <pasta baixada>`.
 

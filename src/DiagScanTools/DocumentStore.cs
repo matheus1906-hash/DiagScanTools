@@ -69,6 +69,8 @@ internal sealed class DocumentStore : IDisposable
         try
         {
             var fromAcervo = Acervo.TryGet(id, out var entry);
+            if (!fromAcervo && await RefreshIndexAsync(ct).ConfigureAwait(false))
+                fromAcervo = Acervo.TryGet(id, out entry);
             var url = fromAcervo
                 ? new Uri(Acervo.BaseUrl + entry.Pack)
                 : new Uri($"https://drive.usercontent.google.com/download?id={id}&export=download&confirm=t");
@@ -132,6 +134,36 @@ internal sealed class DocumentStore : IDisposable
             try { if (File.Exists(part)) File.Delete(part); } catch { }
             _gate.Release();
         }
+    }
+
+    private Task<bool>? _refresh;
+
+    /// <summary>Busca o índice publicado do acervo (no máximo uma vez por sessão) para achar documentos copiados depois do build.</summary>
+    private Task<bool> RefreshIndexAsync(CancellationToken ct)
+    {
+        var t = _refresh;
+        if (t is null || (t.IsCompleted && !t.Result)) _refresh = t = FetchIndexAsync(ct);
+        return t;
+    }
+
+    private async Task<bool> FetchIndexAsync(CancellationToken ct)
+    {
+        try
+        {
+            using var resp = await SendFollowingAsync(new Uri(Acervo.BaseUrl + "manifest.json"), null, ct).ConfigureAwait(false);
+            if (resp.StatusCode != HttpStatusCode.OK || resp.Content.Headers.ContentLength > Acervo.MaxManifestBytes) return false;
+            await using var src = await resp.Content.ReadAsStreamAsync(ct).ConfigureAwait(false);
+            using var ms = new MemoryStream();
+            var buf = new byte[1 << 16];
+            int n;
+            while ((n = await src.ReadAsync(buf, ct).ConfigureAwait(false)) > 0)
+            {
+                if (ms.Length + n > Acervo.MaxManifestBytes) return false;
+                ms.Write(buf, 0, n);
+            }
+            return Acervo.Update(ms.ToArray());
+        }
+        catch (Exception e) when (e is HttpRequestException or IOException or UserFacingException or OperationCanceledException) { return false; }
     }
 
     private async Task<HttpResponseMessage> SendFollowingAsync(Uri url, RangeHeaderValue? range, CancellationToken ct)

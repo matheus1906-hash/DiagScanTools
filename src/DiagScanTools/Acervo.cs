@@ -4,29 +4,73 @@ using System.Text.Json;
 namespace DiagScanTools;
 
 /// <summary>
-/// Índice do acervo próprio (release "acervo" do repositório), embutido no .exe no momento do build.
+/// Índice do acervo próprio (release "acervo" do repositório DiagScanTools-acervo).
 /// Cada documento é um trecho (offset + tamanho) de um pacote .bin, com SHA-256 conferido depois do download.
-/// Como o índice está dentro do .exe, um pacote adulterado no servidor é recusado.
+/// O índice embutido no .exe vale primeiro; o índice publicado (baixado por HTTPS do GitHub e guardado para uso offline)
+/// só completa os documentos copiados depois do build.
 /// </summary>
 internal static class Acervo
 {
-    public const string BaseUrl = "https://github.com/matheus1906-hash/DiagScanTools/releases/download/acervo/";
+    public const string BaseUrl = "https://github.com/matheus1906-hash/DiagScanTools-acervo/releases/download/acervo/";
 
     public sealed record Entry(string Pack, long Offset, long Length, string Sha256);
 
-    private static readonly Lazy<Dictionary<string, Entry>> Index = new(Load);
+    public const long MaxManifestBytes = 16L * 1024 * 1024;
+
+    private static readonly Lazy<Dictionary<string, Entry>> Index = new(() =>
+    {
+        using var s = Assembly.GetExecutingAssembly().GetManifestResourceStream("acervo.json");
+        return s is null ? new(StringComparer.Ordinal) : Parse(s);
+    });
+
+    private static readonly string CachedRemote = Path.Combine(AppPaths.Root, "acervo.json");
+    private static volatile Dictionary<string, Entry>? _remote;
 
     public static int Count => Index.Value.Count;
 
-    public static bool TryGet(string id, out Entry entry) => Index.Value.TryGetValue(id, out entry!);
+    public static bool TryGet(string id, out Entry entry)
+    {
+        if (Index.Value.TryGetValue(id, out entry!)) return true;
+        _remote ??= LoadCached();
+        return _remote.TryGetValue(id, out entry!);
+    }
 
-    private static Dictionary<string, Entry> Load()
+    /// <summary>Guarda e passa a usar um índice publicado mais novo (bytes já baixados por HTTPS de host fixo).</summary>
+    public static bool Update(byte[] json)
+    {
+        if (json.Length > MaxManifestBytes) return false;
+        var map = Parse(new MemoryStream(json));
+        if (map.Count == 0) return false;
+        _remote = map;
+        try
+        {
+            var tmp = CachedRemote + ".part";
+            File.WriteAllBytes(tmp, json);
+            File.Move(tmp, CachedRemote, overwrite: true);
+        }
+        catch (IOException) { }
+        return true;
+    }
+
+    private static Dictionary<string, Entry> LoadCached()
+    {
+        try
+        {
+            if (File.Exists(CachedRemote) && new FileInfo(CachedRemote).Length <= MaxManifestBytes)
+            {
+                using var s = File.OpenRead(CachedRemote);
+                return Parse(s);
+            }
+        }
+        catch (IOException) { }
+        return new(StringComparer.Ordinal);
+    }
+
+    private static Dictionary<string, Entry> Parse(Stream s)
     {
         var map = new Dictionary<string, Entry>(StringComparer.Ordinal);
         try
         {
-            using var s = Assembly.GetExecutingAssembly().GetManifestResourceStream("acervo.json");
-            if (s is null) return map;
             using var doc = JsonDocument.Parse(s);
             foreach (var f in doc.RootElement.GetProperty("files").EnumerateObject())
             {
@@ -35,7 +79,9 @@ internal static class Acervo
                 var sha = v.GetProperty("h").GetString() ?? "";
                 // Só nomes de pacote no formato esperado e hashes válidos: nada vira URL arbitrária.
                 if (!AppPaths.IsValidId(f.Name) || !IsPackName(pack) || sha.Length != 64) continue;
-                map[f.Name] = new Entry(pack, v.GetProperty("o").GetInt64(), v.GetProperty("n").GetInt64(), sha.ToLowerInvariant());
+                long o = v.GetProperty("o").GetInt64(), n = v.GetProperty("n").GetInt64();
+                if (o < 0 || n <= 0 || n > DocumentStore.MaxBytes) continue;
+                map[f.Name] = new Entry(pack, o, n, sha.ToLowerInvariant());
             }
         }
         catch (Exception) { map.Clear(); }

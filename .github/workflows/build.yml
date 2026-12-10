@@ -6,9 +6,6 @@ on:
     tags: ['v*']
   pull_request:
   workflow_dispatch:
-  workflow_run:
-    workflows: [Acervo]
-    types: [completed]
 
 permissions:
   contents: write
@@ -21,13 +18,14 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
-      - name: Embutir o índice do acervo (release "acervo")
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Embutir o índice do acervo (repositório DiagScanTools-acervo)
+        shell: bash
         run: |
-          gh release download acervo -p manifest.json -O src/DiagScanTools/acervo.json --clobber
-          if ($LASTEXITCODE -ne 0) { Write-Host "Acervo ainda não publicado: o app usa o Drive como reserva."; $global:LASTEXITCODE = 0 }
+          curl -fsSL --retry 3 -o src/DiagScanTools/acervo.json \
+            https://github.com/matheus1906-hash/DiagScanTools-acervo/releases/download/acervo/manifest.json \
+            || curl -fsSL --retry 3 -o src/DiagScanTools/acervo.json \
+            https://github.com/matheus1906-hash/DiagScanTools/releases/download/acervo/manifest.json \
+            || { rm -f src/DiagScanTools/acervo.json; echo "Índice do acervo indisponível: o app busca o índice publicado ao abrir."; }
       - name: Publicar .exe (arquivo único)
         run: dotnet publish src/DiagScanTools/DiagScanTools.csproj -c Release -o dist
       - name: Limpar e calcular hash
@@ -54,4 +52,4 @@ jobs:
           $notes = if (Test-Path "docs/releases/$v.md") { "docs/releases/$v.md" } else { $null }
           $ghArgs = @($v, "dist/DiagScanTools.exe", "dist/SHA256.txt", "--target", "${{ github.sha }}", "--title", "Diag Scan Tools $v", "--latest")
           if ($notes) { $ghArgs += @("--notes-file", $notes) } else { $ghArgs += "--generate-notes" }
-          gh release create @args
+          gh release create @ghArgs

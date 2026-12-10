@@ -41,7 +41,7 @@ export function render() {
     <section class="card"><h2>${icon('shield')} Segurança</h2>
       <ul class="sec-list mt">${SECURITY.map((s) => `<li>${icon('check')}<span>${esc(s)}</span></li>`).join('')}</ul>
     </section>
-    <section class="card"><h2>Sobre</h2><p class="muted mt" id="about">Diag Scan Tools v0.1</p>
+    <section class="card"><h2>Sobre</h2><p class="muted mt" id="about">Diag Scan Tools v0.2</p>
       <div class="row mt"><button class="btn ghost" data-url="${REPO}">${icon('external')} Projeto no GitHub</button><span class="muted small">Atalhos: <kbd>Ctrl K</kbd> buscar · <kbd>F11</kbd> tela cheia · <kbd>Esc</kbd> fechar</span></div>
     </section>
   </div>`;

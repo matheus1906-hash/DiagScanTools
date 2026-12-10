@@ -20,7 +20,7 @@ export function render() {
   return `<div class="wrap">
     <section class="bento">
       <div class="hero">
-        <span class="eyebrow"><i></i>Diag Scan Tools · v0.1</span>
+        <span class="eyebrow"><i></i>Diag Scan Tools · v0.2</span>
         <h1>O acervo da oficina, <em>num clique.</em></h1>
         <p>Esquemas elétricos, manuais de serviço, códigos de falha e tabelas de ${F.brands.length} marcas — caminhões, ônibus, máquinas e tratores. Busque por marca, sistema, modelo ou sintoma.</p>
         <form class="hero-search" id="heroSearch" role="search">${icon('search')}<input id="heroQ" placeholder="Ex.: esquema ARLA Scania, código falha Volvo, câmbio ZF…" autocomplete="off" aria-label="Buscar no acervo"><button class="btn pri" type="submit">Buscar</button></form>

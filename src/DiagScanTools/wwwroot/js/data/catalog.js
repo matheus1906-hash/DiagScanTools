@@ -168,10 +168,24 @@ export async function loadCatalog() {
   return buildIndex(raw);
 }
 
+// Pastas importadas de .zip baixados do Google Drive: o zip ganha um sufixo de data ("-20261211T122455Z-1-001")
+// e o "/" dos nomes vira "_". Aqui elas voltam a ter o mesmo caminho das pastas do acervo.
+const ZIP_STAMP = /-\d{8}T\d{6}Z-\d+-\d{3}$/;
+const TOP_FIX = { 'CAMINHÕES, ÔNIBUS & CARRETAS_': ['CAMINHÕES, ÔNIBUS & CARRETAS'], 'LINHA AMARELA_VERDE & TRATORES': ['MÁQUINAS & TRATORES', 'LINHA AMARELA', 'VERDE & TRATORES'] };
+export function fixImportedPath(p) {
+  const segs = String(p || '').split('/').filter((x, i) => !(i === 0 && x === 'DiagScanTools BASE') && !ZIP_STAMP.test(x.trim()));
+  const out = [];
+  for (const x of segs) {
+    if (!out.length && TOP_FIX[x]) out.push(...TOP_FIX[x]);
+    else out.push(x.replace(/_+$/, '').replace(/_/g, ' / '));
+  }
+  return out.join('/');
+}
+
 function mergeExtra(raw, extra) {
   if (!Array.isArray(extra?.paths) || !Array.isArray(extra?.items)) return;
   const off = raw.paths.length;
-  raw.paths = raw.paths.concat(extra.paths);
+  raw.paths = raw.paths.concat(extra.paths.map((x) => ({ ...x, p: fixImportedPath(x.p) })));
   raw.items = raw.items.concat(extra.items.map(([id, name, pidx, mod]) => [id, name, pidx + off, mod]));
 }
 

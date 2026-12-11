@@ -159,7 +159,20 @@ const collate = new Intl.Collator('pt-BR', { sensitivity: 'base', numeric: true 
 export async function loadCatalog() {
   const res = await fetch('data/catalog.json', { cache: 'no-store' });
   if (!res.ok) throw new Error('Índice do acervo indisponível (' + res.status + ').');
-  return buildIndex(await res.json());
+  const raw = await res.json();
+  // Arquivos importados de fora do Drive (tools/importar_pasta.py): índice separado, que "Atualizar acervo" não substitui.
+  try {
+    const ex = await fetch('data/extra.json', { cache: 'no-store' });
+    if (ex.ok) mergeExtra(raw, await ex.json());
+  } catch { /* sem índice extra */ }
+  return buildIndex(raw);
+}
+
+function mergeExtra(raw, extra) {
+  if (!Array.isArray(extra?.paths) || !Array.isArray(extra?.items)) return;
+  const off = raw.paths.length;
+  raw.paths = raw.paths.concat(extra.paths);
+  raw.items = raw.items.concat(extra.items.map(([id, name, pidx, mod]) => [id, name, pidx + off, mod]));
 }
 
 export function buildIndex(raw) {

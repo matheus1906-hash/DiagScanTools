@@ -6,3 +6,4 @@ dist/
 *.part
 src/DiagScanTools/acervo.json
 __pycache__/
+importacao-relatorio.txt

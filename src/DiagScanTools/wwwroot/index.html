@@ -62,33 +62,39 @@
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5.5h16l-6.2 7.3v5.4l-3.6 1.8v-7.2z"/></symbol>
   <symbol id="i-network" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1.2"/><rect x="3" y="16" width="6" height="5" rx="1.2"/><rect x="15" y="16" width="6" height="5" rx="1.2"/><path d="M12 8v4M6 16v-4h12v4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></symbol>
   <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M7.5 14h9"/></symbol>
 </svg>
 
 <div class="app" id="app">
-  <nav class="rail" aria-label="Navegação principal">
-    <a class="rail-logo" href="#/inicio" aria-label="Diag Scan Tools — início"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gr" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFD15C"/><stop offset=".55" stop-color="#FFA21F"/><stop offset="1" stop-color="#E8650F"/></linearGradient><radialGradient id="cr" cx="32" cy="28" r="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#232A35"/><stop offset="1" stop-color="#0F1217"/></radialGradient></defs><g class="lg-gear"><path d="M27.16 7.47 L27.99 1.77 L36.01 1.77 L36.84 7.47 L42.50 9.31 L46.53 5.18 L53.02 9.90 L50.33 15.00 L53.83 19.82 L59.52 18.84 L62.00 26.47 L56.82 29.02 L56.82 34.98 L62.00 37.53 L59.52 45.16 L53.83 44.18 L50.33 49.00 L53.02 54.10 L46.53 58.82 L42.50 54.69 L36.84 56.53 L36.01 62.23 L27.99 62.23 L27.16 56.53 L21.50 54.69 L17.47 58.82 L10.98 54.10 L13.67 49.00 L10.17 44.18 L4.48 45.16 L2.00 37.53 L7.18 34.98 L7.18 29.02 L2.00 26.47 L4.48 18.84 L10.17 19.82 L13.67 15.00 L10.98 9.90 L17.47 5.18 L21.50 9.31Z" fill="url(#gr)"/><circle cx="32" cy="32" r="21.2" fill="#B5530C" opacity=".35"/></g><circle cx="32" cy="32" r="19.4" fill="url(#cr)"/><circle cx="32" cy="32" r="19.4" fill="none" stroke="#FFB52E" stroke-opacity=".35" stroke-width="1"/><path class="lg-pulse" d="M15.5 33.5h7l3-8.5 5 16 4.2-12.5 2.6 5h11.2" fill="none" stroke="#FFC24A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle class="lg-dot" cx="48.5" cy="33.5" r="2.2" fill="#FFE3A3"/></svg></a>
-    <div class="rail-nav" id="nav">
+  <nav class="side" aria-label="Navegação principal">
+    <a class="side-brand" href="#/inicio" aria-label="Diag Scan Tools — início"><span class="side-logo"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gr" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9CC4FF"/><stop offset=".55" stop-color="#3B82F6"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient><radialGradient id="cr" cx="32" cy="28" r="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#151B24"/><stop offset="1" stop-color="#05070A"/></radialGradient></defs><g class="lg-gear"><path d="M27.16 7.47 L27.99 1.77 L36.01 1.77 L36.84 7.47 L42.50 9.31 L46.53 5.18 L53.02 9.90 L50.33 15.00 L53.83 19.82 L59.52 18.84 L62.00 26.47 L56.82 29.02 L56.82 34.98 L62.00 37.53 L59.52 45.16 L53.83 44.18 L50.33 49.00 L53.02 54.10 L46.53 58.82 L42.50 54.69 L36.84 56.53 L36.01 62.23 L27.99 62.23 L27.16 56.53 L21.50 54.69 L17.47 58.82 L10.98 54.10 L13.67 49.00 L10.17 44.18 L4.48 45.16 L2.00 37.53 L7.18 34.98 L7.18 29.02 L2.00 26.47 L4.48 18.84 L10.17 19.82 L13.67 15.00 L10.98 9.90 L17.47 5.18 L21.50 9.31Z" fill="url(#gr)"/><circle cx="32" cy="32" r="21.2" fill="#0B2A66" opacity=".35"/></g><circle cx="32" cy="32" r="19.4" fill="url(#cr)"/><circle cx="32" cy="32" r="19.4" fill="none" stroke="#60A5FA" stroke-opacity=".35" stroke-width="1"/><path class="lg-pulse" d="M15.5 33.5h7l3-8.5 5 16 4.2-12.5 2.6 5h11.2" fill="none" stroke="#7DD3FC" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle class="lg-dot" cx="48.5" cy="33.5" r="2.2" fill="#E0F2FE"/></svg></span><span class="side-name">Diag Scan<b>Tools</b></span></a>
+    <div class="side-nav" id="nav">
+      <small>Consulta</small>
       <a href="#/inicio" data-r="inicio"><svg class="i"><use href="#i-home"/></svg><span>Início</span></a>
       <a href="#/acervo" data-r="acervo"><svg class="i"><use href="#i-library"/></svg><span>Acervo</span></a>
       <a href="#/marcas" data-r="marcas"><svg class="i"><use href="#i-tag"/></svg><span>Marcas</span></a>
+      <small>Diagnóstico</small>
       <a href="#/esquemas" data-r="esquemas"><svg class="i"><use href="#i-schematic"/></svg><span>Esquemas</span></a>
-      <a href="#/codigos" data-r="codigos"><svg class="i"><use href="#i-alert"/></svg><span>Códigos</span></a>
-      <a href="#/base" data-r="base"><svg class="i"><use href="#i-book"/></svg><span>Base</span></a>
+      <a href="#/codigos" data-r="codigos"><svg class="i"><use href="#i-alert"/></svg><span>Códigos de falha</span></a>
+      <a href="#/base" data-r="base"><svg class="i"><use href="#i-book"/></svg><span>Base técnica</span></a>
+      <small>Oficina</small>
       <a href="#/ferramentas" data-r="ferramentas"><svg class="i"><use href="#i-tools"/></svg><span>Ferramentas</span></a>
       <a href="#/salvos" data-r="salvos"><svg class="i"><use href="#i-star"/></svg><span>Salvos</span></a>
     </div>
-    <a class="rail-btn" href="#/ajustes" data-r="ajustes" aria-label="Ajustes"><svg class="i"><use href="#i-gear"/></svg></a>
+    <div class="side-foot">
+      <a href="#/ajustes" data-r="ajustes"><svg class="i"><use href="#i-gear"/></svg><span>Ajustes</span></a>
+      <button class="tb-btn" id="themeBtn" type="button" aria-label="Alternar tema claro/escuro"><svg class="i"><use href="#i-sun"/></svg></button>
+    </div>
   </nav>
 
   <div class="stage">
     <header class="topbar">
-      <a class="tb-brand" href="#/inicio"><span>Diag Scan</span> <b>Tools</b></a>
+      <div class="crumb" id="crumb" aria-live="polite"></div>
       <button class="cmdk" id="cmdk" type="button" aria-label="Buscar (Ctrl+K)">
         <svg class="i"><use href="#i-search"/></svg><span>Buscar manual, esquema, código, marca…</span><kbd>Ctrl K</kbd>
       </button>
       <div class="tb-status" id="netStatus" hidden><svg class="i"><use href="#i-cloud"/></svg><span>Sem internet — só documentos salvos</span></div>
-      <button class="tb-btn" id="themeBtn" type="button" aria-label="Alternar tema claro/escuro"><svg class="i"><use href="#i-sun"/></svg></button>
     </header>
     <main class="view" id="view" tabindex="-1"></main>
   </div>
@@ -106,6 +112,6 @@
 </section>
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
-<div class="boot" id="boot"><div class="boot-mark"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gb" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFD15C"/><stop offset=".55" stop-color="#FFA21F"/><stop offset="1" stop-color="#E8650F"/></linearGradient><radialGradient id="cb" cx="32" cy="28" r="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#232A35"/><stop offset="1" stop-color="#0F1217"/></radialGradient></defs><g class="lg-gear"><path d="M27.16 7.47 L27.99 1.77 L36.01 1.77 L36.84 7.47 L42.50 9.31 L46.53 5.18 L53.02 9.90 L50.33 15.00 L53.83 19.82 L59.52 18.84 L62.00 26.47 L56.82 29.02 L56.82 34.98 L62.00 37.53 L59.52 45.16 L53.83 44.18 L50.33 49.00 L53.02 54.10 L46.53 58.82 L42.50 54.69 L36.84 56.53 L36.01 62.23 L27.99 62.23 L27.16 56.53 L21.50 54.69 L17.47 58.82 L10.98 54.10 L13.67 49.00 L10.17 44.18 L4.48 45.16 L2.00 37.53 L7.18 34.98 L7.18 29.02 L2.00 26.47 L4.48 18.84 L10.17 19.82 L13.67 15.00 L10.98 9.90 L17.47 5.18 L21.50 9.31Z" fill="url(#gb)"/><circle cx="32" cy="32" r="21.2" fill="#B5530C" opacity=".35"/></g><circle cx="32" cy="32" r="19.4" fill="url(#cb)"/><circle cx="32" cy="32" r="19.4" fill="none" stroke="#FFB52E" stroke-opacity=".35" stroke-width="1"/><path class="lg-pulse" d="M15.5 33.5h7l3-8.5 5 16 4.2-12.5 2.6 5h11.2" fill="none" stroke="#FFC24A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle class="lg-dot" cx="48.5" cy="33.5" r="2.2" fill="#FFE3A3"/></svg></div><div class="boot-name">Diag Scan <b>Tools</b></div><div class="boot-bar"><i></i></div></div>
+<div class="boot" id="boot"><div class="boot-mark"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gb" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9CC4FF"/><stop offset=".55" stop-color="#3B82F6"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient><radialGradient id="cb" cx="32" cy="28" r="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#151B24"/><stop offset="1" stop-color="#05070A"/></radialGradient></defs><g class="lg-gear"><path d="M27.16 7.47 L27.99 1.77 L36.01 1.77 L36.84 7.47 L42.50 9.31 L46.53 5.18 L53.02 9.90 L50.33 15.00 L53.83 19.82 L59.52 18.84 L62.00 26.47 L56.82 29.02 L56.82 34.98 L62.00 37.53 L59.52 45.16 L53.83 44.18 L50.33 49.00 L53.02 54.10 L46.53 58.82 L42.50 54.69 L36.84 56.53 L36.01 62.23 L27.99 62.23 L27.16 56.53 L21.50 54.69 L17.47 58.82 L10.98 54.10 L13.67 49.00 L10.17 44.18 L4.48 45.16 L2.00 37.53 L7.18 34.98 L7.18 29.02 L2.00 26.47 L4.48 18.84 L10.17 19.82 L13.67 15.00 L10.98 9.90 L17.47 5.18 L21.50 9.31Z" fill="url(#gb)"/><circle cx="32" cy="32" r="21.2" fill="#0B2A66" opacity=".35"/></g><circle cx="32" cy="32" r="19.4" fill="url(#cb)"/><circle cx="32" cy="32" r="19.4" fill="none" stroke="#60A5FA" stroke-opacity=".35" stroke-width="1"/><path class="lg-pulse" d="M15.5 33.5h7l3-8.5 5 16 4.2-12.5 2.6 5h11.2" fill="none" stroke="#7DD3FC" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle class="lg-dot" cx="48.5" cy="33.5" r="2.2" fill="#E0F2FE"/></svg></div><div class="boot-name">Diag Scan <b>Tools</b></div><div class="boot-bar"><i></i></div></div>
 </body>
 </html>

@@ -32,7 +32,7 @@ export const stat = (ic, color, n, label) =>
 
 export const brandCard = (b, n) => {
   const c = brandColor(b);
-  return `<a class="brand-card" href="#/marca/${slug(b)}" data-c="${c}">${brandBadge(b)}<div><b>${esc(b)}</b><span>${n} documento${n > 1 ? 's' : ''}</span></div>${icon('chev')}</a>`;
+  return `<a class="brand-card" href="#/marca/${slug(b)}" data-c="${c}">${brandBadge(b, 'plate')}<div class="bc-t"><div><b>${esc(b)}</b><span>${n} documento${n > 1 ? 's' : ''}</span></div>${icon('arrow')}</div></a>`;
 };
 
 export const chipRow = (id, allLabel, total, entries, label = (k) => k) =>

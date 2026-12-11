@@ -1,5 +1,5 @@
 // Roteador: desenha a página do hash atual dentro de #view. Cada página exporta render() e, se precisar, wire().
-import { $, $$, paint } from './core/dom.js';
+import { $, $$, paint, icon, esc } from './core/dom.js';
 import { parse } from './core/nav.js';
 import { countUp } from './ui/feedback.js';
 import * as inicio from './pages/inicio.js';
@@ -33,6 +33,8 @@ export function render() {
   countUp(root);
   const nav = NAV_OF[name] || name;
   for (const a of $$('[data-r]')) a.dataset.r === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+  const crumb = $('#crumb'), link = $(`[data-r="${nav}"] span`);
+  if (crumb) crumb.innerHTML = `<span>Diag Scan Tools</span>${icon('chev')}<b>${esc(link ? link.textContent : '')}</b>`;
   if (name !== current) view.scrollTop = 0;
   current = name;
 }

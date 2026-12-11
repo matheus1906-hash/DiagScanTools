@@ -77,7 +77,7 @@ export function openPalette() {
       group('Ferramentas', TOOLS.filter(([l]) => norm(l).includes(nq)).map(([l, ic, fn]) => ({ ic: mi(ic, '#34D399'), h: esc(l), run: fn })));
     }
     group('Ir para', NAV.filter(([, l]) => !nq || norm(l).includes(nq)).map(([p, l, ic]) => ({ ic: mi(ic, '#8794A6'), h: esc(l), run: () => go(p) })));
-    if (nq) group('Acervo', [{ ic: mi('search', '#FFB52E'), h: `Ver todos os resultados para “${esc(q)}”`, run: () => go('acervo', { q }) }]);
+    if (nq) group('Acervo', [{ ic: mi('search', '#2F7BFF'), h: `Ver todos os resultados para “${esc(q)}”`, run: () => go('acervo', { q }) }]);
     list.replaceChildren(frag(html || '<div class="empty">Nada encontrado</div>'));
     sel = 0;
     mark();

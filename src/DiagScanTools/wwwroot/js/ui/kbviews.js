@@ -26,4 +26,4 @@ export const engineTable = (rows) => `<div class="tbl-wrap"><table class="tbl">
 export const spnRow = ([n, name, g, tip]) =>
   `<div class="spn" data-c="${groupColor[g]}"><span class="n mono">${n}</span><div><b>${esc(name)}</b><span>${esc(tip)}</span></div><span class="chip tint" data-c="${groupColor[g]}">${esc(SPN_GROUPS[g][0])}</span></div>`;
 
-const groupColor = { motor: '#FFB52E', comb: '#F97316', ar: '#3BA7FF', arref: '#06B6D4', pos: '#34D399', elet: '#A78BFA', veic: '#8794A6' };
+const groupColor = { motor: '#2F7BFF', comb: '#F97316', ar: '#3BA7FF', arref: '#06B6D4', pos: '#34D399', elet: '#A78BFA', veic: '#8794A6' };

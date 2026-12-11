@@ -8,7 +8,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>DiagScanTools</AssemblyName>
     <RootNamespace>DiagScanTools</RootNamespace>
-    <Version>0.2.0</Version>
+    <Version>0.3.0</Version>
     <Product>Diag Scan Tools</Product>
     <Description>Ferramenta de apoio ao diagnóstico para mecânica diesel</Description>
     <Copyright>Diag Scan Tools</Copyright>

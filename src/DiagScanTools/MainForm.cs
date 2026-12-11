@@ -18,7 +18,7 @@ internal sealed class MainForm : Form
         "connect-src 'self'; frame-src https://docs.diagscan; media-src 'none'; object-src 'none'; " +
         "base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 
-    private readonly WebView2 _web = new() { Dock = DockStyle.Fill, DefaultBackgroundColor = Color.FromArgb(14, 17, 22) };
+    private readonly WebView2 _web = new() { Dock = DockStyle.Fill, DefaultBackgroundColor = Color.FromArgb(7, 9, 12) };
     private readonly Bridge _bridge;
     private readonly Assembly _asm = typeof(MainForm).Assembly;
     private readonly Task<CoreWebView2Environment> _env;
@@ -34,7 +34,7 @@ internal sealed class MainForm : Form
         MinimumSize = new Size(980, 640);
         Size = new Size(1360, 860);
         StartPosition = FormStartPosition.CenterScreen;
-        BackColor = Color.FromArgb(14, 17, 22);
+        BackColor = Color.FromArgb(7, 9, 12);
         Icon = Icon.ExtractAssociatedIcon(Environment.ProcessPath!) ?? Icon;
         KeyPreview = true;
         Controls.Add(_web);

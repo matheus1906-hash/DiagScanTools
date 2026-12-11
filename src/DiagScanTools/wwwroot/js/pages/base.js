@@ -45,7 +45,7 @@ const VIEWS = {
     ${FLUIDS.map(([t, facts, src]) => `<section class="card mt"><h2>${esc(t)}</h2><ul class="sec-list mt">${facts.map((f) => `<li>${icon('check')}<span>${esc(f)}</span></li>`).join('')}</ul>${sources(src)}</section>`).join('')}`,
 
   procedimentos: () => `<div class="note warn mt">${icon('wrench')}<span>Roteiros gerais de diagnóstico elétrico e de pós-tratamento. Valores exatos (resistências, pressões, torques) estão no manual do fabricante — use o acervo.</span></div>
-    <div class="tools-grid mt">${PROCEDURES.map(([t, ic, steps]) => `<section class="card tool"><div class="tool-h"><div class="mi" data-c="#FFB52E">${icon(ic)}</div><h3>${esc(t)}</h3></div><ol class="steps">${steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol></section>`).join('')}</div>`,
+    <div class="tools-grid mt">${PROCEDURES.map(([t, ic, steps]) => `<section class="card tool"><div class="tool-h"><div class="mi" data-c="#2F7BFF">${icon(ic)}</div><h3>${esc(t)}</h3></div><ol class="steps">${steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol></section>`).join('')}</div>`,
 
   glossario: (q) => `${filterBox(q, 'Sigla ou termo: SCR, VGT, PLD…')}
     <div class="gl mt" data-filter>${GLOSSARY.map(([t, d]) => `<div data-hay="${esc(norm(t + ' ' + d))}"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('')}</div>`,

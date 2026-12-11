@@ -1,0 +1,23 @@
+name: Logos candidatas
+
+# Busca logos candidatas (Wikidata/Commons) para as marcas sem logo e grava no branch "logos-candidatos" para revisão.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  buscar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Buscar candidatas
+        run: python3 -I tools/find_logos.py "$RUNNER_TEMP/candidates"
+      - name: Publicar no branch logos-candidatos
+        run: |
+          cd "$RUNNER_TEMP/candidates"
+          git init -q -b logos-candidatos
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Logos candidatas"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" logos-candidatos

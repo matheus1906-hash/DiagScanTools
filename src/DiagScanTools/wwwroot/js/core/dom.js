@@ -9,8 +9,32 @@ export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
 /** A CSP proíbe style="" inline: cores e larguras vêm de data-c / data-w e são aplicadas via CSSOM. */
+const TONES = new Map();
+/** Leva qualquer cor de categoria para a paleta do app (azul, ciano, índigo, aço e cinza; vermelho só para alerta). */
+export function tone(hex) {
+  let t = TONES.get(hex);
+  if (t) return t;
+  const m = /^#([0-9a-f]{6})$/i.exec(hex || '');
+  if (!m) return hex;
+  const n = parseInt(m[1], 16), r = (n >> 16) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+  let h = 0;
+  if (d) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  h = (h * 60 + 360) % 360;
+  const sat = mx ? d / mx : 0;
+  t = sat < .25 ? '#8A97A8'
+    : h < 16 || h >= 340 ? '#E5534B'
+    : h < 70 ? '#93B4D8'
+    : h < 175 ? '#4FB6C8'
+    : h < 205 ? '#38BDF8'
+    : h < 240 ? '#3B82F6'
+    : '#7C8CF8';
+  TONES.set(hex, t);
+  return t;
+}
+
 export function paint(root = document) {
-  for (const el of root.querySelectorAll('[data-c]')) el.style.setProperty('--c', el.dataset.c);
+  for (const el of root.querySelectorAll('[data-c]')) el.style.setProperty('--c', tone(el.dataset.c));
   for (const el of root.querySelectorAll('[data-w]')) el.style.setProperty('--w', el.dataset.w);
 }
 

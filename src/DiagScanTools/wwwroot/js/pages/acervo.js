@@ -12,7 +12,7 @@ const AREA_BTNS = [['', '', 'Tudo'], ['caminhoes', 'truck', 'Caminhões'], ['maq
 export function render(params) {
   const q = params.get('q') || '', area = params.get('area') || '';
   return `<div class="wrap">
-    ${pageHead('library', '#FFB52E', 'Acervo técnico', 'Todo o acervo organizado por marca, sistema e tipo de documento. Escreva como falaria (“esquema elétrico do arla do scania r540”). Tudo abre dentro do app e fica salvo para uso offline.')}
+    ${pageHead('library', '#2F7BFF', 'Acervo técnico', 'Todo o acervo organizado por marca, sistema e tipo de documento. Escreva como falaria (“esquema elétrico do arla do scania r540”). Tudo abre dentro do app e fica salvo para uso offline.')}
     <div class="toolbar">
       <div class="searchbox">${icon('search')}<input class="in" id="q" placeholder="Escreva como falaria: esquema elétrico do arla do scania r540, código de falha volvo fh, bomba cp3…" autocomplete="off" value="${esc(q)}" aria-label="Buscar"><button class="btn ghost sm icon clear" id="qClear" aria-label="Limpar busca"${q ? '' : ' hidden'}>${icon('x')}</button></div>
       <div class="filters">

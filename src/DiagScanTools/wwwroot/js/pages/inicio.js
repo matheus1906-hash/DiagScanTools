@@ -20,18 +20,18 @@ export function render() {
   return `<div class="wrap">
     <section class="bento">
       <div class="hero">
-        <span class="eyebrow"><i></i>Diag Scan Tools · v0.2</span>
+        <span class="eyebrow"><i></i>Diag Scan Tools · v0.3</span>
         <h1>O acervo da oficina, <em>num clique.</em></h1>
         <p>Esquemas elétricos, manuais de serviço, códigos de falha e tabelas de ${F.brands.length} marcas — caminhões, ônibus, máquinas e tratores. Busque por marca, sistema, modelo ou sintoma.</p>
         <form class="hero-search" id="heroSearch" role="search">${icon('search')}<input id="heroQ" placeholder="Ex.: esquema ARLA Scania, código falha Volvo, câmbio ZF…" autocomplete="off" aria-label="Buscar no acervo"><button class="btn pri" type="submit">Buscar</button></form>
         <div class="hero-chips">${QUICK.map((q) => `<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
       </div>
       <div class="side-cards">
-        ${promo('#/esquemas', '#FFB52E', 'schematic', 'Esquemas elétricos', `${esquemas} diagramas e pinagens + terminais DIN e relé interativo.`, 'Abrir esquemas')}
+        ${promo('#/esquemas', '#2F7BFF', 'schematic', 'Esquemas elétricos', `${esquemas} diagramas e pinagens + terminais DIN e relé interativo.`, 'Abrir esquemas')}
         ${promo('#/base', '#3BA7FF', 'book', 'Base técnica', `${SPNS.length} SPNs J1939, ${PORTALS.length} portais oficiais, motores, emissões e glossário.`, 'Consultar')}
       </div>
       <div class="stats">
-        ${stat('library', '#FFB52E', C.docs.length, 'documentos únicos')}
+        ${stat('library', '#2F7BFF', C.docs.length, 'documentos únicos')}
         ${stat('tag', '#3BA7FF', F.brands.length, 'marcas')}
         ${stat('alert', '#FF6B6B', SPNS.length, 'SPNs explicados')}
         ${stat('offline', '#A78BFA', store.cached.size, 'salvos no computador')}

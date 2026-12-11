@@ -28,6 +28,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import urllib.error
 import urllib.request
 import zipfile
 
@@ -58,9 +59,11 @@ def gh(*args, check=True):
     return subprocess.run(['gh', *args, '-R', REPO], check=check, capture_output=True, text=True)
 
 
-def walk(base):
-    """Gera (pasta relativa, nome, função que devolve os bytes). Abre .zip recursivamente."""
+def walk(base, done=frozenset()):
+    """Gera (pasta relativa, nome, função que devolve os bytes). Abre .zip recursivamente.
+    Pula os arquivos do disco listados em done (caminho relativo) e anota em walk.processed os que leu."""
     skipped = []
+    walk.processed = []
 
     def from_zip(zf, prefix, depth):
         for info in zf.infolist():
@@ -97,6 +100,10 @@ def walk(base):
         for f in sorted(files):
             full = pathlib.Path(dirpath) / f
             ext = full.suffix.lower()
+            key = '/'.join(x for x in (rel, f) if x)
+            if key in done or '.megatmp.' in f:
+                continue
+            walk.processed.append(key)
             if ext == '.zip':
                 try:
                     with zipfile.ZipFile(full) as zf:
@@ -113,18 +120,33 @@ def walk(base):
     walk.skipped = skipped
 
 
+def release_json(name, default=None):
+    url = f'https://github.com/{REPO}/releases/download/{TAG}/{name}'
+    try:
+        with urllib.request.urlopen(url, timeout=60) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        if e.code == 404 and default is not None:
+            return default
+        raise
+
+
 def load_manifest():
-    url = f'https://github.com/{REPO}/releases/download/{TAG}/manifest.json'
-    with urllib.request.urlopen(url, timeout=60) as r:
-        return json.load(r)
+    return release_json('manifest.json')
 
 
 def main():
+    global REPO
     ap = argparse.ArgumentParser()
     ap.add_argument('pasta')
     ap.add_argument('--simular', action='store_true', help='só lê e conta; não envia nada')
     ap.add_argument('--raiz', default='DiagScanTools BASE', help='nome da pasta raiz no app')
+    ap.add_argument('--repo', help='repositório do acervo (dono/nome); padrão: ' + REPO)
+    ap.add_argument('--na-release', action='store_true',
+                    help='guarda extra.json e o progresso (importados.json) na release do acervo, em vez do repositório do app '
+                         '(usado no GitHub Actions; cada execução continua de onde a anterior parou)')
     a = ap.parse_args()
+    REPO = a.repo or REPO
     base = pathlib.Path(a.pasta)
     if not base.is_dir():
         sys.exit(f'Pasta não encontrada: {base}')
@@ -133,7 +155,13 @@ def main():
 
     man = load_manifest()
     known = {f['h'] for f in man['files'].values()}
-    extra = json.loads(EXTRA.read_text(encoding='utf8')) if EXTRA.exists() else {'v': 1, 'paths': [], 'items': []}
+    empty = {'v': 1, 'paths': [], 'items': []}
+    if a.na_release:
+        extra = release_json('extra.json', empty)
+        done = set(release_json('importados.json', []))
+    else:
+        extra = json.loads(EXTRA.read_text(encoding='utf8')) if EXTRA.exists() else empty
+        done = set()
     path_idx = {p['p']: i for i, p in enumerate(extra['paths'])}
     have_ids = {it[0] for it in extra['items']}
     print(f'Acervo atual: {len(man["files"])} arquivos. Lendo {base} ...', flush=True)
@@ -173,12 +201,17 @@ def main():
                 if it[0] not in have_ids:
                     extra['items'].append(it)
                     have_ids.add(it[0])
-            EXTRA.write_text(json.dumps(extra, ensure_ascii=False, separators=(',', ':')), encoding='utf8')
+            if a.na_release:
+                ep = work / 'extra.json'
+                ep.write_text(json.dumps(extra, ensure_ascii=False, separators=(',', ':')), encoding='utf8')
+                gh('release', 'upload', TAG, str(ep), '--clobber')
+            else:
+                EXTRA.write_text(json.dumps(extra, ensure_ascii=False, separators=(',', ':')), encoding='utf8')
         os.unlink(name)
         pack, pack_h, pack_n, pending, new_items = None, None, 0, {}, []
 
     seen = set()
-    for folder, name, read in walk(base):
+    for folder, name, read in walk(base, done):
         stats['lidos'] += 1
         data = read()
         ext = os.path.splitext(name)[1].lower()
@@ -219,6 +252,11 @@ def main():
         if stats['novos'] % 100 == 0:
             print(f'  {stats["novos"]} novos ({stats["bytes"] / 1e9:.2f} GB)', flush=True)
     close_pack()
+    if a.na_release and not a.simular:
+        # só chega aqui com todos os pacotes enviados: marca os arquivos lidos como importados
+        dp = work / 'importados.json'
+        dp.write_text(json.dumps(sorted(done | set(walk.processed)), ensure_ascii=False), encoding='utf8')
+        gh('release', 'upload', TAG, str(dp), '--clobber')
     shutil.rmtree(work, ignore_errors=True)
 
     skipped = getattr(walk, 'skipped', []) + bad
@@ -233,6 +271,8 @@ def main():
     print(f'Relatório: {rep}')
     if a.simular:
         print('Simulação: nada foi enviado.')
+    elif a.na_release:
+        print('Índice e progresso guardados na release do acervo.')
     else:
         print('Agora faça commit de src/DiagScanTools/wwwroot/data/extra.json e git push.')
 

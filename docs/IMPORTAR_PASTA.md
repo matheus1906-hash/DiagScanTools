@@ -34,6 +34,13 @@ git push
 Depois do `git push`, o GitHub gera um .exe novo e os documentos aparecem no app (marca, sistema e tipo
 são reconhecidos pelo nome do arquivo e pelas pastas).
 
+## Pelo MEGA (sem usar o computador)
+
+Suba a pasta para o MEGA, copie o link com a chave e rode o workflow **Importar MEGA** no repositório
+DiagScanTools-acervo (Actions → Importar MEGA → Run workflow, colando o link), ou guarde o link no segredo
+`MEGA_LINK` para ele rodar sozinho todo dia até terminar. O índice fica em `extra.json` na release do acervo
+e é embutido no próximo build.
+
 ## Com o Claude Code no computador
 
 Abra o Claude Code (app desktop ou `claude` no terminal) dentro da pasta `DiagScanTools` clonada e envie:

@@ -13,7 +13,8 @@ internal static class Acervo
 {
     public const string BaseUrl = "https://github.com/matheus1906-hash/DiagScanTools-acervo/releases/download/acervo/";
 
-    public sealed record Entry(string Pack, long Offset, long Length, string Sha256);
+    /// <summary>Ext: tipo real do arquivo no acervo (pode diferir do nome, por exemplo quando foi convertido para PDF).</summary>
+    public sealed record Entry(string Pack, long Offset, long Length, string Sha256, string? Ext);
 
     public const long MaxManifestBytes = 16L * 1024 * 1024;
 
@@ -30,9 +31,10 @@ internal static class Acervo
 
     public static bool TryGet(string id, out Entry entry)
     {
-        if (Index.Value.TryGetValue(id, out entry!)) return true;
+        // O índice publicado é o mais novo (pode ter documentos convertidos depois do build): vale primeiro.
         _remote ??= LoadCached();
-        return _remote.TryGetValue(id, out entry!);
+        if (_remote.TryGetValue(id, out entry!)) return true;
+        return Index.Value.TryGetValue(id, out entry!);
     }
 
     /// <summary>Guarda e passa a usar um índice publicado mais novo (bytes já baixados por HTTPS de host fixo).</summary>
@@ -81,7 +83,9 @@ internal static class Acervo
                 if (!AppPaths.IsValidId(f.Name) || !IsPackName(pack) || sha.Length != 64) continue;
                 long o = v.GetProperty("o").GetInt64(), n = v.GetProperty("n").GetInt64();
                 if (o < 0 || n <= 0 || n > DocumentStore.MaxBytes) continue;
-                map[f.Name] = new Entry(pack, o, n, sha.ToLowerInvariant());
+                string? ext = v.TryGetProperty("e", out var e) && e.ValueKind == JsonValueKind.String ? e.GetString()!.ToLowerInvariant() : null;
+                if (ext is not null && !FileKinds.IsAllowed(ext)) ext = null;
+                map[f.Name] = new Entry(pack, o, n, sha.ToLowerInvariant(), ext);
             }
         }
         catch (Exception) { map.Clear(); }

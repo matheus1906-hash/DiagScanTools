@@ -9,7 +9,8 @@ import { syncFav } from './components.js';
 const KIND = { pdf: 'pdf', jpg: 'image', jpeg: 'image', png: 'image', doc: 'office', docx: 'office', ppt: 'office', pptx: 'office', xls: 'office', xlsx: 'office', odt: 'office' };
 
 /** Tipos que o app sabe baixar e mostrar. */
-export const canOpen = (d) => !!KIND[d.ext];
+// Arquivos sem extensão no nome (ou com extensão estranha) também entram: o acervo sabe o tipo real e o lado nativo decide.
+export const canOpen = (d) => !!KIND[d.ext] || native;
 
 let current = null;
 
@@ -52,7 +53,7 @@ function officeHtml(blocks) {
 }
 
 // Tenta o documento e, se ele não abrir, as cópias iguais (mesmo nome na mesma pasta, por exemplo vindas de outra importação).
-async function callDoc(method, d) {
+export async function callDoc(method, d) {
   const ids = [d.id, ...(d.copies || [])];
   let err;
   for (const id of ids) {
@@ -71,7 +72,7 @@ export async function openDoc(d) {
   el.root.classList.remove('out');
   el.root.hidden = false;
 
-  if (!KIND[d.ext]) {
+  if (!KIND[d.ext] && !native) {
     el.body.innerHTML = panel('shield', 'Tipo de arquivo não suportado', 'Por segurança, o app só abre PDF, imagens e documentos Office; este arquivo não tem um formato reconhecido.');
     return;
   }
@@ -81,12 +82,13 @@ export async function openDoc(d) {
     const r = await callDoc('doc.get', d);
     store.cached.add(d.id);
     if (current !== d) return;
+    const ext = r.ext || d.ext; // tipo real (pode ter sido convertido para PDF no acervo)
     if (r.kind === 'pdf' || r.kind === 'image') {
       const node = r.kind === 'pdf' ? document.createElement('iframe') : new Image();
       if (r.kind === 'pdf') { node.title = d.title; node.referrerPolicy = 'no-referrer'; node.src = r.url + '#view=FitH'; } else { node.alt = d.title; node.src = r.url; }
       el.body.replaceChildren(node);
-    } else if (['doc', 'ppt', 'xls'].includes(d.ext)) {
-      el.body.innerHTML = panel('doc', `Formato antigo do Office (.${d.ext})`, 'Este formato binário antigo não pode ser lido com segurança dentro do app. Salve uma cópia para abrir no seu editor.',
+    } else if (['doc', 'ppt', 'xls'].includes(ext)) {
+      el.body.innerHTML = panel('doc', `Formato antigo do Office (.${ext})`, 'Este formato binário antigo não pode ser lido com segurança dentro do app. Salve uma cópia para abrir no seu editor.',
         `<button class="btn pri" data-v="save">${icon('download')} Salvar cópia</button>`);
     } else {
       const blocks = await callDoc('doc.office', d);

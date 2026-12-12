@@ -139,6 +139,8 @@ internal sealed class DocumentStore : IDisposable
     private Task<bool>? _refresh;
 
     /// <summary>Busca o índice publicado do acervo (no máximo uma vez por sessão) para achar documentos copiados depois do build.</summary>
+    public Task<bool> EnsureIndexAsync() => RefreshIndexAsync(CancellationToken.None);
+
     private Task<bool> RefreshIndexAsync(CancellationToken ct)
     {
         var t = _refresh;

@@ -3,7 +3,7 @@
 import { esc, icon, plural } from '../core/dom.js';
 import { store } from '../core/store.js';
 import { native, call } from '../core/bridge.js';
-import { canOpen } from './viewer.js';
+import { canOpen, callDoc } from './viewer.js';
 import { toast, confirmDlg, leave } from './feedback.js';
 
 const PARALLEL = 3; // o lado nativo também limita a 3 downloads simultâneos
@@ -42,7 +42,7 @@ export async function downloadOffline(docs, label) {
   const worker = async () => {
     while (!job.cancelled && next < todo.length) {
       const d = todo[next++];
-      try { await call('doc.get', { id: d.id, name: d.name }); store.cached.add(d.id); job.done++; } catch { job.failed++; }
+      try { await callDoc('doc.get', d); store.cached.add(d.id); job.done++; } catch { job.failed++; }
       show();
     }
   };

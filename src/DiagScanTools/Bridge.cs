@@ -45,11 +45,15 @@ internal sealed class Bridge(MainForm form, WebView2 web)
         return s;
     }
 
-    private static (string Id, string Ext) Doc(JsonElement args)
+    private async Task<(string Id, string Ext)> DocAsync(JsonElement args)
     {
         var id = Str(args, "id", 100);
         if (!AppPaths.IsValidId(id)) throw new UserFacingException("Documento inválido.");
-        var ext = FileKinds.ExtFromName(Str(args, "name"))
+        // Documento que ainda não está no índice conhecido: busca o índice publicado (uma vez por sessão).
+        if (!Acervo.TryGet(id, out _)) await _docs.EnsureIndexAsync();
+        // O tipo real vem do acervo (arquivos sem extensão no nome ou convertidos para PDF); senão, do nome.
+        var ext = (Acervo.TryGet(id, out var entry) ? entry.Ext : null)
+                  ?? FileKinds.ExtFromName(Str(args, "name"))
                   ?? throw new UserFacingException("Este tipo de arquivo não pode ser aberto pelo app.");
         return (id, ext);
     }
@@ -79,7 +83,7 @@ internal sealed class Bridge(MainForm form, WebView2 web)
 
             case "doc.get":
             {
-                var (id, ext) = Doc(args);
+                var (id, ext) = await DocAsync(args);
                 var path = await _docs.GetAsync(id, ext,
                     (done, total) => Post(new JsonObject { ["evt"] = "dl", ["id"] = id, ["done"] = done, ["total"] = total }),
                     CancellationToken.None);
@@ -89,12 +93,13 @@ internal sealed class Bridge(MainForm form, WebView2 web)
                     ["kind"] = kind,
                     ["url"] = kind is "pdf" or "image" ? $"https://{MainForm.DocsHost}/{Path.GetFileName(path)}" : null,
                     ["bytes"] = new FileInfo(path).Length,
+                    ["ext"] = ext.TrimStart('.'),
                 };
             }
 
             case "doc.office":
             {
-                var (id, ext) = Doc(args);
+                var (id, ext) = await DocAsync(args);
                 if (ext is not (".docx" or ".pptx" or ".xlsx" or ".odt"))
                     throw new UserFacingException("Formato antigo do Office (.doc/.ppt/.xls): use \"Salvar cópia\" para abrir no seu programa.");
                 var path = await _docs.GetAsync(id, ext, null, CancellationToken.None);
@@ -103,7 +108,7 @@ internal sealed class Bridge(MainForm form, WebView2 web)
 
             case "doc.saveAs":
             {
-                var (id, ext) = Doc(args);
+                var (id, ext) = await DocAsync(args);
                 var path = await _docs.GetAsync(id, ext, null, CancellationToken.None);
                 var suggested = SanitizeFileName(Path.GetFileNameWithoutExtension(Str(args, "name"))) + ext;
                 var saved = await OnUi(() =>

@@ -8,6 +8,7 @@ import { installRipple, toast, toastError } from './ui/feedback.js';
 import { openDoc, closeViewer, toggleFav } from './ui/viewer.js';
 import { openPalette } from './ui/palette.js';
 import { render, currentPage } from './router.js';
+import { startUpdates } from './ui/update.js';
 
 const docFrom = (el) => catalog().byId.get(el.dataset.doc);
 
@@ -62,6 +63,7 @@ async function boot() {
     $('#view').innerHTML = `<div class="wrap"><div class="empty">${icon('alert')}<b>Falha ao carregar o acervo</b><span>${esc(e.message)}</span></div></div>`;
   }
   requestAnimationFrame(() => $('#boot').classList.add('done'));
+  startUpdates();
 }
 
 boot();

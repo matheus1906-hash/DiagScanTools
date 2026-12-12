@@ -2,6 +2,11 @@
    Desempenho: só animamos transform/opacity, nada de backdrop-filter, sombras animadas ou animações infinitas
    fora da tela de abertura. Durações curtas (≤ 220 ms) para a interface responder na hora. */
 
+/* ============ Fontes (embutidas no app, funcionam offline) ============ */
+@font-face { font-family: "Inter"; src: url("../fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap }
+@font-face { font-family: "Sora"; src: url("../fonts/sora.woff2") format("woff2"); font-weight: 100 800; font-style: normal; font-display: swap }
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-style: normal; font-display: swap }
+
 /* ============ Tokens ============ */
 /* Paleta "painel de instrumentos": preto profundo, grafite, aço e azul elétrico. */
 :root {
@@ -17,9 +22,9 @@
   --hero-1: #08111F; --hero-2: #0E2547; --hero-3: #17408A;
   --grid-line: rgba(157, 203, 255, .07);
   --r: 12px; --side: 236px;
-  --f-d: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
-  --f-b: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
-  --f-m: "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --f-d: "Sora", "Segoe UI", system-ui, sans-serif;
+  --f-b: "Inter", "Segoe UI", system-ui, sans-serif;
+  --f-m: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
   --ease: cubic-bezier(.2, .8, .2, 1); --spring: cubic-bezier(.34, 1.5, .64, 1);
   --t: .16s;
   color-scheme: dark;
@@ -42,7 +47,7 @@
 /* ============ Base ============ */
 * { box-sizing: border-box }
 html, body { height: 100%; margin: 0; overflow: hidden }
-body { background: var(--bg); color: var(--ink); font: 400 15px/1.55 var(--f-b); -webkit-font-smoothing: antialiased; user-select: none }
+body { background: var(--bg); color: var(--ink); font: 400 15px/1.55 var(--f-b); font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; user-select: none }
 input, .selectable { user-select: text }
 button, input, select { font: inherit; color: inherit }
 h1, h2, h3 { font-family: var(--f-d); line-height: 1.15; margin: 0; letter-spacing: -.02em; text-wrap: balance }
@@ -528,3 +533,15 @@ label.f { display: grid; gap: 6px; font-size: .84rem; font-weight: 600; color: v
 #tab-info { display: grid; gap: 30px }
 #tab-buscar { display: grid; gap: 14px }
 #tab-buscar .toolbar { margin-bottom: 0 }
+
+/* ============ Aviso de atualização ============ */
+.upd { position: fixed; z-index: 60; right: 22px; bottom: 22px; width: min(420px, calc(100vw - 44px)); display: grid; gap: 12px; padding: 16px; border-radius: 14px; background: var(--surface-2); border: 1.5px solid var(--pri); box-shadow: var(--shadow-lg), var(--glow); animation: pop .22s var(--ease) both }
+.upd.out { animation: fade .2s ease reverse both }
+.upd-h { display: flex; gap: 12px; align-items: center }
+.upd-h > svg { box-sizing: content-box; width: 22px; height: 22px; padding: 9px; border-radius: 11px; background: var(--pri); color: var(--on-pri) }
+.upd-h b { display: block; font: 700 1.02rem var(--f-d) }
+.upd-h span { font-size: .84rem; color: var(--ink-3) }
+.upd p { font-size: .88rem; color: var(--ink-2) }
+.upd-a { display: flex; flex-wrap: wrap; gap: 8px }
+.upd-bar { height: 8px; border-radius: 99px; background: var(--track); overflow: hidden }
+.upd-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--pri-2), var(--pri)); transition: width .2s }

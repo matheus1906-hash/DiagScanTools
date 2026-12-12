@@ -12,6 +12,7 @@ namespace DiagScanTools;
 internal sealed class Bridge(MainForm form, WebView2 web)
 {
     private readonly DocumentStore _docs = new();
+    private readonly Updater _updater = new();
     private CancellationTokenSource? _crawlCts;
 
     public async void OnMessage(object? sender, CoreWebView2WebMessageReceivedEventArgs e)
@@ -62,6 +63,33 @@ internal sealed class Bridge(MainForm form, WebView2 web)
     {
         switch (cmd)
         {
+            case "update.check":
+            {
+                var rel = await _updater.CheckAsync(CancellationToken.None);
+                return new JsonObject
+                {
+                    ["current"] = Updater.Current.ToString(3),
+                    ["available"] = rel is not null,
+                    ["version"] = rel?.Version.ToString(3),
+                    ["notes"] = rel?.Notes,
+                    ["size"] = rel?.Size,
+                };
+            }
+
+            case "update.install":
+            {
+                var exe = await _updater.DownloadAndInstallAsync(
+                    (done, total) => Post(new JsonObject { ["evt"] = "upd", ["done"] = done, ["total"] = total }),
+                    CancellationToken.None);
+                // Responde à interface primeiro; reinicia logo depois.
+                _ = Task.Delay(600).ContinueWith(_ => form.BeginInvoke(() => { Updater.Restart(exe); Application.Exit(); }), TaskScheduler.Default);
+                return true;
+            }
+
+            case "update.page":
+                SafeShell.OpenUrl(Updater.ReleasesPage);
+                return true;
+
             case "app.info":
             {
                 var (c, b) = DocumentStore.Stats();

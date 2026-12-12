@@ -6,6 +6,7 @@ import { pageHead } from '../ui/components.js';
 import { toast, toastError, confirmDlg } from '../ui/feedback.js';
 import { setTheme, setMotion } from '../ui/theme.js';
 import { downloadOffline, offlineButton } from '../ui/offline.js';
+import { checkUpdate } from '../ui/update.js';
 
 const REPO = 'https://github.com/matheus1906-hash/DiagScanTools';
 const SECURITY = [
@@ -41,8 +42,8 @@ export function render() {
     <section class="card"><h2 class="h-i">${icon('shield')} Segurança</h2>
       <ul class="sec-list mt">${SECURITY.map((s) => `<li>${icon('check')}<span>${esc(s)}</span></li>`).join('')}</ul>
     </section>
-    <section class="card"><h2 class="h-i">${icon('info')} Sobre</h2><p class="muted mt" id="about">Diag Scan Tools v0.5</p>
-      <div class="row mt"><button class="btn ghost" data-url="${REPO}">${icon('external')} Projeto no GitHub</button><span class="muted small">Atalhos: <kbd>Ctrl K</kbd> buscar · <kbd>F11</kbd> tela cheia · <kbd>Esc</kbd> fechar</span></div>
+    <section class="card"><h2 class="h-i">${icon('info')} Sobre</h2><p class="muted mt" id="about">Diag Scan Tools</p>
+      <div class="row mt"><button class="btn pri" id="btnUpd">${icon('refresh')} Procurar atualizações</button><button class="btn ghost" data-url="${REPO}">${icon('external')} Projeto no GitHub</button><span class="muted small">Atalhos: <kbd>Ctrl K</kbd> buscar · <kbd>F11</kbd> tela cheia · <kbd>Esc</kbd> fechar</span></div>
     </section>
   </div>`;
 }
@@ -77,5 +78,6 @@ export function wire(root, params, arg, rerender) {
     try { await call('cache.clear'); store.cached.clear(); toast('Downloads apagados.', 'ok'); info(); } catch (e) { toastError(e); }
   });
   $('#btnOffline', root).addEventListener('click', () => downloadOffline(catalog().docs, 'Acervo completo'));
+  $('#btnUpd', root).addEventListener('click', () => checkUpdate(true));
   $('#btnRefresh', root).addEventListener('click', (e) => refreshCatalog(e.currentTarget, rerender));
 }

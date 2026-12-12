@@ -1,5 +1,5 @@
-import { esc, icon, $, onPick } from '../core/dom.js';
-import { href } from '../core/nav.js';
+import { esc, icon, $, onPick, perFrame, plural, paint } from '../core/dom.js';
+import { href, go } from '../core/nav.js';
 import { catalog, facets, SYSTEMS, TYPES, slug } from '../data/catalog.js';
 import { kbForBrand } from '../data/kb.js';
 import { brandBadge, empty, chipRow, secTitle, mountList } from '../ui/components.js';
@@ -7,7 +7,9 @@ import { portalCard, engineTable } from '../ui/kbviews.js';
 import { downloadOffline, offlineButton } from '../ui/offline.js';
 import { modelsForBrand } from '../data/models.js';
 import { SCHEMATICS } from '../data/schematics.js';
-import { modelCard, schematicCard } from '../ui/answer.js';
+import { modelCard, schematicCard, answerBlock } from '../ui/answer.js';
+import { search, understand, highlightTerms } from '../data/query.js';
+import { openDoc } from '../ui/viewer.js';
 
 const docsOf = (name) => catalog().docs.filter((d) => d.brands.includes(name));
 const findBrand = (arg) => catalog().brands.find((b) => slug(b) === arg);
@@ -21,23 +23,66 @@ export function render(params, arg) {
   return `<div class="wrap">
     <div class="pagehead">${brandBadge(name, 'lg')}<div><h1>${esc(name)}</h1><p>${docs.length} documentos · ${summary}</p></div>
       <div class="row">${offlineButton(docs)}<a class="btn" href="${href('acervo', { brand: name })}">${icon('filter')} Abrir no acervo</a></div></div>
+    <div class="seg brand-tabs" id="brandTabs" role="tablist">
+      <button data-tab="buscar" role="tab" aria-pressed="true">${icon('search')} Pesquisar em ${esc(name)}</button>
+      <button data-tab="info" role="tab" aria-pressed="false">${icon('info')} Modelos, motores e esquemas</button>
+    </div>
+    <div id="tab-buscar">
+      <div class="toolbar">
+        <div class="searchbox big">${icon('search')}<input class="in" id="bq" placeholder="Pesquisar em ${esc(name)}: esquema ARLA, código de falha, câmbio, motor, modelo…" autocomplete="off" aria-label="Pesquisar dentro de ${esc(name)}"><button class="btn ghost sm icon clear" id="bqClear" aria-label="Limpar busca" hidden>${icon('x')}</button></div>
+        ${chipRow('brandSys', 'Todos', docs.length, F.systems, (s) => SYSTEMS[s].name)}
+        <div class="resinfo" id="bInfo" aria-live="polite"></div>
+      </div>
+      <div id="bAnswer"></div>
+      <div id="brandList"></div>
+    </div>
+    <div id="tab-info" hidden>
     <div class="kv">${F.types.map(([t, n]) => `<div><small>${esc(TYPES[t].name)}</small><b>${n}</b></div>`).join('')}</div>
     ${models.length ? `<section>${secTitle('Linhas e modelos', 'Motores, injeção, eletrônica e pós-tratamento')}<div class="answer">${models.map(modelCard).join('')}</div><p class="muted small mt">Referência geral: confirme pela plaqueta do motor e pelo VIN.</p></section>` : ''}
     ${kb.portals.length ? `<section>${secTitle('Informação oficial', 'Software de diagnóstico e portal do fabricante')}<div class="tools-grid mt">${kb.portals.map(portalCard).join('')}</div></section>` : ''}
     ${kb.engines.length ? `<section>${secTitle('Motores', 'Famílias de motores e sistema de injeção')}${engineTable(kb.engines)}<p class="muted small mt">Confirme sempre pela plaqueta do motor e pelo VIN — a mesma família muda de injeção conforme a fase de emissões.</p></section>` : ''}
     <section>${secTitle('Esquemas de referência', 'Como funciona e como medir — desenhados no app')}<div class="answer">${sch.map(schematicCard).join('')}</div></section>
-    <section>${secTitle('Acervo', 'Documentos da marca')}
-      ${chipRow('brandSys', 'Todos', docs.length, F.systems, (s) => SYSTEMS[s].name)}
-      <div id="brandList" class="mt"></div></section>
+    </div>
   </div>`;
 }
 
 export function wire(root, params, arg) {
   const name = findBrand(arg);
   if (!name) return;
-  const docs = docsOf(name), list = $('#brandList', root);
-  const show = (s) => mountList(list, s ? docs.filter((d) => d.sys === s) : docs);
-  show('');
-  onPick($('#brandSys', root), show);
+  const docs = docsOf(name), list = $('#brandList', root), q = $('#bq', root), ans = $('#bAnswer', root);
+  let sys = '';
+  // Pesquisa inteligente só dentro da marca: entende sistema, tipo, modelo e código como na busca geral.
+  const run = () => {
+    const text = q.value.trim();
+    const res = search(text, { brand: name, sys }, docs);
+    const Q = understand(text);
+    const a = text ? answerBlock(understand(name + ' ' + text)) : '';
+    if (ans.dataset.v !== a) { ans.innerHTML = a; ans.dataset.v = a; paint(ans); }
+    $('#bInfo', root).innerHTML = `<b>${plural(res.length, 'documento')}</b>${text ? ` <span>· ${esc(name)}</span>` : ''}`;
+    mountList(list, res, {
+      terms: highlightTerms(Q),
+      emptyHtml: `<div class="empty">${icon('search')}<h3>Nada em ${esc(name)} com esses termos</h3><p class="muted">Tente menos palavras (ex.: só o sistema ou o modelo) ou procure em todas as marcas.</p><button class="btn pri mt" id="bAll">${icon('library')} Procurar “${esc(text)}” em todo o acervo</button></div>`,
+    });
+    $('#bAll', root)?.addEventListener('click', () => go('acervo', { q: text }));
+    $('#bqClear', root).hidden = !q.value;
+  };
+  run();
+  q.addEventListener('input', perFrame(run));
+  q.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    const first = $('.item', list);
+    if (first) openDoc(catalog().byId.get(first.dataset.doc));
+  });
+  $('#bqClear', root).addEventListener('click', () => { q.value = ''; run(); q.focus(); });
+  onPick($('#brandSys', root), (s) => { sys = s; run(); });
+  $('#brandTabs', root).addEventListener('click', (e) => {
+    const b = e.target.closest('[data-tab]');
+    if (!b) return;
+    for (const x of $('#brandTabs', root).children) x.setAttribute('aria-pressed', String(x === b));
+    $('#tab-buscar', root).hidden = b.dataset.tab !== 'buscar';
+    $('#tab-info', root).hidden = b.dataset.tab !== 'info';
+    if (b.dataset.tab === 'buscar') q.focus();
+  });
   $('#btnOffline', root).addEventListener('click', () => downloadOffline(docs, name));
+  q.focus({ preventScroll: true });
 }

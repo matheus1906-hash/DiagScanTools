@@ -12,14 +12,14 @@ const AREA_BTNS = [['', '', 'Tudo'], ['caminhoes', 'truck', 'Caminhões'], ['maq
 export function render(params) {
   const q = params.get('q') || '', area = params.get('area') || '';
   return `<div class="wrap">
-    ${pageHead('library', '#2F7BFF', 'Acervo técnico', 'Todo o acervo organizado por marca, sistema e tipo de documento. Escreva como falaria (“esquema elétrico do arla do scania r540”). Tudo abre dentro do app e fica salvo para uso offline.')}
+    ${pageHead('library', '#4DA3FF', 'Acervo técnico', 'Todo o acervo organizado por marca, sistema e tipo de documento. Escreva como falaria (“esquema elétrico do arla do scania r540”). Tudo abre dentro do app e fica salvo para uso offline.')}
     <div class="toolbar">
       <div class="searchbox">${icon('search')}<input class="in" id="q" placeholder="Escreva como falaria: esquema elétrico do arla do scania r540, código de falha volvo fh, bomba cp3…" autocomplete="off" value="${esc(q)}" aria-label="Buscar"><button class="btn ghost sm icon clear" id="qClear" aria-label="Limpar busca"${q ? '' : ' hidden'}>${icon('x')}</button></div>
       <div class="filters">
         <div class="seg" id="fArea" role="group" aria-label="Área">${AREA_BTNS.map(([v, ic, l]) => `<button data-v="${v}" aria-pressed="${area === v}">${ic ? icon(ic) + ' ' : ''}${l}</button>`).join('')}</div>
-        <select class="in" id="fBrand" aria-label="Marca"></select>
-        <select class="in" id="fSys" aria-label="Sistema"></select>
-        <select class="in" id="fType" aria-label="Tipo de documento"></select>
+        <label class="sel-i">${icon('tag')}<select class="in" id="fBrand" aria-label="Marca"></select></label>
+        <label class="sel-i">${icon('wrench')}<select class="in" id="fSys" aria-label="Sistema"></select></label>
+        <label class="sel-i">${icon('doc')}<select class="in" id="fType" aria-label="Tipo de documento"></select></label>
         <button class="btn ghost sm" id="fReset">${icon('refresh')} Limpar filtros</button>
       </div>
       <div class="resinfo" id="resinfo" aria-live="polite"></div>

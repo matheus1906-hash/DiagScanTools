@@ -13,7 +13,7 @@ const RHO_CU = 0.0178; // Ω·mm²/m, cobre a 20 °C
 export function renderTools() {
   const card = (id, ic, color, title, sub, body) => `<section class="card tool" id="${id}"><div class="tool-h"><div class="mi" data-c="${color}">${icon(ic)}</div><div><h3>${title}</h3><p>${sub}</p></div></div>${body}</section>`;
   return `<div class="tools-grid">
-    ${card('t-ohm', 'bolt', '#2F7BFF', 'Lei de Ohm e potência', 'Preencha dois campos quaisquer.', `
+    ${card('t-ohm', 'bolt', '#4DA3FF', 'Lei de Ohm e potência', 'Preencha dois campos quaisquer.', `
       <div class="form"><label class="f">Tensão (V)<input class="in" data-ohm="v" inputmode="decimal" placeholder="24"></label>
       <label class="f">Corrente (A)<input class="in" data-ohm="i" inputmode="decimal" placeholder="5"></label>
       <label class="f">Resistência (Ω)<input class="in" data-ohm="r" inputmode="decimal" placeholder=""></label></div>
@@ -35,11 +35,11 @@ export function renderTools() {
     ${card('t-temp', 'thermo', '#FF6B6B', 'Temperatura', 'Celsius, Fahrenheit e Kelvin.', `
       <div class="form">${[['c', '°C'], ['f', '°F'], ['k', 'K']].map(([k, l]) => `<label class="f">${l}<input class="in" data-tp="${k}" inputmode="decimal"></label>`).join('')}</div>`)}
 
-    ${card('t-bat', 'bolt', '#2F7BFF', 'Estado de carga da bateria', 'Chumbo-ácido, em repouso há 2 h ou mais, ~25 °C (valores aproximados).', `
+    ${card('t-bat', 'bolt', '#4DA3FF', 'Estado de carga da bateria', 'Chumbo-ácido, em repouso há 2 h ou mais, ~25 °C (valores aproximados).', `
       <div class="form"><label class="f">Sistema<select class="in" id="batSys"><option value="1">12 V (1 bateria)</option><option value="2" selected>24 V (2 em série)</option></select></label>
       <label class="f">Tensão medida (V)<input class="in" id="bV" inputmode="decimal" value="25,0"></label></div>
       <div class="result" id="bOut"><b>—</b><span></span></div>
-      <div class="batbar" aria-hidden="true" data-c="#2F7BFF"><i id="bBar" data-w="0%"></i></div>`)}
+      <div class="batbar" aria-hidden="true" data-c="#4DA3FF"><i id="bBar" data-w="0%"></i></div>`)}
   </div>`;
 }
 
@@ -102,7 +102,7 @@ export function renderRelay() {
       <text x="80" y="200" class="lbl">bobina</text>
     </svg>
     <div class="relay-info">
-      <div class="seg" id="relayMode"><button data-on="0" aria-pressed="true">Bobina em repouso</button><button data-on="1" aria-pressed="false">${icon('bolt')} Bobina energizada</button></div>
+      <div class="seg" id="relayMode"><button data-on="0" aria-pressed="true">${icon('relay')} Bobina em repouso</button><button data-on="1" aria-pressed="false">${icon('bolt')} Bobina energizada</button></div>
       <div><span class="big" id="rPin">30</span></div>
       <h3 id="rTitle">${esc(RELAY[30][0])}</h3>
       <p class="muted" id="rText">${esc(RELAY[30][1])}</p>

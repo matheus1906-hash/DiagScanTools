@@ -38,7 +38,7 @@ internal sealed class DocumentStore : IDisposable
             UseCookies = true,
         };
         _http = new HttpClient(handler) { Timeout = Timeout.InfiniteTimeSpan };
-        _http.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0 (Windows NT 10.0; Win64; x64) DiagScanTools/0.4");
+        _http.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0 (Windows NT 10.0; Win64; x64) DiagScanTools/0.5");
     }
 
     public static string? CachedPath(string id, string ext)

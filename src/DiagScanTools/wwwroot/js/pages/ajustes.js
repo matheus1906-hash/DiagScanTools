@@ -18,7 +18,7 @@ const SECURITY = [
 ];
 
 const seg = (id, current, opts) =>
-  `<div class="seg" id="${id}">${opts.map(([v, l]) => `<button data-v="${v}" aria-pressed="${current === v}">${l}</button>`).join('')}</div>`;
+  `<div class="seg" id="${id}">${opts.map(([v, l, ic]) => `<button data-v="${v}" aria-pressed="${current === v}">${ic ? icon(ic) : ''}${l}</button>`).join('')}</div>`;
 const row = (title, text, control, id = '') =>
   `<div class="set-row"><div><b>${title}</b><p${id ? ` id="${id}"` : ''}>${text}</p></div>${control}</div>`;
 
@@ -27,21 +27,21 @@ export function render() {
   const updated = new Date(C.generated + 'T12:00').toLocaleDateString('pt-BR');
   return `<div class="wrap">
     ${pageHead('gear', '#8794A6', 'Ajustes', 'Aparência, acervo, armazenamento e segurança.')}
-    <section class="card"><h2>Aparência</h2>
-      ${row('Tema', 'Escuro é mais confortável na oficina; claro para ambientes muito iluminados.', seg('sTheme', prefs.get('theme', 'dark'), [['dark', 'Escuro'], ['light', 'Claro'], ['auto', 'Sistema']]))}
-      ${row('Animações', 'Reduza se o computador for mais simples.', seg('sMotion', prefs.get('motion', 'auto'), [['auto', 'Automático'], ['on', 'Sempre'], ['off', 'Reduzidas']]))}
+    <section class="card"><h2 class="h-i">${icon('sun')} Aparência</h2>
+      ${row('Tema', 'Escuro é mais confortável na oficina; claro para ambientes muito iluminados.', seg('sTheme', prefs.get('theme', 'dark'), [['dark', 'Escuro', 'moon'], ['light', 'Claro', 'sun'], ['auto', 'Sistema', 'gear']]))}
+      ${row('Animações', 'Reduza se o computador for mais simples.', seg('sMotion', prefs.get('motion', 'auto'), [['auto', 'Automático', 'gauge'], ['on', 'Sempre', 'bolt'], ['off', 'Reduzidas', 'clock']]))}
     </section>
-    <section class="card"><h2>Acervo</h2>
+    <section class="card"><h2 class="h-i">${icon('library')} Acervo</h2>
       ${row('Índice do acervo', `${C.total} arquivos (${C.docs.length} únicos) · atualizado em ${esc(updated)}`, `<button class="btn" id="btnRefresh">${icon('refresh')} Atualizar acervo</button>`)}
     </section>
-    <section class="card"><h2>Armazenamento offline</h2>
+    <section class="card"><h2 class="h-i">${icon('offline')} Armazenamento offline</h2>
       ${row('Usar sem internet', 'A interface, a base técnica, as ferramentas e o índice já funcionam offline. Para ter também todos os documentos sem internet, baixe o acervo inteiro (ou só uma marca, na página dela). Documentos abertos uma vez ficam salvos automaticamente.', offlineButton(C.docs))}
       ${row('Documentos baixados', 'Calculando…', `<button class="btn danger" id="btnClear">${icon('trash')} Limpar downloads</button>`, 'cacheInfo')}
     </section>
-    <section class="card"><h2>${icon('shield')} Segurança</h2>
+    <section class="card"><h2 class="h-i">${icon('shield')} Segurança</h2>
       <ul class="sec-list mt">${SECURITY.map((s) => `<li>${icon('check')}<span>${esc(s)}</span></li>`).join('')}</ul>
     </section>
-    <section class="card"><h2>Sobre</h2><p class="muted mt" id="about">Diag Scan Tools v0.4</p>
+    <section class="card"><h2 class="h-i">${icon('info')} Sobre</h2><p class="muted mt" id="about">Diag Scan Tools v0.5</p>
       <div class="row mt"><button class="btn ghost" data-url="${REPO}">${icon('external')} Projeto no GitHub</button><span class="muted small">Atalhos: <kbd>Ctrl K</kbd> buscar · <kbd>F11</kbd> tela cheia · <kbd>Esc</kbd> fechar</span></div>
     </section>
   </div>`;

@@ -15,7 +15,7 @@ export function render(params) {
     : tab === 'din' ? renderDin() : tab === 'rele' ? renderRelay()
     : `${chipRow('schBrand', 'Todas', docs.length, facets(docs).brands)}<div id="schList" class="mt"></div>`;
   return `<div class="wrap">
-    ${pageHead('schematic', '#2F7BFF', 'Esquemas elétricos', 'Diagramas, pinagens de módulos e conectores do acervo — e referências interativas para ler qualquer esquema: numeração de terminais DIN 72552 e funcionamento do relé.')}
+    ${pageHead('schematic', '#4DA3FF', 'Esquemas elétricos', 'Diagramas, pinagens de módulos e conectores do acervo — e referências interativas para ler qualquer esquema: numeração de terminais DIN 72552 e funcionamento do relé.')}
     ${tabBar([['ref', 'schematic', `Biblioteca de referência (${SCHEMATICS.length})`], ['docs', 'doc', `Diagramas do acervo (${docs.length})`], ['din', 'plug', 'Terminais DIN 72552'], ['rele', 'relay', 'Relé 5 pinos']], tab)}
     <div>${body}</div>
   </div>`;

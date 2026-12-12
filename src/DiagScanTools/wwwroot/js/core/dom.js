@@ -22,13 +22,13 @@ export function tone(hex) {
   if (d) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
   h = (h * 60 + 360) % 360;
   const sat = mx ? d / mx : 0;
-  t = sat < .25 ? '#8A97A8'
+  t = sat < .25 ? '#9AA7B8'
     : h < 16 || h >= 340 ? '#E5534B'
     : h < 70 ? '#93B4D8'
     : h < 175 ? '#4FB6C8'
     : h < 205 ? '#38BDF8'
-    : h < 240 ? '#3B82F6'
-    : '#7C8CF8';
+    : h < 240 ? '#4DA3FF'
+    : '#8B9BFF';
   TONES.set(hex, t);
   return t;
 }

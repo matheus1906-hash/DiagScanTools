@@ -170,7 +170,7 @@ export const ENGINES = [
   ['MWM', '4.12 / 6.12 / Acteon', '4 ou 6 cilindros em linha', 'Common rail Bosch (versões eletrônicas)', 'VW Delivery/Worker, Ford Cargo, máquinas agrícolas'],
   ['FPT (Iveco)', 'NEF 4 / NEF 6 (N45/N67)', '4 cil. 4,5 L / 6 cil. 6,7 L', 'Common rail Bosch', 'Tector, Case/New Holland'],
   ['FPT (Iveco)', 'Cursor 9 / 11 / 13', '6 cilindros em linha, 8,7 / 11,1 / 12,9 L (S-Way: 360 / 460 / 530–550 hp)', 'Common rail (Euro 5/6); injetor-bomba em Cursor Euro 3', 'Stralis, Hi-Way, S-Way, máquinas'],
-  ['PACCAR (DAF)', 'MX-11 / MX-13', '6 cilindros em linha, 10,8 L / 12,9 L', 'Alta pressão por common rail (Euro 6); MX-13 Euro 5 com injetor-bomba', 'DAF XF e CF'],
+  ['PACCAR (DAF)', 'MX-11 / MX-13', '6 cilindros em linha, 10,8 L / 12,9 L (XF Euro 6: 428 a 530 hp)', 'Alta pressão por common rail (Euro 6); MX-13 Euro 5 com injetor-bomba', 'DAF XF e CF'],
 ];
 
 // ---------------- Emissões (PROCONVE pesados) ----------------

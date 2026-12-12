@@ -389,6 +389,95 @@ export const FICHAS = [
       ['Iveco Espanha — IVECO S-WAY MY24 (folheto)', 'https://www.iveco.com/spain/-/media/IVECOdotcom/Spain/Products/MY24/Brochures/IVECO_S-WAY_ES.pdf?rev=-1'],
     ],
   },
+  {
+    id: 'daf-xf-mx', cod: 'DST-FT-010', marca: 'DAF', titulo: 'DAF XF — motores PACCAR MX-11 / MX-13 e câmbio TraXon', sub: 'Tabela de potência e torque (normal e “top gear”) do XF Euro 6',
+    icon: 'truck', cor: '#2DD4BF', rev: '12/2026', tags: 'daf xf paccar mx-11 mx-13 mx11 mx13 315 330 355 390 428 449 483 530 traxon 12 16 marchas torque top gear euro 6 freio motor',
+    resumo: 'Potência e torque de cada versão dos motores PACCAR MX-11 e MX-13 do DAF XF, o torque extra nas marchas mais altas e o câmbio TraXon.',
+    secoes: [
+      { h: 'Motores (Euro 6)', tabela: {
+        cab: ['Motor', 'Potência', 'Torque', 'Torque nas marchas altas*'],
+        linhas: [
+          ['MX-11 330', '330 kW / 449 hp a 1.600 rpm', '2.200 Nm (900–1.400 rpm)', '2.300 Nm (900–1.125 rpm)'],
+          ['MX-13 315', '315 kW / 428 hp a 1.600 rpm', '2.150 Nm (900–1.365 rpm)', '2.300 Nm (900–1.125 rpm)'],
+          ['MX-13 355', '355 kW / 483 hp a 1.600 rpm', '2.350 Nm (900–1.365 rpm)', '2.500 Nm (900–1.125 rpm)'],
+          ['MX-13 390', '390 kW / 530 hp a 1.675 rpm', '2.500 Nm (1.000–1.425 rpm)', '2.600 Nm (1.000–1.460 rpm)'],
+        ],
+        notas: ['* Torque extra disponível na marcha mais alta (caixas de tomada direta) ou nas duas mais altas (caixas com overdrive).', 'O número do motor (315, 355, 390) é a potência em kW. Folheto DAF XF MY2020 (Reino Unido): o mercado brasileiro tem versões e calibrações próprias — confirme pelo VIN.'],
+      } },
+      { h: 'Trem de força', itens: [
+        'Câmbio automatizado TraXon de 12 ou 16 marchas de série na linha XF.',
+        'O veículo pode rodar em cruzeiro a apenas 1.000 rpm; o TraXon tem escalonamento mais amplo e programas próprios para longa distância, transporte de líquidos, EcoCombi e fora de estrada.',
+        'Freio-motor MX (MX engine brake) com grande potência de frenagem já em rotação mais baixa.',
+        'Os MX-11 e MX-13 aceitam diesel parafínico (GTL, HVO e BTL), puro ou misturado ao diesel comum.',
+      ] },
+    ],
+    fontes: [
+      ['DAF Trucks UK — DAF XF brochure MY2020', 'https://www.daf.co.uk/-/media/files/document-library/brochures/modelrange-euro-6/xf-euro-6/daf-xf-brochure-my2020-hq-gb.pdf'],
+    ],
+  },
+  {
+    id: 'scania-can-ems', cod: 'DST-FT-011', marca: 'Scania', titulo: 'Scania EMS — rede CAN SAE J1939 do motor', sub: 'Motores DC09 / DC13 / DC16 (industriais) e DI09 / DI13 / DI16 (marítimos), geração E2011',
+    icon: 'network', cor: '#818CF8', rev: '12/2026', tags: 'scania can j1939 iso 11898 250 kbit ems s6 s8 pde xpi dm1 pgn mensagens identificador eec1 tsc1 dln1 dln2 dln7 dln8 scr ureia kwp2000 diagnostico rede industrial maritimo dc09 dc13 dc16',
+    resumo: 'Protocolo, velocidade e carga da rede, o que é EMS S6 e S8, quais mensagens o módulo do motor recebe e envia (com o identificador em hexadecimal) e quais mensagens obrigatórias geram código de falha se faltarem.',
+    secoes: [
+      { h: 'Regras da rede', itens: [
+        'Protocolo baseado na SAE J1939, camada física ISO 11898.',
+        'Velocidade de comunicação: 250 kbit/s.',
+        'Carga da rede: como regra prática, não deve passar de 80%. Os módulos ligados precisam funcionar com até 100% de carga sem falhas.',
+        'Mensagens obrigatórias para o módulo do motor: DLN1-Proprietary e Cruise Control/Vehicle Speed. Se não chegarem, o EMS gera códigos de falha.',
+      ] },
+      { h: 'Módulos de motor', tabela: {
+        cab: ['Sigla', 'Significado'],
+        linhas: [
+          ['EMS', 'Engine Management System — módulo de gerenciamento do motor'],
+          ['EMS S6', 'Módulo do motor para motores com injetor-bomba PDE'],
+          ['EMS S8', 'Módulo do motor para motores com injeção XPI (common rail)'],
+        ],
+      } },
+      { h: 'Mensagens que o motor recebe', tabela: {
+        cab: ['Mensagem', 'Identificador (hex)', 'Para que serve'],
+        linhas: [
+          ['DLN1-Proprietary', '0C FF 80 27', 'Posição do acelerador, partida e parada de emergência, modo PTO e limite de torque'],
+          ['Tacógrafo TCO1', '0C FE 6C EE', 'Velocidade do veículo'],
+          ['CC/Vehicle Speed - K', '18 FE F1 27', 'Piloto automático, código de piscadas (twinkle code) e override de desligamento'],
+          ['DLN6-Proprietary', '0C FF 89 27', 'Pedido de A/C, aquecimento rápido, limitador de velocidade'],
+          ['TSC1-KE', '0C 00 00 27', 'Pedido de torque/rotação do coordenador'],
+          ['TSC1-TE', '0C 00 00 03', 'Pedido de torque do câmbio'],
+          ['TSC1-AE', '0C 00 00 0B', 'Pedido de torque do sistema de freios (normalmente não usado)'],
+          ['TSC Proprietary', '0C FF F7 2E', 'Pedido de rotação da carroceria (motores all-speed)'],
+          ['ETC1 / ETC2', '0C F0 02 03 / 18 F0 05 03', 'Troca de marcha; relação e marcha atual'],
+          ['KWP2000', '18 DA 00 XX / 18 DB ZZ XX', 'Comandos de diagnóstico'],
+        ],
+      } },
+      { h: 'Mensagens que o motor envia', tabela: {
+        cab: ['Mensagem', 'Identificador (hex)', 'Conteúdo'],
+        linhas: [
+          ['Engine Temperature', '18 FE EE 00', 'Temperatura do líquido de arrefecimento'],
+          ['Engine Fluid Level/Pressure', '18 FE EF 00', 'Pressão do óleo; nível do líquido de arrefecimento'],
+          ['Inlet/Exhaust Conditions', '18 FE F6 00', 'Pressão do turbo'],
+          ['DLN2-Proprietary', '0C FF 81 00', 'Lâmpadas de alerta: pressão baixa, temperatura alta e falhas'],
+          ['DLN7-Proprietary', '18 FF 87 00', 'Nível de ureia (ARLA)'],
+          ['DLN8', '18 FF 88 00', 'Falha do SCR'],
+          ['EEC1', '0C F0 04 00', 'Torque real (%) e rotação do motor'],
+          ['EEC2', '0C F0 03 00', 'Posição do acelerador e carga na rotação atual'],
+          ['Fuel Economy / Fuel Consumption', '18 FE F2 00 / 18 FE E9 00', 'Consumo instantâneo / total de combustível'],
+          ['Engine Hours', '18 FE E5 00', 'Horas totais de motor'],
+          ['DM1 EMS', '18 FE CA 00', 'Códigos de falha do motor'],
+          ['DM1 EEC3', '18 FE CA 3D', 'Códigos de falha do SCR'],
+          ['General Purpose Message 1', '18 FF 60 00', 'Número do motor'],
+        ],
+        notas: ['Os dois últimos dígitos do identificador são o endereço de quem envia: 00 = motor (EMS), 3D = módulo que envia os códigos do SCR, 27 = coordenador, 03 = câmbio, 0B = freios, 2E = carroceria.', 'Mensagens válidas para a geração de motores E2011, fabricados a partir de 7 de setembro de 2010.'],
+      } },
+      { h: 'Na oficina', alerta: true, itens: [
+        'Para ler a rede com um analisador CAN, configure 250 kbit/s e identificadores estendidos de 29 bits (padrão J1939; os identificadores desta ficha têm 4 bytes).',
+        'Falta de DLN1 ou da mensagem de velocidade gera falha no EMS: em instalação industrial ou implemento, confira essas duas mensagens antes de trocar o módulo.',
+        'Os códigos de falha do motor (DM1 EMS) e os do SCR (DM1 EEC3) vêm de endereços diferentes: verifique os dois.',
+      ] },
+    ],
+    fontes: [
+      ['Scania — Installation manual: CAN interface, industrial and marine engines (Issue 6.3)', 'https://www.scania.com/content/dam/scanianoe/market/au/products-and-services/engines/electrical-system/CAN-Interface_Issue-6-3.pdf'],
+    ],
+  },
 ];
 
 export const fichaById = new Map(FICHAS.map((f) => [f.id, f]));

@@ -51,6 +51,16 @@ function officeHtml(blocks) {
   return `<article class="office">${html}${list ? '</ul>' : ''}</article>`;
 }
 
+// Tenta o documento e, se ele não abrir, as cópias iguais (mesmo nome na mesma pasta, por exemplo vindas de outra importação).
+async function callDoc(method, d) {
+  const ids = [d.id, ...(d.copies || [])];
+  let err;
+  for (const id of ids) {
+    try { return await call(method, { id, name: d.name }); } catch (e) { err = err || e; }
+  }
+  throw err;
+}
+
 export async function openDoc(d) {
   if (!d) return;
   current = d;
@@ -68,7 +78,7 @@ export async function openDoc(d) {
   el.body.innerHTML = progressPanel(store.cached.has(d.id));
   try {
     if (!native) throw new Error('A visualização de documentos funciona no aplicativo para Windows.');
-    const r = await call('doc.get', { id: d.id, name: d.name });
+    const r = await callDoc('doc.get', d);
     store.cached.add(d.id);
     if (current !== d) return;
     if (r.kind === 'pdf' || r.kind === 'image') {
@@ -79,7 +89,7 @@ export async function openDoc(d) {
       el.body.innerHTML = panel('doc', `Formato antigo do Office (.${d.ext})`, 'Este formato binário antigo não pode ser lido com segurança dentro do app. Salve uma cópia para abrir no seu editor.',
         `<button class="btn pri" data-v="save">${icon('download')} Salvar cópia</button>`);
     } else {
-      const blocks = await call('doc.office', { id: d.id, name: d.name });
+      const blocks = await callDoc('doc.office', d);
       if (current !== d) return;
       el.body.innerHTML = officeHtml(blocks);
     }
@@ -115,7 +125,7 @@ const ACTIONS = {
   close: closeViewer,
   fav: (d) => toggleFav(d.id),
   retry: (d) => openDoc(d),
-  save: (d) => call('doc.saveAs', { id: d.id, name: d.name }).then((ok) => ok && toast('Cópia salva.', 'ok')).catch(toastError),
+  save: (d) => callDoc('doc.saveAs', d).then((ok) => ok && toast('Cópia salva.', 'ok')).catch(toastError),
   full: () => call('win.fullscreen').catch(() => { }),
 };
 

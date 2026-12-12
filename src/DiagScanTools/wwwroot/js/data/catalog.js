@@ -236,8 +236,8 @@ export function buildIndex(raw) {
     for (const [t, re] of TYPE_RULES) if (re.test(nName)) { type = t; break; }
     if (type === 'doc' && sys === 'torque') type = 'tabela';
 
-    // duplicatas (mesmo nome limpo na mesma pasta)
-    const key = pidx + '|' + nName;
+    // duplicatas (mesmo nome limpo na mesma pasta; pastas importadas têm outro índice mas o mesmo caminho)
+    const key = nFolder + '|' + nName;
     const dupOf = seen.get(key);
     if (dupOf) { dupOf.copies.push(id); continue; }
 

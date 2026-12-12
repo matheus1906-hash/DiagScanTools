@@ -1,11 +1,14 @@
 # Arquivos do Drive que ainda não estão no acervo
 
-Lista gerada em 12/12/2026. Clique na **pasta** para abrir no Drive, ou no **arquivo** para abrir direto.
+Atualizado em 12/12/2026. Clique na **pasta** para abrir no Drive, ou no nome do **arquivo** para abrir direto.
+
+Os arquivos sem extensão, com extensão errada e os formatos antigos do Office (.doc/.ppt) já foram convertidos e estão no acervo (17 arquivos).
 
 ## 1. Bloqueados pelo Google Drive (70)
 
-O Drive responde **"Não é possível baixar o arquivo"** para estes PDFs (o dono desativou o download ou a cota estourou). Não estão na pasta do MEGA. O acervo tenta de novo a cada 6 horas.
-**Como resolver:** se você tiver estes arquivos no PC, suba para o MEGA e mande o link; ou abra o link do arquivo logado na sua conta, baixe e junte numa pasta.
+O Drive responde **"Não é possível baixar o arquivo"** para estes PDFs. Isso acontece quando o dono desativou o download ou quando a cota estourou. Eles não estão na pasta do MEGA. O acervo tenta de novo a cada 6 horas, sozinho.
+
+**Como resolver:** se você tiver estes arquivos no PC, suba para o MEGA e mande o link. Outra opção: abra o link de cada arquivo logado na sua conta Google, baixe e junte tudo numa pasta.
 
 ### CAMINHÕES, ÔNIBUS & CARRETAS › ARLA 💧
 [Abrir a pasta no Drive](https://drive.google.com/drive/folders/151V3TXPIBeB5tA6fczOVYvp-lhIxVwIM)
@@ -101,54 +104,12 @@ O Drive responde **"Não é possível baixar o arquivo"** para estes PDFs (o don
 - [z motor cumins serie b de 4 e 6 cilindros.pdf](https://drive.google.com/file/d/1TqyURX7P4fDrMz38yy-wCxogCd0sl2EW/view)
 - [z motor isf de 4 cilindro.pdf](https://drive.google.com/file/d/1IVdcRJsC1ymRPTHKPzBjVW12bLopbs1n/view)
 
-## 2. Arquivos sem extensão ou com extensão estranha (14)
+## 2. Não existem mais no Drive (2)
 
-O nome não diz o tipo (por exemplo "AD7B Catalogo", ".320"). **O conversor novo resolve:** baixa, descobre o tipo real pelo conteúdo e, se o app não abrir aquele formato, converte para PDF sem mudar nada do conteúdo.
+O Drive responde "não encontrado" (404). Provavelmente são atalhos ou pastas, e não arquivos. Se você tiver o original, mande junto com os outros.
 
 ### CAMINHÕES, ÔNIBUS & CARRETAS › ELÉTRICA E INJEÇÃO⚡
 [Abrir a pasta no Drive](https://drive.google.com/drive/folders/1hokohQYvZMlle35xoLVSkcqyKSEGKt-D)
 
 - [esquema eletrica da caixa zf 31.320](https://drive.google.com/file/d/1UaVB4MY9L62BrjK0hBRH1q7Km9WkPWXn/view)
 - [solenoides ou Sistema elétrico da caixa do scania marchas confort shift](https://drive.google.com/file/d/1SLIXirKgn5HtAV2lC9QhAJFMsyX5_xVP/view)
-
-### MÁQUINAS & TRATORES › LINHA AMARELA › VERDE & TRATORES › FIATALLIS
-[Abrir a pasta no Drive](https://drive.google.com/drive/folders/1jRGPWIBT8A34cOmJwTMEIxJQyAZKGC8F)
-
-- [AD7B Catalogo](https://drive.google.com/file/d/1bqboBqGG260nYNto22f2rwIVAacwMEAc/view)
-- [AD7B Catalogo-de-Pecas](https://drive.google.com/file/d/1T6kADbvhoy2epmCZxzkRzS7WKMydWlKY/view)
-- [AD7B TRATOR](https://drive.google.com/file/d/1wtwIYfgxCLLxYSlOaEBmakupwrF08juP/view)
-- [FD9 manual de serviços](https://drive.google.com/file/d/1vyAS-p5ARkfQM-4CxYPMHEeOFgyG3Dw8/view)
-- [G85 Fiatallis Manual](https://drive.google.com/file/d/1_pH_6z1zkc3jzrL3rdPjqthpFRavPuWG/view)
-
-### MÁQUINAS & TRATORES › LINHA AMARELA › VERDE & TRATORES › KOMATSU
-[Abrir a pasta no Drive](https://drive.google.com/drive/folders/1T_9ZR_MLt8SX4MGiUDA4-PgxJL05BUwT)
-
-- [MANUAL PC 300, 350](https://drive.google.com/file/d/1roQkJdnJw4YE_lZfbnLlY_AuRXeOO8jj/view)
-- [PC-200 eletricA-Maquina-Komatsu](https://drive.google.com/file/d/1p3QO4fK1NG_OrdqwtFqryzolgdM_RlD0/view)
-
-### MÁQUINAS & TRATORES › LINHA AMARELA › VERDE & TRATORES › MASSEY FERGUSON
-[Abrir a pasta no Drive](https://drive.google.com/drive/folders/1fwdCJboNirRjA08kidDBtv_2LQe-PFG1)
-
-- [CAIXA CAMBIO DYNA](https://drive.google.com/file/d/1OnFD19kcH5POGgySO31LQZRRNLrv2heD/view)
-- [MF-4200_Xtra_FV_FOP_BAIXA](https://drive.google.com/file/d/1rVzW3Nu9iVnE4Apu5GE21SLUQ1NyHFob/view)
-- [MF-9030 Hidráulico e Elétrico 2016](https://drive.google.com/file/d/1ghFyqiFePWKyCgtlVu8OWZJVUfpfR1c6/view)
-
-### MÁQUINAS & TRATORES › LINHA AMARELA › VERDE & TRATORES › VALTRA › VALMET
-[Abrir a pasta no Drive](https://drive.google.com/drive/folders/1hYGMldQqqHRp2zztKrrH85uA-LinQOMH)
-
-- [Catalogo_Pecas_Valtra_Valmet_985-1](https://drive.google.com/file/d/11xrYWkKDayaomh8NWZPBBv6JnIcO1Wx3/view)
-- [VALTRA CAMBIO DO 985](https://drive.google.com/file/d/192qGEgXC8uOpl-dA8IZntEQJOCbTQQej/view)
-
-## 3. Conteúdo não confere com o nome (2)
-
-O arquivo se chama .pdf mas o conteúdo é outra coisa. O conversor vai examinar de novo: se for documento (zip com PDF, Word, imagem), converte; se não for documento, continua fora.
-
-### CAMINHÕES, ÔNIBUS & CARRETAS › CÂMBIOS 🕹️
-[Abrir a pasta no Drive](https://drive.google.com/drive/folders/1GCqq-eBBihHgJnMmmmyS6-f-g0y_-CV2)
-
-- [cambio-g60-6-e-g85-6.pdf'](https://drive.google.com/file/d/1JrTsaeQese9gS4OkUzAeriHFNGe_QQQs/view)
-
-### MÁQUINAS & TRATORES › LINHA AMARELA › VERDE & TRATORES › KOMATSU
-[Abrir a pasta no Drive](https://drive.google.com/drive/folders/1T_9ZR_MLt8SX4MGiUDA4-PgxJL05BUwT)
-
-- [DW26KZ TRATOR KOMATZU.pdf](https://drive.google.com/file/d/1zOjlt7AD5LZ8P1j5pq_I53PdydWPZsqb/view)

@@ -1,6 +1,6 @@
 import { esc, icon, $, onPick, perFrame, plural, paint } from '../core/dom.js';
 import { href, go } from '../core/nav.js';
-import { catalog, facets, SYSTEMS, TYPES, slug } from '../data/catalog.js';
+import { catalog, facets, SYSTEMS, TYPES, slug, norm } from '../data/catalog.js';
 import { kbForBrand } from '../data/kb.js';
 import { brandBadge, empty, chipRow, secTitle, mountList } from '../ui/components.js';
 import { portalCard, engineTable } from '../ui/kbviews.js';
@@ -10,6 +10,11 @@ import { SCHEMATICS } from '../data/schematics.js';
 import { modelCard, schematicCard, answerBlock } from '../ui/answer.js';
 import { search, understand, highlightTerms } from '../data/query.js';
 import { openDoc } from '../ui/viewer.js';
+import { FICHAS } from '../data/fichas.js';
+import { fichaCard } from './fichas.js';
+
+const fichasOf = (name) => FICHAS.filter((f) => f.marca === name);
+const fichaHay = (f) => norm(f.titulo + ' ' + f.sub + ' ' + f.tags);
 
 const docsOf = (name) => catalog().docs.filter((d) => d.brands.includes(name));
 const findBrand = (arg) => catalog().brands.find((b) => slug(b) === arg);
@@ -33,10 +38,12 @@ export function render(params, arg) {
         ${chipRow('brandSys', 'Todos', docs.length, F.systems, (s) => SYSTEMS[s].name)}
         <div class="resinfo" id="bInfo" aria-live="polite"></div>
       </div>
+      <div id="bFichas"></div>
       <div id="bAnswer"></div>
       <div id="brandList"></div>
     </div>
     <div id="tab-info" hidden>
+    ${fichasOf(name).length ? `<section>${secTitle('Fichas técnicas ' + name, 'Escritas pelo Diag Scan Tools com dados oficiais do fabricante — salve em PDF')}<div class="ficha-grid">${fichasOf(name).map(fichaCard).join('')}</div></section>` : ''}
     <div class="kv">${F.types.map(([t, n]) => `<div><small>${esc(TYPES[t].name)}</small><b>${n}</b></div>`).join('')}</div>
     ${models.length ? `<section>${secTitle('Linhas e modelos', 'Motores, injeção, eletrônica e pós-tratamento')}<div class="answer">${models.map(modelCard).join('')}</div><p class="muted small mt">Referência geral: confirme pela plaqueta do motor e pelo VIN.</p></section>` : ''}
     ${kb.portals.length ? `<section>${secTitle('Informação oficial', 'Software de diagnóstico e portal do fabricante')}<div class="tools-grid mt">${kb.portals.map(portalCard).join('')}</div></section>` : ''}
@@ -58,6 +65,12 @@ export function wire(root, params, arg) {
     const Q = understand(text);
     const a = text ? answerBlock(understand(name + ' ' + text)) : '';
     if (ans.dataset.v !== a) { ans.innerHTML = a; ans.dataset.v = a; paint(ans); }
+    // Fichas da marca: todas com a busca vazia; com texto, as que batem com as palavras.
+    const words = norm(text).split(' ').filter((w) => w.length > 1);
+    const fs = fichasOf(name).filter((f) => !words.length || words.some((w) => fichaHay(f).includes(w)));
+    const fh = fs.length ? `<div class="ficha-grid">${fs.map(fichaCard).join('')}</div>` : '';
+    const fb = $('#bFichas', root);
+    if (fb.dataset.v !== fh) { fb.innerHTML = fh; fb.dataset.v = fh; paint(fb); }
     $('#bInfo', root).innerHTML = `<b>${plural(res.length, 'documento')}</b>${text ? ` <span>· ${esc(name)}</span>` : ''}`;
     mountList(list, res, {
       terms: highlightTerms(Q),

@@ -1,6 +1,6 @@
 // Fichas técnicas do Diag Scan Tools: escritas só com dados de fontes oficiais, cada uma com a lista de fontes.
 // Valores copiados dos documentos originais (resoluções, normas e cartilhas). Revisão indicada em cada ficha.
-// Estrutura: { id, cod, titulo, sub, icon, cor, rev, tags, resumo, secoes: [{ h, p?, itens?, tabela?: { cab, linhas, notas? }, alerta? }], fontes: [[nome, url]] }
+// Estrutura: { id, cod, marca?, titulo, sub, icon, cor, rev, tags, resumo, secoes: [{ h, p?, itens?, tabela?: { cab, linhas, notas? }, alerta? }], fontes: [[nome, url]] }
 
 export const FICHAS = [
   {
@@ -136,6 +136,257 @@ export const FICHAS = [
     fontes: [
       ['Resolução ANP nº 968/2024 — especificação dos óleos diesel', 'https://www.normasbrasil.com.br/norma/resolucao-968-2024_460796.html'],
       ['IBAMA / AEA — Cartilha ARLA 32 (uso do S10 em motores P7)', 'https://www.gov.br/ibama/pt-br/assuntos/emissoes-e-residuos/emissoes/arquivos/cartilha-arla-32.pdf'],
+    ],
+  },
+  {
+    id: 'scania-super', cod: 'DST-FT-004', marca: 'Scania', titulo: 'Scania Super — motor DC13 de 12,74 L e trem de força', sub: 'Nova geração 13 litros (DC13 173 / 174 / 175 / 176): motor, Twin SCR, freio CRB, eixo R756',
+    icon: 'engine', cor: '#4DA3FF', rev: '12/2026', tags: 'scania super dc13 173 174 175 176 13 litros 420 460 500 560 twin scr crb freio motor compressao dohc r756 fou hvo fame ldf-5 ed-pto r4700d nova geracao',
+    resumo: 'Versões, potência e torque do motor Super de 13 litros, o que mudou (DOHC, Twin SCR, freio de compressão CRB, unidade FOU) e o eixo R756 que completa o trem de força.',
+    secoes: [
+      { h: 'Versões do motor (Euro 6)', tabela: {
+        cab: ['Motor', 'Potência máxima', 'Torque máximo', 'Controle de emissões'],
+        linhas: [
+          ['DC13 176 — 420 cv', '420 hp (309 kW) a 1.800 rpm', '2.300 Nm de 900 a 1.280 rpm', 'Twin SCR'],
+          ['DC13 175 — 460 cv', '460 hp (338 kW) a 1.800 rpm', '2.500 Nm de 900 a 1.290 rpm', 'Twin SCR'],
+          ['DC13 174 — 500 cv', '500 hp (368 kW) a 1.800 rpm', '2.650 Nm de 900 a 1.320 rpm', 'Twin SCR'],
+          ['DC13 173 — 560 cv', '560 hp (412 kW) a 1.800 rpm', '2.800 Nm de 900 a 1.400 rpm', 'Twin SCR'],
+        ],
+        notas: ['Todos: 6 cilindros em linha, 12,74 litros. Torque máximo a partir de 900 rpm (filosofia de baixa rotação).', 'A potência em “cv” do nome comercial corresponde ao “hp” dos folhetos da Scania.'],
+      } },
+      { h: 'O que mudou em relação ao 13 litros anterior', itens: [
+        'Cabeçote novo com duplo comando de válvulas no cabeçote (DOHC): melhor troca de gases e combustão.',
+        'Twin SCR: dupla injeção de ARLA 32 (AdBlue) no pós-tratamento. É a solução de controle de emissões de todas as versões.',
+        'Eficiência térmica de 50% no freio do motor e economia de combustível combinada de 8% no trem de força Super.',
+        'Vida útil operacional 30% maior, segundo a Scania.',
+        'Gerenciamento do motor integrado que controla bombas e injetores de combustível, a unidade FOU e conversa com o gerenciamento do câmbio.',
+        'Óleo recomendado pela Scania no folheto: Scania LDF-5 (baixo atrito interno).',
+      ] },
+      { h: 'Freio auxiliar', itens: [
+        'Freio de compressão integrado ao motor (CRB, compression release brake), opcional: pesa 7 kg e dá retardo de até 350 kW, com mistura de frenagem integrada.',
+        'O CRB pode ser combinado com o retarder Scania R4700D, que tem torque máximo de frenagem de 4.700 Nm.',
+      ] },
+      { h: 'Combustível, ARLA e tomada de força', itens: [
+        'Compatível com HVO em todas as versões; biodiesel/FAME nas versões de 460 e 500 cv (folheto do motor de 13 litros, 2021).',
+        'Tanques de combustível de alumínio em forma de D de 165 a 910 litros. Tanques de SCR laterais de 123 e 150 litros, para relação de volume 1:1 entre diesel e ARLA.',
+        'FOU (Fuel Optimisation Unit, unidade de otimização de combustível): fica junto ao tanque principal, aumenta o volume útil de diesel, monitora o desempenho da bomba e detecta entupimento precoce do filtro.',
+        'Tomada de força acionada pelo motor (ED-PTO) de até 238 kW, com opções de interface para bombas hidráulicas.',
+        'Silencioso compacto com saída de escape maior (menor velocidade dos gases) e várias direções de saída.',
+      ] },
+      { h: 'Eixo traseiro R756', itens: [
+        'Eixo de redução simples, mais leve e com menos atrito interno, com intervalo de troca de óleo maior.',
+        'Relações de 1,95 a 4,11. Indicado para operações de até 53 t de PBTC (página de especificações da Série R, Scania UK).',
+      ] },
+      { h: 'Na oficina', alerta: true, itens: [
+        'O código do motor (DC13 173 a 176) está na plaqueta do motor e no cadastro do veículo: é ele que define peças, calibração e procedimento no SDP3.',
+        'Na linha Super, ARLA fora de especificação afeta os dois pontos de dosagem do Twin SCR. Confira a qualidade do ARLA (ficha DST-FT-001) antes de trocar componentes.',
+        'Valores de aperto, folgas e pressões: só pelo manual de oficina Scania do número de chassi.',
+      ] },
+    ],
+    fontes: [
+      ['Scania — Scania Super 13-litre engine (folheto, edição 2021.10)', 'https://www.scania.com/content/dam/www/market/master/campaigns/super-exp/downloads/brochures/Scania-Super-13-litre-engine-brochure.pdf'],
+      ['Scania — Super Powertrain (folheto, edição 2025.02)', 'https://www.scania.com/content/dam/group/press-and-media/exhibitions---events/bauma-2025/super-powertrain-brochure.pdf'],
+      ['Scania Ibérica — Super powertrain da Scania (catálogo em português)', 'https://www.scania.com/content/dam/www/market/pt/catalogos/SUPER_PT.pdf'],
+      ['Scania UK — R-series specifications', 'https://scania.com/uk/en/home/products/trucks/r-series/r-series-specifications.html'],
+    ],
+  },
+  {
+    id: 'scania-opticruise-g33', cod: 'DST-FT-005', marca: 'Scania', titulo: 'Scania Opticruise G25 / G33 / G38 — a caixa nova', sub: 'Plataforma de câmbio da linha Super: 12 + super crawler + overdrive, até 8 ré, retarder de 4.700 Nm',
+    icon: 'gear', cor: '#A78BFA', rev: '12/2026', tags: 'scania opticruise g25 g33 g38 g33cm g25cm caixa cambio transmissao grs905 grso905 grso935 retarder r4700d crawler overdrive re pto tomada de forca super',
+    resumo: 'Capacidade de torque e aplicação de cada caixa, número de marchas, ré, retarder, tomada de força, peso em relação à GRS905/GRSO935 e o que muda na manutenção.',
+    secoes: [
+      { h: 'As três versões', tabela: {
+        cab: ['Caixa', 'Motor indicado', 'Capacidade de torque', 'Peso em relação à antecessora'],
+        linhas: [
+          ['G25', 'Até 460 cv', '2.500 Nm', 'Até 75 kg mais leve que a GRS905'],
+          ['G33', 'Acima de 460 cv', '3.300 Nm', 'Mais leve que a antecessora (60 kg no catálogo Super em português)'],
+          ['G38 (pesada)', 'Acima de 460 cv', '3.800 Nm', 'Até 95 kg mais leve que a GRSO935'],
+        ],
+        notas: ['As três têm a mesma construção técnica e mudam só na capacidade de torque.', 'A G33CM está disponível para os motores 13 litros de 500 e 540 cv e para todos os V8 de 16 litros, exceto o de 770 cv (Scania UK, especificações da Série R).'],
+      } },
+      { h: 'Marchas', itens: [
+        '14 marchas à frente: 12 marchas + super crawler (reduzida) + overdrive, de série.',
+        'Ré: 4 marchas de ré com troca automatizada de série; opção de 8 marchas de ré. A ré usa engrenagem planetária.',
+        'Escalonamento mais amplo que o da GRS905/GRSO905, para rodar em rotação mais baixa (filosofia Scania de baixa rotação).',
+        'Embreagem com controle totalmente automatizado no Opticruise, para manobra de precisão.',
+      ] },
+      { h: 'Construção', itens: [
+        'Carcaça nova de alumínio fundido, compacta: até 200 mm mais curta.',
+        'Plataforma de câmbio mais silenciosa da Scania: 3,5 dB a menos.',
+        'Volume de óleo variável e lubrificação por spray das engrenagens: perdas internas 50% menores.',
+        'Sistema de gerenciamento novo, que se adapta à operação do veículo para trocas mais suaves.',
+      ] },
+      { h: 'Retarder e freio', itens: [
+        'Retarder hidráulico melhorado, com mistura de frenagem: torque máximo de 4.700 Nm, com o eixo cardã abaixo de 600 rpm.',
+        'Quando não está em uso, o retarder pode ser desacoplado para reduzir perdas.',
+        'Combinável com o freio de compressão CRB do motor Super (ficha DST-FT-004).',
+      ] },
+      { h: 'Tomada de força (PTO)', itens: [
+        'PTO acionada pela embreagem, mais potente, com menos ruído e peso; uma bomba e cinco interfaces de flange.',
+        'Programa de PTO com nove degraus de desempenho (Scania UK).',
+      ] },
+      { h: 'Manutenção e diagnóstico', alerta: true, itens: [
+        'Intervalo de troca de óleo maior, com filtros de óleo maiores e óleo de alta qualidade.',
+        'Sensores de nível de óleo (detectam vazamento) e de temperatura do óleo, com função de monitoramento.',
+        'Use somente o óleo e o intervalo indicados pela Scania para o número de chassi; a especificação muda em relação às caixas GRS/GRSO antigas.',
+        'Calibração, aprendizado da embreagem e testes do câmbio: SDP3 com VCI no conector de diagnóstico.',
+      ] },
+    ],
+    fontes: [
+      ['Scania Austrália — Opticruise Gearbox G25 and G33 (edição 2022.03)', 'https://www.scania.com/content/dam/www/market/au/products/trucks/Opticruise-Gearbox-G25-and-G33.pdf'],
+      ['Scania — Super Powertrain (folheto, edição 2025.02)', 'https://www.scania.com/content/dam/group/press-and-media/exhibitions---events/bauma-2025/super-powertrain-brochure.pdf'],
+      ['Scania Ibérica — Super powertrain da Scania (catálogo em português)', 'https://www.scania.com/content/dam/www/market/pt/catalogos/SUPER_PT.pdf'],
+      ['Scania UK — R-series specifications', 'https://scania.com/uk/en/home/products/trucks/r-series/r-series-specifications.html'],
+    ],
+  },
+  {
+    id: 'scania-v8', cod: 'DST-FT-006', marca: 'Scania', titulo: 'Scania V8 — motor DC16 de 16,4 L', sub: 'DC16 120 / 121 / 122 / 123 — 530, 590, 660 e 770 cv, só SCR',
+    icon: 'bolt', cor: '#F59E0B', rev: '12/2026', tags: 'scania v8 dc16 120 121 122 123 530 590 660 770 620 16 litros scr g33 hvo r s',
+    resumo: 'Potência, torque e faixa de rotação de cada V8 atual, código do motor e qual caixa aceita cada versão.',
+    secoes: [
+      { h: 'Versões atuais', tabela: {
+        cab: ['Motor', 'Potência máxima', 'Torque máximo', 'Emissões'],
+        linhas: [
+          ['DC16 120 — 530 cv', '530 hp (390 kW) a 1.900 rpm', '2.800 Nm de 925 a 1.325 rpm', 'SCR'],
+          ['DC16 121 — 590 cv', '590 hp (434 kW) a 1.900 rpm', '3.050 Nm de 925 a 1.350 rpm', 'SCR'],
+          ['DC16 122 — 660 cv', '660 hp (485 kW) a 1.900 rpm', '3.300 Nm de 950 a 1.400 rpm', 'SCR'],
+          ['DC16 123 — 770 cv', '770 hp (566 kW) a 1.800 rpm', '3.700 Nm de 1.000 a 1.450 rpm', 'SCR'],
+        ],
+        notas: ['V8, 16,4 litros. Combustíveis: diesel e HVO; a versão de 590 cv também biodiesel (Scania UK).', 'Códigos de motor conforme a tabela de especificações da Série R (Scania UK).'],
+      } },
+      { h: 'Caixa e trem de força', itens: [
+        'Caixa Opticruise G33 (G33CM) disponível para todos os V8 até 660 cv; o de 770 cv não usa a G33CM (ficha DST-FT-005).',
+        'Com a caixa Opticruise nova, a Scania indica economia de combustível de até 6% no trem de força V8.',
+      ] },
+      { h: 'Geração anterior no Brasil (2019)', tabela: {
+        cab: ['Motor', 'Potência', 'Torque', 'Freio-motor', 'Cabine'],
+        linhas: [['V8 16 litros — 620 cv', '620 hp (456 kW) a 1.900 rpm', '3.000 Nm de 950 a 1.400 rpm', '297 kW a 2.400 rpm', 'S']],
+        notas: ['Motor Euro 5 (PROCONVE P7) com SCR, do folheto “Trem de força Scania”, Scania Brasil, edição 08/2019.'],
+      } },
+    ],
+    fontes: [
+      ['Scania — catálogo V8 (português)', 'https://www.scania.com/content/dam/www/market/pt/catalogos/Catalogo_V8_PT_13102020.pdf'],
+      ['Scania — V8 truck brochure (2025)', 'https://www.scania.com/content/dam/group/press-and-media/exhibitions---events/bauma-2025/v8-truck-brochure.pdf'],
+      ['Scania UK — R-series specifications', 'https://scania.com/uk/en/home/products/trucks/r-series/r-series-specifications.html'],
+      ['Scania Brasil — Trem de força Scania (edição 08/2019)', 'https://www.scania.com/content/dam/www/market/br/pdfs1/especificacoes/caminhoes/00033-2019_Folheto_Powertrain_Scania_Low.pdf'],
+    ],
+  },
+  {
+    id: 'scania-ngs-br', cod: 'DST-FT-007', marca: 'Scania', titulo: 'Scania nova geração no Brasil (2019) — motores, câmbios e eixos', sub: 'Linha P / G / R / S Euro 5 (PROCONVE P7): DC07, DC09, DC13 e DC16 com SCR',
+    icon: 'truck', cor: '#22D3EE', rev: '12/2026', tags: 'scania nova geracao ngs 2019 p g r s xt dc07 dc09 dc13 dc16 220 250 280 320 360 410 450 500 540 620 euro 5 p7 scr opticruise r780 r885 rb662 rp835 rbp735 rbp835 rbp900 diferencial relacao actcruise lay shaft brake',
+    resumo: 'Tabela oficial de motores (potência, torque, freio-motor e cabine), caixas de câmbio, eixos com capacidade de tração e relações de diferencial da linha brasileira de 2019.',
+    secoes: [
+      { h: 'Motores Euro 5 (P7) — todos com SCR', tabela: {
+        cab: ['Motor', 'Potência', 'Torque máximo', 'Freio-motor', 'Cabines'],
+        linhas: [
+          ['DC07 6 cil. 6,7 L — 220', '220 hp (162 kW) a 1.900 rpm', '1.000 Nm (1.050–1.500 rpm)', '88 kW a 2.500 rpm', 'P'],
+          ['DC07 6 cil. 6,7 L — 250', '250 hp (184 kW) a 1.900 rpm', '1.100 Nm (1.050–1.550 rpm)', '88 kW a 2.500 rpm', 'P'],
+          ['DC07 6 cil. 6,7 L — 280', '280 hp (206 kW) a 1.900 rpm', '1.200 Nm (1.050–1.600 rpm)', '88 kW a 2.500 rpm', 'P'],
+          ['DC09 5 cil. 9,3 L — 280', '280 hp (206 kW) a 1.900 rpm', '1.400 Nm (1.000–1.350 rpm)', '190 kW a 2.400 rpm', 'P e G'],
+          ['DC09 5 cil. 9,3 L — 320', '320 hp (235 kW) a 1.900 rpm', '1.600 Nm (1.050–1.350 rpm)', '190 kW a 2.400 rpm', 'P'],
+          ['DC09 5 cil. 9,3 L — 360', '360 hp (265 kW) a 1.900 rpm', '1.700 Nm (1.050–1.350 rpm)', '190 kW a 2.400 rpm', 'P e G'],
+          ['DC13 6 cil. 12,7 L — 410', '410 hp (302 kW) a 1.900 rpm', '2.150 Nm (1.000–1.300 rpm)', '256 kW a 2.400 rpm', 'P, G e R'],
+          ['DC13 6 cil. 12,7 L — 450', '450 hp (331 kW) a 1.900 rpm', '2.350 Nm (1.000–1.300 rpm)', '256 kW a 2.400 rpm', 'G, R e S'],
+          ['DC13 6 cil. 12,7 L — 500', '500 hp (368 kW) a 1.900 rpm', '2.550 Nm (1.000–1.300 rpm)', '256 kW a 2.400 rpm', 'G, R e S'],
+          ['DC13 6 cil. 12,7 L — 540', '540 hp (397 kW) a 1.900 rpm', '2.700 Nm (1.000–1.350 rpm)', '256 kW a 2.400 rpm', 'G, R e S'],
+          ['DC16 V8 16 L — 620', '620 hp (456 kW) a 1.900 rpm', '3.000 Nm (950–1.400 rpm)', '297 kW a 2.400 rpm', 'S'],
+        ],
+        notas: ['Injetores Scania XPI; a Scania indica até 8% de economia em relação à geração anterior.', 'Nos mercados europeus os mesmos níveis do DC13 aparecem com os códigos DC13 163 (410), 164 (450), 165 (500) e 166 (540) — Scania UK.'],
+      } },
+      { h: 'Caixas de câmbio', tabela: {
+        cab: ['Caixa', 'Tipo', 'Opcionais'],
+        linhas: [
+          ['8 marchas (range change)', 'Leve: 4 marchas + seção planetária. Uso urbano.', 'Opticruise, Retarder'],
+          ['12+2 marchas (range splitter)', 'Com 2 crawlers', 'Opticruise, Retarder'],
+          ['12+2 marchas (range splitter)', 'Overdrive com 2 crawlers', 'Opticruise, Retarder'],
+        ],
+        notas: ['Lay Shaft Brake: freio no eixo secundário da caixa que deixa as trocas mais rápidas e suaves.'],
+      } },
+      { h: 'Eixos traseiros e relações de diferencial', tabela: {
+        cab: ['Eixo', 'CMT', 'Relações disponíveis'],
+        linhas: [
+          ['R780', '66.000 kg (45 t no 7 litros B4x2 / B6x2 / B8x2)', '2,92 / 3,08 / 3,27 / 3,42 / 3,80 / 4,25 / 5,25'],
+          ['R885', '78.000 kg', '3,07 / 3,23 / 3,42 / 3,64 / 4,30'],
+          ['RB662 + R660', '78.000 kg', '2,92 / 3,07 / 3,42 / 3,80 / 4,22 / 4,88'],
+          ['RP835 (redução nos cubos)', '80.000 kg', '3,80 / 4,09 / 4,38 / 4,65 / 4,72 / 4,93 / 5,36 / 5,68 / 6,23 / 7,18'],
+          ['RBP735 + RBP735', '100.000 kg', '3,52 / 4,05 / 4,35 / 4,66 / 4,93'],
+          ['RBP835 + RP835', '150.000 kg', '3,80 / 4,38 / 4,72 / 5,36 / 5,68 / 6,23 / 7,18'],
+          ['RBP900 + RP900', '210.000 kg', '5,13 / 6,43 / 7,63'],
+        ],
+        notas: ['Todas as relações são oferecidas com trava do diferencial. Algumas relações dependem de estudo de pré-venda.'],
+      } },
+      { h: 'Actcruise (piloto automático com previsão)', itens: [
+        'Usa GPS e mapa topográfico integrado ao Scania Communicator; prevê a rota 3 km à frente.',
+        'Antes de declives pode reduzir a velocidade programada em até 8% (modo STD) ou 12% (modo ECO); usa o eco-roll para desacoplar motor e câmbio no início e no fim de declives.',
+        'Memoriza o trajeto depois de três viagens na mesma rota; economia média de até 3%, conforme rota e peso.',
+      ] },
+    ],
+    fontes: [
+      ['Scania Brasil — Trem de força Scania (edição 08/2019)', 'https://www.scania.com/content/dam/www/market/br/pdfs1/especificacoes/caminhoes/00033-2019_Folheto_Powertrain_Scania_Low.pdf'],
+      ['Scania Brasil — Caminhões Scania para longas distâncias (2019)', 'https://www.scania.com/content/dam/www/market/br/pdfs1/especificacoes/caminhoes/00033-2019_NGS_Rodoviarios_Low.pdf'],
+      ['Scania UK — R-series specifications', 'https://scania.com/uk/en/home/products/trucks/r-series/r-series-specifications.html'],
+    ],
+  },
+  {
+    id: 'volvo-fh-d13', cod: 'DST-FT-008', marca: 'Volvo', titulo: 'Volvo FH — motor D13C e câmbio I-Shift', sub: 'Dados das fichas técnicas oficiais da Volvo Trucks (mercado argentino, Euro 5 com SCR)',
+    icon: 'truck', cor: '#60A5FA', rev: '12/2026', tags: 'volvo fh 420 460 500 540 d13 d13c i-shift at2612f ulc crawler veb veb+ freio motor rts2370 rss1360 euro 5 scr',
+    resumo: 'Potência e torque do D13C de 12,8 L, câmbio I-Shift AT2612F e versão ULC com marchas super-reduzidas, freio-motor VEB/VEB+ e diferenciais das fichas oficiais.',
+    secoes: [
+      { h: 'Motor D13C (Euro 5, SCR)', tabela: {
+        cab: ['Versão', 'Potência', 'Torque'],
+        linhas: [
+          ['FH 460', '460 cv (1.400–1.900 rpm)', '2.300 Nm (1.000–1.400 rpm)'],
+          ['FH 500', '500 cv (1.400–1.900 rpm)', '2.500 Nm (1.000–1.400 rpm)'],
+          ['FH 540', '540 cv (1.400–1.900 rpm)', '2.600 Nm (1.000–1.400 rpm)'],
+        ],
+        notas: ['12,8 litros, 6 cilindros em linha, unidades injetoras individuais (injetor-bomba).', 'Fichas da Volvo Trucks Argentina; no Brasil os FH atuais são P8 (Euro 6): confirme a configuração pelo VIN.'],
+      } },
+      { h: 'Câmbio I-Shift', itens: [
+        'Modelo Volvo I-Shift AT2612F: automatizado sem sincronizados, 12 marchas à frente.',
+        'I-Shift ULC: 2 marchas super-reduzidas (relações 32,04:1 e 19,38:1). Opcional I-Shift de 14 marchas em algumas versões.',
+      ] },
+      { h: 'Freio auxiliar', itens: [
+        'VEB (Volvo Engine Brake) por válvulas: 410 cv ou 510 cv de potência de frenagem, conforme a versão.',
+        'VEB+ combinado com retarder: até 1.120 cv de potência de frenagem combinada (FH 540 6x4 Bitren).',
+      ] },
+      { h: 'Diferenciais citados nas fichas', itens: [
+        'RTS2370A (6x4): relação 3,09:1, capacidade de tração 75 t; opcional com redução nos cubos.',
+        'RTS 2370 sem redução nos cubos (6x4): relações de 3,09:1 a 4,50:1.',
+        'RSS1360 (4x2): relação 2,85:1.',
+      ] },
+    ],
+    fontes: [
+      ['Volvo Trucks Argentina — Ficha técnica FH 6x4T Bitren Evolution Plus 540 cv', 'https://www.volvotrucks.com.ar/content/dam/volvo-trucks/markets/argentina/pdfs-fichas/Nuevo%20FH%20540%206x4T%20Bitren%20Evolution%20Plus.pdf'],
+      ['Volvo Trucks Argentina — Ficha técnica FH 6x4T Evolution', 'https://www.volvotrucks.com.ar/content/dam/volvo-trucks/markets/argentina/pdfs-fichas/Nuevo%20FH%206x4T%20Evolution.pdf'],
+      ['Volvo Trucks Argentina — Ficha técnica FH 4x2R Evolution Plus', 'https://www.volvotrucks.com.ar/content/dam/volvo-trucks/markets/argentina/pdfs-fichas/Nuevo%20FH%20500%204x2R%20Evolution%20Plus.pdf'],
+    ],
+  },
+  {
+    id: 'iveco-sway-cursor', cod: 'DST-FT-009', marca: 'Iveco', titulo: 'Iveco S-Way — motores Cursor e câmbio Hi-Tronix', sub: 'Cursor 9, 11 e 13 Euro 6 com HI-eSCR; XCursor 13 europeu',
+    icon: 'truck', cor: '#F87171', rev: '12/2026', tags: 'iveco s-way sway cursor 9 11 13 xcursor hi-escr hi-tronix 12 16 marchas 360 460 530 550 580 euro 6 fpt',
+    resumo: 'Potência, torque e cilindrada dos motores Cursor da linha S-Way, o pós-tratamento HI-eSCR e o câmbio automatizado Hi-Tronix.',
+    secoes: [
+      { h: 'Motores Cursor (Euro 6 Step E)', tabela: {
+        cab: ['Motor', 'Cilindrada', 'Potência', 'Torque'],
+        linhas: [
+          ['Cursor 9', '8,7 L', '360 hp (265 kW) de 1.530 a 2.200 rpm', '1.650 Nm de 1.200 a 1.530 rpm'],
+          ['Cursor 11', '11,1 L', '460 hp (338 kW) de 1.500 a 1.900 rpm', '2.150 Nm de 925 a 1.500 rpm'],
+          ['Cursor 13', '12,9 L', '530 hp de 1.600 a 1.900 rpm', '2.400 Nm de 950 a 1.500 rpm'],
+          ['Cursor 13', '12,9 L', '550 hp de 1.605 a 1.900 rpm', '2.500 Nm de 1.000 a 1.605 rpm'],
+        ],
+        notas: ['Folheto S-Way da Iveco Austrália. O mercado brasileiro tem calibrações próprias: confirme pelo VIN.'],
+      } },
+      { h: 'XCursor 13 (Europa, MY24)', itens: [
+        'Até 580 cv e 2.800 Nm; versão a gás natural XCursor 13 com 500 cv e 2.200 Nm.',
+        'Peso do motor 10% menor e durabilidade padrão de até 1,6 milhão de km (33% acima do antecessor), segundo a Iveco.',
+      ] },
+      { h: 'Pós-tratamento e câmbio', itens: [
+        'HI-eSCR: sistema de pós-tratamento patenteado da Iveco, usado em todos os motores da linha.',
+        'Câmbio automatizado Hi-Tronix de 12 ou 16 marchas, de tomada direta, com os modos “Rocking” (balanço para sair de atoleiro) e “Creeping” (anda em velocidade mínima ao soltar o freio).',
+      ] },
+    ],
+    fontes: [
+      ['Iveco Austrália — IVECO S-Way Brochure', 'https://www.iveco.com/au/-/media/IVECOdotcom/Australia/Products/S-Way/IVECO-S-Way-Brochure.pdf?rev=-1'],
+      ['Iveco Espanha — IVECO S-WAY MY24 (folheto)', 'https://www.iveco.com/spain/-/media/IVECOdotcom/Spain/Products/MY24/Brochures/IVECO_S-WAY_ES.pdf?rev=-1'],
     ],
   },
 ];

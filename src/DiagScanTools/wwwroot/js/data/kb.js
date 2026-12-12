@@ -150,11 +150,13 @@ export const SPNS = [
 // ---------------- Famílias de motores ----------------
 // [marca, família, configuração, injeção, aplicações típicas no Brasil]
 export const ENGINES = [
-  ['Scania', 'DC09', '5 cilindros em linha, 9,3 L', 'Common rail XPI (Euro 5/6)', 'Série P/G, ônibus, motores industriais'],
-  ['Scania', 'DC13', '6 cilindros em linha, 12,7 L', 'Common rail XPI (Euro 5/6); injetor-bomba (PDE) em gerações Euro 3', 'Séries G, R e S'],
-  ['Scania', 'DC16', 'V8, 16,4 L', 'Common rail XPI (Euro 5/6)', 'R/S V8'],
+  ['Scania', 'DC07', '6 cilindros em linha, 6,7 L — 220 / 250 / 280 cv', 'Common rail XPI', 'Série P (urbano e distribuição)'],
+  ['Scania', 'DC09', '5 cilindros em linha, 9,3 L — 280 / 320 / 360 cv', 'Common rail XPI (Euro 5/6)', 'Série P/G, ônibus, motores industriais'],
+  ['Scania', 'DC13 (163–166)', '6 cilindros em linha, 12,7 L (130 × 160 mm), ordem de ignição 1-5-3-6-2-4 — 410 / 450 / 500 / 540 cv', 'Common rail XPI (Euro 5/6); injetor-bomba (PDE) em gerações Euro 3', 'Séries P, G, R e S'],
+  ['Scania', 'DC13 Super (173–176)', '6 cilindros em linha, 12,74 L, DOHC — 420 / 460 / 500 / 560 cv', 'Common rail XPI; Twin SCR', 'Linha Super (P/G/R/S/XT)'],
+  ['Scania', 'DC16 (120–123)', 'V8, 16,4 L — 530 / 590 / 660 / 770 cv', 'Conforme a geração (PDE / XPI)', 'R/S V8'],
   ['Volvo', 'D11', '6 cilindros em linha, 10,8 L', 'Injetor-bomba eletrônico (EUI)', 'FM, FMX'],
-  ['Volvo', 'D13', '6 cilindros em linha, 12,8 L', 'Injetor-bomba eletrônico (EUI)', 'FH, FM, FMX'],
+  ['Volvo', 'D13 (D13C)', '6 cilindros em linha, 12,8 L — 420 a 540 cv (2.600 Nm no 540)', 'Injetor-bomba eletrônico (EUI)', 'FH, FM, FMX'],
   ['Mercedes-Benz', 'OM 924 LA / OM 926 LA', '4 cil. 4,8 L / 6 cil. 7,2 L', 'Bomba unitária (PLD) por cilindro', 'Accelo, Atego (Euro 3/5)'],
   ['Mercedes-Benz', 'OM 457 LA', '6 cilindros em linha, 12 L', 'Bomba unitária (PLD)', 'Axor, ônibus O 500'],
   ['Mercedes-Benz', 'OM 460 LA', '6 cilindros em linha, 12,8 L', 'Bomba unitária (PLD)', 'Axor e Actros (Euro 5)'],
@@ -167,7 +169,7 @@ export const ENGINES = [
   ['Cummins', 'ISX / X15', '6 cilindros em linha, 15 L', 'Common rail XPI', 'Pesados (exportação/norte-americanos)'],
   ['MWM', '4.12 / 6.12 / Acteon', '4 ou 6 cilindros em linha', 'Common rail Bosch (versões eletrônicas)', 'VW Delivery/Worker, Ford Cargo, máquinas agrícolas'],
   ['FPT (Iveco)', 'NEF 4 / NEF 6 (N45/N67)', '4 cil. 4,5 L / 6 cil. 6,7 L', 'Common rail Bosch', 'Tector, Case/New Holland'],
-  ['FPT (Iveco)', 'Cursor 9 / 11 / 13', '6 cilindros em linha, 8,7 / 11,1 / 12,9 L', 'Common rail (Euro 5/6); injetor-bomba em Cursor Euro 3', 'Stralis, Hi-Way, S-Way, máquinas'],
+  ['FPT (Iveco)', 'Cursor 9 / 11 / 13', '6 cilindros em linha, 8,7 / 11,1 / 12,9 L (S-Way: 360 / 460 / 530–550 hp)', 'Common rail (Euro 5/6); injetor-bomba em Cursor Euro 3', 'Stralis, Hi-Way, S-Way, máquinas'],
   ['PACCAR (DAF)', 'MX-11 / MX-13', '6 cilindros em linha, 10,8 L / 12,9 L', 'Alta pressão por common rail (Euro 6); MX-13 Euro 5 com injetor-bomba', 'DAF XF e CF'],
 ];
 

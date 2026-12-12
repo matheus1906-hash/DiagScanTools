@@ -10,6 +10,7 @@ import { highlight, brandBadge, mi } from './components.js';
 import { openDoc } from './viewer.js';
 import { leave } from './feedback.js';
 import { toggleTheme } from './theme.js';
+import { FICHAS } from '../data/fichas.js';
 
 const TOOLS = [
   ['Terminais DIN 72552', 'plug', () => go('esquemas', { tab: 'din' })],
@@ -73,6 +74,8 @@ export function openPalette() {
       group('Marcas', C.brands.filter((b) => norm(b).includes(nq) || Q.brands.includes(b)).slice(0, 4).map((b) => ({
         ic: brandBadge(b), h: esc(b), sub: 'Marca', run: () => go('marca/' + slug(b)),
       })));
+      const fw = nq.split(' ').filter(Boolean);
+      group('Fichas técnicas', FICHAS.filter((f) => { const h = norm(f.titulo + ' ' + f.sub + ' ' + f.tags); return fw.every((w) => h.includes(w)); }).slice(0, 3).map((f) => ({ ic: mi(f.icon, f.cor), h: esc(f.titulo), sub: `${f.cod} · Ficha técnica`, run: () => go('ficha/' + f.id) })));
       group('Base técnica', searchKb(q).slice(0, 5).map((k) => ({ ic: mi(k.icon, '#3BA7FF'), h: esc(k.title), sub: k.sub, run: () => go('base', { tab: k.tab, q: k.q }) })));
       group('Ferramentas', TOOLS.filter(([l]) => norm(l).includes(nq)).map(([l, ic, fn]) => ({ ic: mi(ic, '#34D399'), h: esc(l), run: fn })));
     }

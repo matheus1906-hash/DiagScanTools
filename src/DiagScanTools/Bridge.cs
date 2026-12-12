@@ -86,6 +86,35 @@ internal sealed class Bridge(MainForm form, WebView2 web)
                 return true;
             }
 
+            case "print.pdf":
+            {
+                // Salva a página atual (ficha técnica) em PDF; o CSS de impressão esconde menus e botões.
+                var name = SanitizeFileName(Str(args, "name", 160));
+                var path = await OnUi(() =>
+                {
+                    using var dlg = new SaveFileDialog
+                    {
+                        FileName = name + ".pdf", Filter = "PDF (*.pdf)|*.pdf", DefaultExt = ".pdf",
+                        AddExtension = true, OverwritePrompt = true, CheckPathExists = true,
+                        InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+                    };
+                    return dlg.ShowDialog(form) == DialogResult.OK ? dlg.FileName : null;
+                });
+                if (path is null) return false;
+                if (!string.Equals(Path.GetExtension(path), ".pdf", StringComparison.OrdinalIgnoreCase)) path += ".pdf";
+                var printed = await await OnUi(() =>
+                {
+                    var ps = web.CoreWebView2.Environment.CreatePrintSettings();
+                    ps.ShouldPrintBackgrounds = true;
+                    ps.ShouldPrintHeaderAndFooter = false;
+                    ps.MarginTop = ps.MarginBottom = 0.45;
+                    ps.MarginLeft = ps.MarginRight = 0.45;
+                    return web.CoreWebView2.PrintToPdfAsync(path, ps);
+                });
+                if (!printed) throw new UserFacingException("Não foi possível gerar o PDF.");
+                return true;
+            }
+
             case "update.page":
                 SafeShell.OpenUrl(Updater.ReleasesPage);
                 return true;

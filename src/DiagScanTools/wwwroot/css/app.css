@@ -545,3 +545,63 @@ label.f { display: grid; gap: 6px; font-size: .84rem; font-weight: 600; color: v
 .upd-a { display: flex; flex-wrap: wrap; gap: 8px }
 .upd-bar { height: 8px; border-radius: 99px; background: var(--track); overflow: hidden }
 .upd-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--pri-2), var(--pri)); transition: width .2s }
+
+/* ============ Fichas técnicas ============ */
+.ficha-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-top: 16px }
+.ficha-card { display: grid; gap: 10px; align-content: start; padding: 20px; border-radius: 16px; background: linear-gradient(165deg, color-mix(in srgb, var(--c) 10%, var(--surface)), var(--surface) 60%); border: 1.5px solid var(--line-2); color: var(--ink); transition: transform .18s var(--ease), border-color .18s, box-shadow .18s }
+.ficha-card:hover { transform: translateY(-3px); border-color: var(--c); box-shadow: 0 14px 30px -18px var(--c) }
+.ficha-card h3 { font-size: 1.12rem }
+.ficha-card p { color: var(--ink-2); font-size: .9rem }
+.ficha-card .go { display: inline-flex; align-items: center; gap: 8px; font-weight: 650; color: var(--pri-ink); margin-top: 4px }
+.ficha-card .go svg { width: 17px; height: 17px }
+.ficha-cod { font: 600 .74rem var(--f-m); color: var(--ink-3); letter-spacing: .04em }
+.ficha-actions { margin-bottom: 14px }
+.ficha { max-width: 980px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line-2); border-radius: 18px; overflow: hidden }
+.ficha-h { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 28px; background: linear-gradient(120deg, #0A1A33, #12306A 60%, #1D55B8); color: #fff }
+.ficha-brand { display: flex; align-items: center; gap: 12px }
+.ficha-logo { display: block; width: 42px; height: 42px }
+.ficha-logo svg { width: 100%; height: 100% }
+.ficha-brand b { display: block; font: 700 1.02rem var(--f-d) }
+.ficha-brand span, .ficha-meta span { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; opacity: .8 }
+.ficha-meta { text-align: right; display: grid }
+.ficha-meta b { font: 700 .95rem var(--f-m) }
+.ficha-title { padding: 26px 28px 6px; border-left: 6px solid var(--c); margin: 22px 28px 0; padding-left: 18px }
+.ficha-title h1 { font-size: clamp(1.5rem, 2.6vw, 2rem) }
+.ficha-title p { color: var(--ink-2); margin-top: 6px }
+.ficha-resumo { margin: 16px 28px 4px; color: var(--ink-2) }
+.ficha-sec { margin: 22px 28px 0; padding-top: 18px; border-top: 1px solid var(--line) }
+.ficha-sec h2 { display: flex; align-items: center; gap: 12px; font-size: 1.15rem; margin-bottom: 12px }
+.ficha-sec h2 span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--pri-soft); color: var(--pri-ink); font: 700 .85rem var(--f-m) }
+.ficha-sec ul { margin: 0; padding-left: 20px; display: grid; gap: 7px; color: var(--ink-2) }
+.ficha-sec li::marker { color: var(--pri) }
+.ficha-sec.alerta { border: 1.5px solid color-mix(in srgb, var(--bad) 55%, var(--line)); background: var(--bad-soft); border-radius: 12px; padding: 16px 18px }
+.ficha-sec.alerta h2 span { background: var(--bad); color: #fff }
+.ficha-tbl th { white-space: normal; min-width: 70px }
+.ficha-tbl td, .ficha-tbl th { font-size: .88rem }
+.ficha-nota { font-size: .82rem; color: var(--ink-3); margin-top: 8px }
+.ficha-f { margin: 26px 0 0; padding: 20px 28px 26px; background: var(--surface-2); border-top: 1px solid var(--line) }
+.ficha-f h2 { font-size: 1rem; margin-bottom: 10px }
+.ficha-f ol { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 8px }
+.ficha-f li small { display: block; color: var(--ink-3); font: .74rem var(--f-m); word-break: break-all }
+.ficha-f p { font-size: .82rem; color: var(--ink-3) }
+.linklike { border: 0; background: none; padding: 0; color: var(--pri-ink); font-weight: 650; cursor: pointer; text-align: left }
+.linklike:hover { text-decoration: underline }
+
+/* Salvar em PDF / imprimir: só a ficha, em fundo branco */
+@media print {
+  @page { margin: 0 }
+  html, body { height: auto !important; overflow: visible !important; background: #fff !important }
+  body > *:not(.app) { display: none !important }
+  .side, .topbar, .ficha-actions { display: none !important }
+  .app, .stage, .view, .wrap { contain: none !important; display: block !important; height: auto !important; overflow: visible !important; position: static !important; padding: 0 !important; margin: 0 !important; max-width: none !important; animation: none !important; transform: none !important; opacity: 1 !important }
+  .page-in, .page-in * { animation: none !important; opacity: 1 !important; transform: none !important }
+  .ficha { --surface: #fff; --surface-2: #F3F6FA; --ink: #0B1220; --ink-2: #364254; --ink-3: #5B6678; --line: #D9DEE6; --line-2: #C6CED9; --pri: #1F66E5; --pri-soft: #E1EEFF; --pri-ink: #1A5FD6; --bad-soft: #FDECEC; border: 0; border-radius: 0; color: var(--ink); max-width: none; overflow: visible }
+  .ficha h1, .ficha h2, .ficha h3 { color: #0B1220 }
+  .ficha .tbl th { background: #EEF2F7 !important; color: #0B1220 !important }
+  .ficha .tbl td { color: #1F2937 !important; border-color: #D9DEE6 !important }
+  .ficha-sec, .tbl-wrap { break-inside: avoid }
+  .tbl-wrap { overflow: visible !important }
+  .ficha-logo { color: #fff }
+  .ficha .tbl { width: 100%; table-layout: auto }
+  .ficha .tbl th, .ficha .tbl td { white-space: normal !important; font-size: 8.5pt !important; padding: 6px 7px !important; letter-spacing: 0 !important }
+}

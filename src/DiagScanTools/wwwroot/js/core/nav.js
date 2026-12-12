@@ -6,6 +6,7 @@ export const NAV = [
   ['marcas', 'Marcas', 'tag'],
   ['esquemas', 'Esquemas elétricos', 'schematic'],
   ['codigos', 'Códigos de falha', 'alert'],
+  ['fichas', 'Fichas técnicas', 'doc'],
   ['base', 'Base técnica', 'book'],
   ['ferramentas', 'Ferramentas', 'tools'],
   ['salvos', 'Salvos', 'star'],

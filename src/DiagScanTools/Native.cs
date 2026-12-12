@@ -73,7 +73,7 @@ internal static class SafeShell
         "www.cat.com", "www.deere.com", "agriculture.newholland.com", "www.caseih.com", "www.komatsu.com",
         "www8.garmin.com", "static.nhtsa.gov",
         "www.gov.br", "www.vda.de", "chemicals.basf.com",
-        "www.normasbrasil.com.br", "www.legisweb.com.br", "dieselnet.com", "theicct.org",
+        "www.normasbrasil.com.br", "www.legisweb.com.br", "dieselnet.com", "theicct.org", "www.iso.org",
     };
 
     public static bool OpenUrl(string url)

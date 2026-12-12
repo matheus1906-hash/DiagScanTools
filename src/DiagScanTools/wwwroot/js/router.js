@@ -13,9 +13,11 @@ import * as base from './pages/base.js';
 import * as ferramentas from './pages/ferramentas.js';
 import * as salvos from './pages/salvos.js';
 import * as ajustes from './pages/ajustes.js';
+import * as fichas from './pages/fichas.js';
+import * as ficha from './pages/ficha.js';
 
-const PAGES = { inicio, acervo, marcas, marca, esquemas, esquema, codigos, base, ferramentas, salvos, ajustes };
-const NAV_OF = { marca: 'marcas', esquema: 'esquemas' };
+const PAGES = { inicio, acervo, marcas, marca, esquemas, esquema, codigos, base, fichas, ficha, ferramentas, salvos, ajustes };
+const NAV_OF = { marca: 'marcas', esquema: 'esquemas', ficha: 'fichas' };
 const view = $('#view');
 let current = '';
 

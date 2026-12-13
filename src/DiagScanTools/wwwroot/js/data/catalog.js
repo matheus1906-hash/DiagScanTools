@@ -151,20 +151,22 @@ const TYPE_RULES = [
   ['servico', /\bmanual|\bservice|\bservico|\boficina|\breparo|\brepair|\bdesmontagem|\bmontagem|\bdiagnos|\bteste/],
 ];
 
-export const AREAS = { caminhoes: 'Caminhões, ônibus e carretas', maquinas: 'Máquinas e tratores' };
-
 let DATA = null;
 const collate = new Intl.Collator('pt-BR', { sensitivity: 'base', numeric: true }).compare;
 
+const getJson = async (url) => {
+  const res = await fetch(url, { cache: 'no-store' });
+  if (!res.ok) throw new Error(`${url}: ${res.status}`);
+  return res.json();
+};
+
 export async function loadCatalog() {
-  const res = await fetch('data/catalog.json', { cache: 'no-store' });
-  if (!res.ok) throw new Error('Índice do acervo indisponível (' + res.status + ').');
-  const raw = await res.json();
-  // Arquivos importados de fora do Drive (tools/importar_pasta.py): índice separado, que "Atualizar acervo" não substitui.
-  try {
-    const ex = await fetch('data/extra.json', { cache: 'no-store' });
-    if (ex.ok) mergeExtra(raw, await ex.json());
-  } catch { /* sem índice extra */ }
+  // Os dois índices são pedidos juntos. O extra.json (arquivos importados de fora do Drive) é opcional.
+  const [raw, extra] = await Promise.all([
+    getJson('data/catalog.json').catch((e) => { throw new Error('Índice do acervo indisponível (' + e.message + ').'); }),
+    getJson('data/extra.json').catch(() => null),
+  ]);
+  if (extra) mergeExtra(raw, extra);
   return buildIndex(raw);
 }
 
@@ -189,11 +191,45 @@ function mergeExtra(raw, extra) {
   raw.items = raw.items.concat(extra.items.map(([id, name, pidx, mod]) => [id, name, pidx + off, mod]));
 }
 
+const AREA_FOLDER = /^(maquinas( tratores)?|linha amarela( verde)?( tratores)?|verde tratores)$/;
+
+/** Classificação que depende só da pasta: calculada uma vez por pasta, não por documento. */
+function folderInfo(p) {
+  const segs = p.p ? p.p.split('/') : [];
+  const nsegs = segs.map((x) => norm(stripEmoji(x)));
+  const top = nsegs[0] || '';
+  let area = top.startsWith('maquinas') ? 'maquinas' : 'caminhoes';
+  if (top.startsWith('torque') && /cat|valmet|valtra/.test(nsegs[1] || '')) area = 'maquinas';
+
+  // Marcas da pasta, em ordem de prioridade.
+  const brands = [];
+  const add = (b) => { if (b && !brands.includes(b)) brands.push(b); };
+  // Máquinas: a pasta da marca vem logo depois das pastas de área ("MÁQUINAS & TRATORES › LINHA AMARELA › VERDE & TRATORES").
+  const bi = nsegs.findIndex((x, i) => i > 0 && !AREA_FOLDER.test(x));
+  if (area === 'maquinas' && bi > 0) {
+    const f = nsegs[bi];
+    if (f === 'codigos de falhas') { const f2 = nsegs[bi + 1] || ''; for (const [re, b] of FOLDER_BRAND) if (re.test(f2)) add(b); if (/cat/.test(f2)) add('Caterpillar'); }
+    else {
+      for (const [re, b] of FOLDER_BRAND) if (re.test(f)) add(b);
+      if (!brands.length) for (const [b, , re] of BRANDS) if (re.test(f)) { add(b); break; }
+    }
+  }
+  for (const seg of nsegs.slice(1)) for (const [re, b] of FOLDER_BRAND) if (re.test(seg)) add(b);
+
+  let sys = null;
+  for (const seg of nsegs) { for (const [re, s] of FOLDER_SYSTEM) if (re.test(seg)) { sys = s; break; } if (sys) break; }
+  const nFolder = nsegs.join(' ');
+  return { ...p, segs, nsegs, nFolder, area, brands, sys, folder: segs.map(stripEmoji).join(' › ') };
+}
+
+const N_SYS = Object.fromEntries(Object.entries(SYSTEMS).map(([k, v]) => [k, norm(v.name)]));
+const N_TYPE = Object.fromEntries(Object.entries(TYPES).map(([k, v]) => [k, norm(v.name)]));
+const N_BRAND = new Map();
+const nBrand = (b) => { let n = N_BRAND.get(b); if (n === undefined) N_BRAND.set(b, (n = norm(b))); return n; };
+const firstMatch = (rules, text) => { for (const [re, v] of rules) if (re.test(text)) return v; return null; };
+
 export function buildIndex(raw) {
-  const paths = raw.paths.map((p) => {
-    const segs = p.p ? p.p.split('/') : [];
-    return { ...p, segs, nsegs: segs.map((x) => norm(stripEmoji(x))) };
-  });
+  const paths = raw.paths.map(folderInfo);
   const docs = [];
   const seen = new Map();
   for (const [id, name, pidx, mod] of raw.items) {
@@ -201,50 +237,30 @@ export function buildIndex(raw) {
     const title = cleanName(name);
     const ext = (name.match(/\.([a-z0-9]+)'?$/i)?.[1] || '').toLowerCase();
     const nName = norm(title);
-    const nFolder = P.nsegs.join(' ');
-    const all = nName + ' ' + nFolder;
+    const { nFolder, area } = P;
 
-    // área
-    const top = P.nsegs[0] || '';
-    let area = top.startsWith('maquinas') ? 'maquinas' : 'caminhoes';
-    if (top.startsWith('torque') && /cat|valmet|valtra/.test(P.nsegs[1] || '')) area = 'maquinas';
-
-    // marcas: pasta da marca primeiro, depois nome do arquivo
-    const brands = [];
-    const add = (b) => { if (b && !brands.includes(b)) brands.push(b); };
-    if (area === 'maquinas' && P.segs.length >= 3) {
-      const f = P.nsegs[2];
-      if (f === 'codigos de falhas') { const f2 = P.nsegs[3] || ''; for (const [re, b] of FOLDER_BRAND) if (re.test(f2)) add(b); if (/cat/.test(f2)) add('Caterpillar'); }
-      else {
-        for (const [re, b] of FOLDER_BRAND) if (re.test(f)) add(b);
-        if (!brands.length) for (const [b, , re] of BRANDS) if (re.test(f)) { add(b); break; }
-      }
-    }
-    for (const seg of P.nsegs.slice(1)) for (const [re, b] of FOLDER_BRAND) if (re.test(seg)) add(b);
-    for (const [b, , re] of BRANDS) if (re.test(nName)) add(b);
-
-    // sistema
-    // o nome do arquivo vence a pasta (há arquivos guardados na pasta "errada" no Drive)
-    let folderSys = null, byName = null;
-    for (const seg of P.nsegs) { for (const [re, s] of FOLDER_SYSTEM) if (re.test(seg)) { folderSys = s; break; } if (folderSys) break; }
-    for (const [re, s] of NAME_SYSTEM) if (re.test(nName)) { byName = s; break; }
-    if (!byName && area === 'maquinas') for (const [re, s] of NAME_SYSTEM) if (re.test(nFolder)) { byName = s; break; }
-    const sys = folderSys === 'torque' ? 'torque' : (byName || folderSys || 'geral');
-
-    // tipo
-    let type = 'doc';
-    for (const [t, re] of TYPE_RULES) if (re.test(nName)) { type = t; break; }
-    if (type === 'doc' && sys === 'torque') type = 'tabela';
-
-    // duplicatas (mesmo nome limpo na mesma pasta; pastas importadas têm outro índice mas o mesmo caminho)
+    // Duplicata (mesmo nome limpo na mesma pasta; pastas importadas têm outro índice mas o mesmo caminho): vira cópia.
     const key = nFolder + '|' + nName;
     const dupOf = seen.get(key);
     if (dupOf) { dupOf.copies.push(id); continue; }
 
+    // Marcas: as da pasta primeiro, depois as citadas no nome do arquivo.
+    const brands = P.brands.slice();
+    for (const [b, , re] of BRANDS) if (re.test(nName) && !brands.includes(b)) brands.push(b);
+
+    // Sistema: o nome do arquivo vence a pasta (há arquivos guardados na pasta "errada" no Drive).
+    const byName = firstMatch(NAME_SYSTEM, nName) || (area === 'maquinas' ? firstMatch(NAME_SYSTEM, nFolder) : null);
+    const sys = P.sys === 'torque' ? 'torque' : (byName || P.sys || 'geral');
+
+    // Tipo de documento pelo nome.
+    let type = 'doc';
+    for (const [t, re] of TYPE_RULES) if (re.test(nName)) { type = t; break; }
+    if (type === 'doc' && sys === 'torque') type = 'tabela';
+
     const d = {
-      id, name, title, ext, mod, pidx, folder: P.segs.map(stripEmoji).join(' › '),
+      id, name, title, ext, mod, pidx, folder: P.folder,
       folderId: P.id, area, brands, brand: brands[0] || null, sys, type, copies: [],
-      hay: (nName + ' ' + brands.map(norm).join(' ') + ' ' + norm(SYSTEMS[sys].name) + ' ' + norm(TYPES[type].name) + ' ' + nFolder + ' ' + ext),
+      hay: [nName, ...brands.map(nBrand), N_SYS[sys], N_TYPE[type], nFolder, ext].join(' '),
       nTitle: nName,
     };
     seen.set(key, d);

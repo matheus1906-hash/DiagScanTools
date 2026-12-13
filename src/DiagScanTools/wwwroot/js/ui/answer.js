@@ -1,12 +1,11 @@
 // Blocos de "resposta" da busca: o que a busca entendeu, fichas de modelo e esquemas de referência do app.
 import { esc, icon } from '../core/dom.js';
-import { href } from '../core/nav.js';
 import { SYSTEMS, TYPES, slug } from '../data/catalog.js';
 import { schematicsFor, WIRE_LEGEND } from '../data/schematics.js';
 import { brandBadge, mi, originTag } from './components.js';
 
 /** Faixa "Entendi: Scania · ARLA 32 / SCR · Esquema elétrico · modelo R 540". */
-export function understoodBar(Q) {
+function understoodBar(Q) {
   const chips = [
     ...Q.brands.map((b) => `<a class="chip tint" href="#/marca/${slug(b)}">${icon('tag')} ${esc(b)}</a>`),
     ...Q.models.slice(0, 2).map((m) => `<span class="chip">${icon('truck')} ${esc(m.line)}</span>`),
@@ -45,4 +44,3 @@ export function answerBlock(Q) {
 
 export const legend = (keys) => keys.length ? `<div class="legend">${keys.map((k) => `<span><i class="sw ${k}"></i>${esc(WIRE_LEGEND[k])}</span>`).join('')}</div>` : '';
 
-export const schematicHref = (id) => href('esquema/' + id);

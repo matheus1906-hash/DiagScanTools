@@ -1,0 +1,14 @@
+{
+  "name": "diagscantools-ui",
+  "private": true,
+  "type": "module",
+  "description": "Ferramentas da interface do Diag Scan Tools: testes e empacotamento (bundle + minificação) para o .exe.",
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "build:ui": "node tools/empacotar_ui.mjs build/wwwroot",
+    "test:ui": "node tests/ui-smoke.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.2"
+  }
+}

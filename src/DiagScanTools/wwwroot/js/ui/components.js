@@ -4,7 +4,7 @@ import { store } from '../core/store.js';
 import { brandColor, SYSTEMS, TYPES, slug } from '../data/catalog.js';
 import { logoOf } from '../data/logos.js';
 
-export const monogram = (n) =>
+const monogram = (n) =>
   n.replace(/[^A-Za-z0-9 /]/g, '').split(/[ /]+/).filter(Boolean).map((w) => w[0]).join('').slice(0, 3).toUpperCase() || n.slice(0, 2).toUpperCase();
 
 /** Logo oficial da marca (embutida no app, funciona offline) ou, se não houver, as iniciais na cor da marca. */
@@ -17,7 +17,7 @@ export function brandBadge(name, size = '') {
 }
 
 /** Selo de origem: 'orig' = documento original (fabricante/terceiro, sem alteração); 'dst' = criado pelo Diag Scan Tools. */
-export const ORIGIN = {
+const ORIGIN = {
   orig: ['library', 'Documento original', 'Arquivo do fabricante ou de terceiros, aberto exatamente como foi publicado'],
   dst: ['logo', 'Criado pelo Diag Scan Tools', 'Conteúdo escrito ou desenhado pelo app, com as fontes citadas'],
 };
@@ -37,9 +37,6 @@ export const secTitle = (small, title, extra = '') =>
 
 export const empty = (ic, title, text = '') =>
   `<div class="empty">${icon(ic)}<b>${esc(title)}</b>${text ? `<span>${esc(text)}</span>` : ''}</div>`;
-
-export const stat = (ic, color, n, label) =>
-  `<div class="stat">${mi(ic, color)}<div><b data-count="${n}">0</b><span>${esc(label)}</span></div></div>`;
 
 export const brandCard = (b, n) => {
   const c = brandColor(b);

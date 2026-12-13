@@ -11,7 +11,7 @@ export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 /** A CSP proíbe style="" inline: cores e larguras vêm de data-c / data-w e são aplicadas via CSSOM. */
 const TONES = new Map();
 /** Leva qualquer cor de categoria para a paleta do app (azul, ciano, índigo, aço e cinza; vermelho só para alerta). */
-export function tone(hex) {
+function tone(hex) {
   let t = TONES.get(hex);
   if (t) return t;
   const m = /^#([0-9a-f]{6})$/i.exec(hex || '');

@@ -31,8 +31,17 @@ jobs:
             https://github.com/matheus1906-hash/DiagScanTools-acervo/releases/download/acervo/extra.json \
             && mv extra.tmp src/DiagScanTools/wwwroot/data/extra.json \
             || echo "Sem extra.json na release: usa o do repositório."
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Testes da interface e dos dados
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
+      - name: Empacotar a interface (um só JS minificado + CSS minificado)
+        run: npm run build:ui
       - name: Publicar .exe (arquivo único)
-        run: dotnet publish src/DiagScanTools/DiagScanTools.csproj -c Release -o dist
+        run: dotnet publish src/DiagScanTools/DiagScanTools.csproj -c Release -o dist "-p:UiDir=${{ github.workspace }}\build\wwwroot"
       - name: Limpar e calcular hash
         shell: pwsh
         run: |

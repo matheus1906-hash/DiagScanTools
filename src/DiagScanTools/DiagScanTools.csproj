@@ -8,7 +8,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>DiagScanTools</AssemblyName>
     <RootNamespace>DiagScanTools</RootNamespace>
-    <Version>0.7.1</Version>
+    <Version>0.8.0</Version>
     <Product>Diag Scan Tools</Product>
     <Description>Ferramenta de apoio ao diagnóstico para mecânica diesel</Description>
     <Copyright>Diag Scan Tools</Copyright>
@@ -38,9 +38,14 @@
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
   </ItemGroup>
 
-  <!-- A interface fica DENTRO do .exe (recursos embutidos): nada para adulterar no disco. -->
+  <!-- A interface fica DENTRO do .exe (recursos embutidos): nada para adulterar no disco.
+       UiDir: por padrão o código-fonte (wwwroot); no build oficial, a versão empacotada por tools/empacotar_ui.mjs
+       (um só arquivo JS minificado, CSS minificado), passada com -p:UiDir=... -->
+  <PropertyGroup>
+    <UiDir Condition="'$(UiDir)' == ''">wwwroot</UiDir>
+  </PropertyGroup>
   <ItemGroup>
-    <EmbeddedResource Include="wwwroot\**\*" LogicalName="ui/%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="$(UiDir)\**\*" LogicalName="ui/%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 
   <!-- Índice do acervo (pacote, posição, tamanho e SHA-256 de cada documento), gerado pelo workflow "Acervo". -->

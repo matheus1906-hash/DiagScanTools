@@ -2,17 +2,15 @@
 // Um só lote por vez; o indicador fica fixo no canto e continua visível ao trocar de página.
 import { esc, icon, plural } from '../core/dom.js';
 import { store } from '../core/store.js';
-import { native, call } from '../core/bridge.js';
+import { native } from '../core/bridge.js';
 import { canOpen, callDoc } from './viewer.js';
 import { toast, confirmDlg, leave } from './feedback.js';
 
 const PARALLEL = 3; // o lado nativo também limita a 3 downloads simultâneos
 let job = null;
 
-export const offlineJob = () => job;
-
 /** Documentos de uma lista que ainda precisam ser baixados. */
-export const pendingOf = (docs) => docs.filter((d) => canOpen(d) && !store.cached.has(d.id));
+const pendingOf = (docs) => docs.filter((d) => canOpen(d) && !store.cached.has(d.id));
 
 function pill() {
   const el = document.createElement('div');

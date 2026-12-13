@@ -2,7 +2,7 @@
 // 1) entende a frase: marcas, modelos, sistema e tipo de documento; ignora palavras de ligação;
 // 2) cada palavra casa por radical (elétrico ≈ elétrica), por sinônimo/conceito e com tolerância a erro de digitação;
 // 3) ordena por relevância (peso maior para palavras raras e para o título) em vez de exigir todas as palavras.
-import { catalog, norm, BRANDS, SYSTEMS, TYPES } from './catalog.js';
+import { catalog, norm, BRANDS } from './catalog.js';
 import { modelsInQuery } from './models.js';
 
 const STOP = new Set(('a o e as os um uma uns umas de da do das dos d em no na nos nas num numa para pra pro pros pras por pelo pela pelos pelas ' +
@@ -196,5 +196,3 @@ export function highlightTerms(Q) {
   return [...out].filter((w) => w.length > 1);
 }
 
-export const sysName = (s) => SYSTEMS[s]?.name;
-export const typeName = (t) => TYPES[t]?.name;

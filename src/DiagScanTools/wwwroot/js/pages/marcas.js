@@ -17,7 +17,7 @@ export function render() {
     else ((machineDocs.get(b) || 0) > n / 2 ? machines : trucks).push([b, n]);
   }
   return `<div class="wrap">
-    ${pageHead('tag', '#3BA7FF', 'Marcas', 'Documentos e informações oficiais por montadora e por fabricante de sistemas (motores, injeção, câmbios e freios).')}
+    ${pageHead('tag', '#3BA7FF', 'Marcas', 'Cada marca separa os documentos originais do fabricante e o conteúdo criado pelo Diag Scan Tools (fichas, modelos, motores e esquemas de referência).')}
     ${block('Caminhões, ônibus e utilitários', 'Montadoras', trucks)}
     ${block('Máquinas, tratores e empilhadeiras', 'Linha amarela e verde', machines)}
     ${block('Motores e sistemas', 'Fabricantes de componentes', suppliers)}

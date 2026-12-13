@@ -260,6 +260,12 @@ export function buildIndex(raw) {
 
 export const catalog = () => DATA;
 
+/** Recorte do catálogo calculado uma vez por versão do catálogo (refeito se o catálogo for recarregado). */
+export function memoCatalog(fn) {
+  const memo = new WeakMap();
+  return () => { if (!memo.has(DATA)) memo.set(DATA, fn(DATA)); return memo.get(DATA); };
+}
+
 export function facets(list) {
   const brands = new Map(), systems = new Map(), types = new Map(), areas = new Map();
   for (const d of list) {

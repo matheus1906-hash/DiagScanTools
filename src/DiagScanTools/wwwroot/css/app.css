@@ -325,7 +325,7 @@ label.f { display: grid; gap: 6px; font-size: .84rem; font-weight: 600; color: v
 .result.bad b { color: var(--bad) }
 .result span { font-size: .85rem; color: var(--ink-3) }
 .kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px }
-.kv div { padding: 10px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line) }
+.kv > * { display: block; color: var(--ink); padding: 10px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line) }
 .kv small { display: block; color: var(--ink-3); font-size: .75rem; font-weight: 600 }
 .kv b { font: 700 1.05rem var(--f-d); font-variant-numeric: tabular-nums }
 .batbar { height: 8px; border-radius: 99px; background: var(--track); overflow: hidden }
@@ -605,3 +605,28 @@ label.f { display: grid; gap: 6px; font-size: .84rem; font-weight: 600; color: v
   .ficha .tbl { width: 100%; table-layout: auto }
   .ficha .tbl th, .ficha .tbl td { white-space: normal !important; font-size: 8.5pt !important; padding: 6px 7px !important; letter-spacing: 0 !important }
 }
+
+/* ---------- Origem do conteúdo: documento original × criado pelo Diag Scan Tools ---------- */
+:root { --orig: #4DA3FF; --dst: #A78BFA }
+.side-nav small { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 10px 10px 4px; border-top: 1px solid var(--line) }
+.side-nav small::before { content: ""; width: 8px; height: 8px; border-radius: 50% }
+.side-nav .nav-orig { color: var(--orig) } .side-nav .nav-orig::before { background: var(--orig) }
+.side-nav .nav-dst { color: var(--dst) } .side-nav .nav-dst::before { background: var(--dst) }
+.side-nav a.dst svg { color: var(--dst); background: color-mix(in srgb, var(--dst) 16%, transparent) }
+.side-nav a.dst[aria-current="page"] svg { background: var(--dst); color: #160B2E }
+.side-nav a.dst::before { background: var(--dst) }
+.origin { display: inline-flex; align-items: center; gap: 6px; width: fit-content; margin-bottom: 6px; padding: 3px 10px 3px 7px; border-radius: 99px; font: 700 .72rem var(--f-b); letter-spacing: .02em; border: 1px solid }
+.origin svg { width: 14px; height: 14px }
+.o-orig { color: var(--orig); background: color-mix(in srgb, var(--orig) 12%, transparent); border-color: color-mix(in srgb, var(--orig) 35%, transparent) }
+.o-dst { color: var(--dst); background: color-mix(in srgb, var(--dst) 12%, transparent); border-color: color-mix(in srgb, var(--dst) 35%, transparent) }
+.pagehead .origin { display: flex }
+.origin-t { margin-top: 26px } .origin-t .origin { display: flex }
+.origin-sep { margin-top: 34px; padding-top: 8px; border-top: 2px dashed color-mix(in srgb, var(--dst) 35%, transparent) }
+.ans-dst { padding: 12px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--dst) 30%, transparent); background: color-mix(in srgb, var(--dst) 5%, transparent) }
+#bDst:not(:has(#bFichas > *, #bAnswer > *)) { display: none }
+.split-home { display: grid; grid-template-columns: 1fr 1fr; gap: 16px }
+.split-home .tile p { color: var(--ink-2) }
+@media (max-width: 900px) { .split-home { grid-template-columns: 1fr } }
+@media (max-width: 1100px) { .side-nav small { display: none } }
+@media print { .origin { border-color: #999; color: #333; background: none } }
+#bDst .ans-dst { padding: 0; border: 0; background: none } #bDst .ans-dst > .origin { display: none }

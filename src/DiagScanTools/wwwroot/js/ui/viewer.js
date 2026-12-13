@@ -67,7 +67,7 @@ export async function openDoc(d) {
   current = d;
   store.pushRecent(d.id);
   el.title.textContent = d.title;
-  el.meta.textContent = [d.brand, SYSTEMS[d.sys].name, TYPES[d.type].name, d.folder].filter(Boolean).join(' · ');
+  el.meta.textContent = ['Documento original, sem alteração', d.brand, SYSTEMS[d.sys].name, TYPES[d.type].name, d.folder].filter(Boolean).join(' · ');
   el.fav.classList.toggle('on', store.fav.has(d.id));
   el.root.classList.remove('out');
   el.root.hidden = false;

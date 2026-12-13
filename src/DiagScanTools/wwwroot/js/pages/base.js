@@ -54,7 +54,7 @@ const VIEWS = {
 export function render(params) {
   const tab = VIEWS[params.get('tab')] ? params.get('tab') : 'portais';
   return `<div class="wrap">
-    ${pageHead('book', '#3BA7FF', 'Base técnica', `Referência rápida para a linha diesel, com fonte oficial em cada bloco: ${PORTALS.length} portais e softwares de fábrica, ${MODELS.length} linhas de modelos, ${SPNS.length} SPNs J1939, ${ENGINES.length} famílias de motores, emissões, fluidos, procedimentos e glossário.`)}
+    ${pageHead('book', '#3BA7FF', 'Base técnica', `Referência rápida para a linha diesel, com fonte oficial em cada bloco: ${PORTALS.length} portais e softwares de fábrica, ${MODELS.length} linhas de modelos, ${SPNS.length} SPNs J1939, ${ENGINES.length} famílias de motores, emissões, fluidos, procedimentos e glossário — escrita pelo app a partir das fontes citadas.`, '', 'dst')}
     ${tabBar(TABS, tab)}
     <div id="kbBody">${VIEWS[tab](params.get('q') || '')}</div>
   </div>`;
@@ -84,6 +84,6 @@ export function wire(root, params) {
   input.addEventListener('input', perFrame(apply));
   const groups = $('#spnGroup', root);
   if (groups) onPick(groups, (g) => { group = g; apply(); });
-  root.addEventListener('click', (e) => { const s = e.target.closest('[data-spn]'); if (s) go('codigos', { tab: 'fmi', spn: s.dataset.spn }); });
+  root.addEventListener('click', (e) => { const s = e.target.closest('[data-spn]'); if (s) go('guias', { tab: 'fmi', spn: s.dataset.spn }); });
   if (input.value) apply();
 }

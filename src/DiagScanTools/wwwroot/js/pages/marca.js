@@ -2,7 +2,7 @@ import { esc, icon, $, onPick, perFrame, plural, paint } from '../core/dom.js';
 import { href, go } from '../core/nav.js';
 import { catalog, facets, SYSTEMS, TYPES, slug, norm } from '../data/catalog.js';
 import { kbForBrand } from '../data/kb.js';
-import { brandBadge, empty, chipRow, secTitle, mountList } from '../ui/components.js';
+import { brandBadge, empty, chipRow, secTitle, originTitle, mountList } from '../ui/components.js';
 import { portalCard, engineTable } from '../ui/kbviews.js';
 import { downloadOffline, offlineButton } from '../ui/offline.js';
 import { modelsForBrand } from '../data/models.js';
@@ -30,7 +30,7 @@ export function render(params, arg) {
       <div class="row">${offlineButton(docs)}<a class="btn" href="${href('acervo', { brand: name })}">${icon('filter')} Abrir no acervo</a></div></div>
     <div class="seg brand-tabs" id="brandTabs" role="tablist">
       <button data-tab="buscar" role="tab" aria-pressed="true">${icon('search')} Pesquisar em ${esc(name)}</button>
-      <button data-tab="info" role="tab" aria-pressed="false">${icon('info')} Modelos, motores e esquemas</button>
+      <button data-tab="info" role="tab" aria-pressed="false">${icon('info')} Visão geral da marca</button>
     </div>
     <div id="tab-buscar">
       <div class="toolbar">
@@ -38,13 +38,14 @@ export function render(params, arg) {
         ${chipRow('brandSys', 'Todos', docs.length, F.systems, (s) => SYSTEMS[s].name)}
         <div class="resinfo" id="bInfo" aria-live="polite"></div>
       </div>
-      <div id="bFichas"></div>
-      <div id="bAnswer"></div>
-      <div id="brandList"></div>
+      <section id="bDst">${originTitle('dst', 'Fichas, modelos e esquemas do app')}<div id="bFichas"></div><div id="bAnswer"></div></section>
+      <section>${originTitle('orig', `Documentos originais de ${esc(name)}`)}<div id="brandList"></div></section>
     </div>
     <div id="tab-info" hidden>
-    ${fichasOf(name).length ? `<section>${secTitle('Fichas técnicas ' + name, 'Escritas pelo Diag Scan Tools com dados oficiais do fabricante — salve em PDF')}<div class="ficha-grid">${fichasOf(name).map(fichaCard).join('')}</div></section>` : ''}
-    <div class="kv">${F.types.map(([t, n]) => `<div><small>${esc(TYPES[t].name)}</small><b>${n}</b></div>`).join('')}</div>
+    <section>${originTitle('orig', `Documentos originais — ${docs.length}`, `<a class="btn sm" href="${href('acervo', { brand: name })}">${icon('filter')} Ver no acervo</a>`)}
+    <div class="kv mt">${F.types.map(([t, n]) => `<a href="${href('acervo', { brand: name, type: t })}"><small>${esc(TYPES[t].name)}</small><b>${n}</b></a>`).join('')}</div></section>
+    <div class="origin-sep">${originTitle('dst', 'Criado pelo Diag Scan Tools', '<span class="muted small">Escrito ou desenhado pelo app, com as fontes oficiais citadas</span>')}</div>
+    ${fichasOf(name).length ? `<section>${secTitle('Fichas técnicas', 'Fichas de ' + esc(name) + ' — salve em PDF')}<div class="ficha-grid">${fichasOf(name).map(fichaCard).join('')}</div></section>` : ''}
     ${models.length ? `<section>${secTitle('Linhas e modelos', 'Motores, injeção, eletrônica e pós-tratamento')}<div class="answer">${models.map(modelCard).join('')}</div><p class="muted small mt">Referência geral: confirme pela plaqueta do motor e pelo VIN.</p></section>` : ''}
     ${kb.portals.length ? `<section>${secTitle('Informação oficial', 'Software de diagnóstico e portal do fabricante')}<div class="tools-grid mt">${kb.portals.map(portalCard).join('')}</div></section>` : ''}
     ${kb.engines.length ? `<section>${secTitle('Motores', 'Famílias de motores e sistema de injeção')}${engineTable(kb.engines)}<p class="muted small mt">Confirme sempre pela plaqueta do motor e pelo VIN — a mesma família muda de injeção conforme a fase de emissões.</p></section>` : ''}

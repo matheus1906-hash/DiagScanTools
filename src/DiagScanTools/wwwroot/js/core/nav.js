@@ -2,12 +2,13 @@
 
 export const NAV = [
   ['inicio', 'Início', 'home'],
-  ['acervo', 'Acervo técnico', 'library'],
   ['marcas', 'Marcas', 'tag'],
-  ['esquemas', 'Esquemas elétricos', 'schematic'],
-  ['codigos', 'Códigos de falha', 'alert'],
-  ['fichas', 'Fichas técnicas', 'doc'],
-  ['base', 'Base técnica', 'book'],
+  ['acervo', 'Acervo (documentos originais)', 'library'],
+  ['esquemas', 'Esquemas elétricos originais', 'schematic'],
+  ['codigos', 'Tabelas de códigos originais', 'alert'],
+  ['fichas', 'Fichas técnicas (Diag Scan Tools)', 'doc'],
+  ['guias', 'Guias e esquemas do app', 'schematic'],
+  ['base', 'Base técnica (Diag Scan Tools)', 'book'],
   ['ferramentas', 'Ferramentas', 'tools'],
   ['salvos', 'Salvos', 'star'],
   ['ajustes', 'Ajustes', 'gear'],

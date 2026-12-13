@@ -9,13 +9,13 @@ import { legend, schematicCard } from '../ui/answer.js';
 
 export function render(params, arg) {
   const s = schematicById(arg);
-  if (!s) return `<div class="wrap">${empty('schematic', 'Esquema não encontrado')}<a class="btn" href="#/esquemas">Voltar</a></div>`;
+  if (!s) return `<div class="wrap">${empty('schematic', 'Esquema não encontrado')}<a class="btn" href="#/guias">Voltar</a></div>`;
   const S = SYSTEMS[s.sys];
   const docs = search(s.title.split(/[(/:]/)[0], { sys: s.sys === 'eletrica' ? '' : s.sys }).slice(0, 8);
   const others = SCHEMATICS.filter((x) => x.id !== s.id).slice(0, 3);
   return `<div class="wrap">
-    <a class="btn ghost sm" href="${href('esquemas')}">${icon('back')} Esquemas</a>
-    ${pageHead(s.icon, S.color, s.title, s.summary)}
+    <a class="btn ghost sm" href="${href('guias')}">${icon('back')} Guias e esquemas do app</a>
+    ${pageHead(s.icon, S.color, s.title, s.summary, '', 'dst')}
     <section class="card sch">
       <div class="sch-draw">${s.draw()}</div>
       ${legend(s.wires)}

@@ -13,10 +13,10 @@ import { toggleTheme } from './theme.js';
 import { FICHAS } from '../data/fichas.js';
 
 const TOOLS = [
-  ['Terminais DIN 72552', 'plug', () => go('esquemas', { tab: 'din' })],
-  ['Relé 5 pinos interativo', 'relay', () => go('esquemas', { tab: 'rele' })],
-  ['Decodificar SPN / FMI (J1939)', 'alert', () => go('codigos', { tab: 'fmi' })],
-  ['Teste de rede CAN', 'network', () => go('codigos', { tab: 'can' })],
+  ['Terminais DIN 72552', 'plug', () => go('guias', { tab: 'din' })],
+  ['Relé 5 pinos interativo', 'relay', () => go('guias', { tab: 'rele' })],
+  ['Decodificar SPN / FMI (J1939)', 'alert', () => go('guias', { tab: 'fmi' })],
+  ['Teste de rede CAN', 'network', () => go('guias', { tab: 'can' })],
   ['Calculadoras da oficina', 'calc', () => go('ferramentas')],
   ['Alternar tema claro/escuro', 'sun', toggleTheme],
 ];
@@ -64,19 +64,19 @@ export function openPalette() {
     };
     const Q = understand(q), hl = nq ? highlightTerms(Q) : [];
     const docs = nq ? search(q).slice(0, 7) : store.recent.map((id) => C.byId.get(id)).filter(Boolean).slice(0, 5);
-    group(nq ? 'Documentos' : 'Recentes', docs.map((d) => ({
+    group(nq ? 'Documentos originais' : 'Recentes (documentos originais)', docs.map((d) => ({
       ic: mi(TYPES[d.type].icon, TYPES[d.type].color), h: highlight(d.title, hl),
       sub: [d.brand, TYPES[d.type].name, d.folder].filter(Boolean).join(' · '), run: () => openDoc(d),
     })));
     if (nq) {
       group('Modelos', Q.models.slice(0, 2).map((m) => ({ ic: brandBadge(m.brand), h: esc(m.line), sub: `${m.brand} · ${m.engines}`, run: () => go('marca/' + slug(m.brand)) })));
-      group('Esquemas de referência', schematicsFor(terms, Q.sys).slice(0, 3).map((s) => ({ ic: mi(s.icon, SYSTEMS[s.sys].color), h: esc(s.title), sub: 'Esquema desenhado no app', run: () => go('esquema/' + s.id) })));
+      group('Esquemas do app (Diag Scan Tools)', schematicsFor(terms, Q.sys).slice(0, 3).map((s) => ({ ic: mi(s.icon, SYSTEMS[s.sys].color), h: esc(s.title), sub: 'Esquema desenhado no app', run: () => go('esquema/' + s.id) })));
       group('Marcas', C.brands.filter((b) => norm(b).includes(nq) || Q.brands.includes(b)).slice(0, 4).map((b) => ({
         ic: brandBadge(b), h: esc(b), sub: 'Marca', run: () => go('marca/' + slug(b)),
       })));
       const fw = nq.split(' ').filter(Boolean);
-      group('Fichas técnicas', FICHAS.filter((f) => { const h = norm(f.titulo + ' ' + f.sub + ' ' + f.tags); return fw.every((w) => h.includes(w)); }).slice(0, 3).map((f) => ({ ic: mi(f.icon, f.cor), h: esc(f.titulo), sub: `${f.cod} · Ficha técnica`, run: () => go('ficha/' + f.id) })));
-      group('Base técnica', searchKb(q).slice(0, 5).map((k) => ({ ic: mi(k.icon, '#3BA7FF'), h: esc(k.title), sub: k.sub, run: () => go('base', { tab: k.tab, q: k.q }) })));
+      group('Fichas técnicas (Diag Scan Tools)', FICHAS.filter((f) => { const h = norm(f.titulo + ' ' + f.sub + ' ' + f.tags); return fw.every((w) => h.includes(w)); }).slice(0, 3).map((f) => ({ ic: mi(f.icon, f.cor), h: esc(f.titulo), sub: `${f.cod} · Ficha técnica`, run: () => go('ficha/' + f.id) })));
+      group('Base técnica (Diag Scan Tools)', searchKb(q).slice(0, 5).map((k) => ({ ic: mi(k.icon, '#3BA7FF'), h: esc(k.title), sub: k.sub, run: () => go('base', { tab: k.tab, q: k.q }) })));
       group('Ferramentas', TOOLS.filter(([l]) => norm(l).includes(nq)).map(([l, ic, fn]) => ({ ic: mi(ic, '#34D399'), h: esc(l), run: fn })));
     }
     group('Ir para', NAV.filter(([, l]) => !nq || norm(l).includes(nq)).map(([p, l, ic]) => ({ ic: mi(ic, '#8794A6'), h: esc(l), run: () => go(p) })));

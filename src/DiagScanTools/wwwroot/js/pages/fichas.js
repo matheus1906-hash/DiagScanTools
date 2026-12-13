@@ -11,7 +11,7 @@ export const fichaCard = (f) => `<a class="ficha-card" href="#/ficha/${f.id}" da
 
 export function render() {
   return `<div class="wrap">
-    ${pageHead('doc', '#4DA3FF', 'Fichas técnicas', 'Fichas próprias do Diag Scan Tools, escritas só com dados de fontes oficiais (resoluções, normas, cartilhas e manuais públicos dos fabricantes). Cada ficha traz as fontes e pode ser salva em PDF.')}
+    ${pageHead('doc', '#4DA3FF', 'Fichas técnicas', 'Fichas próprias do Diag Scan Tools, escritas só com dados de fontes oficiais (resoluções, normas, cartilhas e manuais públicos dos fabricantes). Cada ficha traz as fontes e pode ser salva em PDF.', '', 'dst')}
     <div class="searchbox">${icon('search')}<input class="in" id="fq" placeholder="Filtrar fichas: ARLA, P8, diesel, NOx…" autocomplete="off" aria-label="Filtrar fichas"></div>
     <div class="ficha-grid" id="fichaGrid">${FICHAS.map(fichaCard).join('')}</div>
     <div class="note">${icon('info')}<span>Novas fichas entram pelas atualizações do app. Valores de torque, pressão e regulagem de cada motor continuam valendo pelo manual do fabricante do número de chassi/motor.</span></div>

@@ -3,7 +3,7 @@ import { esc, icon } from '../core/dom.js';
 import { href } from '../core/nav.js';
 import { SYSTEMS, TYPES, slug } from '../data/catalog.js';
 import { schematicsFor, WIRE_LEGEND } from '../data/schematics.js';
-import { brandBadge, mi } from './components.js';
+import { brandBadge, mi, originTag } from './components.js';
 
 /** Faixa "Entendi: Scania · ARLA 32 / SCR · Esquema elétrico · modelo R 540". */
 export function understoodBar(Q) {
@@ -40,7 +40,7 @@ export function answerBlock(Q) {
     m ? `<details class="ans-model"><summary>${brandBadge(m.brand)}<span><small class="muted">Ficha do modelo</small><b>${esc(m.brand)} ${esc(m.line)}</b></span>${icon('chev')}</summary>${modelCard(m)}</details>` : '',
     ...sch.map((s) => `<a class="ans-link" href="#/esquema/${s.id}">${mi(s.icon, SYSTEMS[s.sys].color)}<span><small class="muted">Esquema de referência</small><b>${esc(s.title)}</b></span>${icon('chev')}</a>`),
   ].filter(Boolean);
-  return understoodBar(Q) + (links.length ? `<div class="ans-row mt">${links.join('')}</div>` : '');
+  return understoodBar(Q) + (links.length ? `<div class="ans-dst mt">${originTag('dst')}<div class="ans-row">${links.join('')}</div></div>` : '');
 }
 
 export const legend = (keys) => keys.length ? `<div class="legend">${keys.map((k) => `<span><i class="sw ${k}"></i>${esc(WIRE_LEGEND[k])}</span>`).join('')}</div>` : '';

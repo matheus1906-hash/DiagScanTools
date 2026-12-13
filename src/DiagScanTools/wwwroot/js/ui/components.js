@@ -16,10 +16,21 @@ export function brandBadge(name, size = '') {
     : `<div class="${cls}" data-c="${brandColor(name)}">${esc(monogram(name))}</div>`;
 }
 
+/** Selo de origem: 'orig' = documento original (fabricante/terceiro, sem alteração); 'dst' = criado pelo Diag Scan Tools. */
+export const ORIGIN = {
+  orig: ['library', 'Documento original', 'Arquivo do fabricante ou de terceiros, aberto exatamente como foi publicado'],
+  dst: ['logo', 'Criado pelo Diag Scan Tools', 'Conteúdo escrito ou desenhado pelo app, com as fontes citadas'],
+};
+export const originTag = (kind) => { const [ic, l, t] = ORIGIN[kind]; return `<span class="origin o-${kind}" title="${esc(t)}">${icon(ic)}${esc(l)}</span>`; };
+
 export const mi = (ic, color) => `<div class="mi" data-c="${color}">${icon(ic)}</div>`;
 
-export const pageHead = (ic, color, title, text, extra = '') =>
-  `<div class="pagehead">${mi(ic, color)}<div><h1>${esc(title)}</h1><p>${text}</p></div>${extra}</div>`;
+export const pageHead = (ic, color, title, text, extra = '', kind = '') =>
+  `<div class="pagehead">${mi(ic, color)}<div>${kind ? originTag(kind) : ''}<h1>${esc(title)}</h1><p>${text}</p></div>${extra}</div>`;
+
+/** Título de bloco com o selo de origem (separa original × criado pelo app dentro da mesma página). */
+export const originTitle = (kind, title, extra = '') =>
+  `<div class="sec-t origin-t"><div>${originTag(kind)}<h2>${title}</h2></div>${extra}</div>`;
 
 export const secTitle = (small, title, extra = '') =>
   `<div class="sec-t"><div><small>${esc(small)}</small><h2>${title}</h2></div>${extra}</div>`;
